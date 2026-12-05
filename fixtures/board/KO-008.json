@@ -1,0 +1,106 @@
+{
+  "size": 9,
+  "white": [
+    "ca",
+    "fa",
+    "bb",
+    "cb",
+    "fb",
+    "fc",
+    "bd",
+    "cd",
+    "dd",
+    "ed",
+    "fd",
+    "ae",
+    "be"
+  ],
+  "black": [
+    "ba",
+    "ea",
+    "ab",
+    "eb",
+    "bc",
+    "cc",
+    "dc",
+    "ec"
+  ],
+  "q": [
+    "aa",
+    "ba",
+    "da",
+    "ea",
+    "ab",
+    "bb",
+    "cb",
+    "db",
+    "eb",
+    "ac",
+    "bc",
+    "cc",
+    "dc",
+    "ec",
+    "ad",
+    "ca"
+  ],
+  "targets": [
+    "ec"
+  ],
+  "turn": "black",
+  "defender": "black",
+  "title": "複雑な例",
+  "status": "minimax-checked",
+  "expected": "Ko",
+  "expected_value": [
+    "0",
+    "-1/2",
+    "1",
+    "-1/4"
+  ],
+  "optimal_moves": [
+    "pass"
+  ],
+  "optimal_line": [
+    "pass",
+    "ac",
+    "ad",
+    "pass",
+    "da",
+    "aa",
+    "ba",
+    "aa"
+  ],
+  "root_values": {
+    "aa": "Dead",
+    "da": [
+      "0",
+      "-1/2",
+      "0",
+      "-1/4"
+    ],
+    "db": [
+      "0",
+      "-1/2",
+      "0",
+      "-1/4"
+    ],
+    "ac": [
+      "-1/2",
+      "1/2",
+      "-1/4",
+      "1/4"
+    ],
+    "ad": [
+      "-1",
+      "-3/2",
+      "0",
+      "1/4"
+    ],
+    "pass": [
+      "0",
+      "-1/2",
+      "1",
+      "-1/4"
+    ]
+  }
+}

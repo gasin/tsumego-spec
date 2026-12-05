@@ -1,0 +1,6753 @@
+[
+  {
+    "id": "TWO-A",
+    "board": "KO-002",
+    "title": "黒が一段目を取り返す",
+    "moves": [
+      "aa",
+      "ba",
+      "aa"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ba": "white",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "aa",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 1,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "aa": "black"
+            },
+            "turn": "white",
+            "K": [
+              "ba"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "ba",
+          "played": "white",
+          "event": "k+",
+          "state": {
+            "i": 2,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ba": "white"
+            },
+            "turn": "black",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "aa",
+          "played": "black",
+          "event": "k-",
+          "state": {
+            "i": 3,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "aa": "black"
+            },
+            "turn": "white",
+            "K": [
+              "ba"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Ko"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 1,
+          "end": 3,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 0,
+          "ko": 2,
+          "result": "Ko"
+        }
+      ],
+      "result": "Ko",
+      "traces": {
+        "p": [
+          "",
+          ""
+        ],
+        "k": [
+          "",
+          "+-"
+        ]
+      },
+      "ko_value": [
+        "0",
+        "1/2",
+        "0",
+        "1/4"
+      ]
+    }
+  },
+  {
+    "id": "TWO-B",
+    "board": "KO-002",
+    "title": "パスを挟み別のコウへ",
+    "moves": [
+      "aa",
+      "ba",
+      "pass",
+      "cb",
+      "bb",
+      "pass"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ba": "white",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "aa",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 1,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "aa": "black"
+            },
+            "turn": "white",
+            "K": [
+              "ba"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "ba",
+          "played": "white",
+          "event": "k+",
+          "state": {
+            "i": 2,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ba": "white"
+            },
+            "turn": "black",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "pass",
+          "played": "black",
+          "event": "p+",
+          "state": {
+            "i": 3,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ba": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "cb",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 4,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ba": "white",
+              "cb": "white"
+            },
+            "turn": "black",
+            "K": [
+              "bb"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 5,
+          "move": "bb",
+          "played": "black",
+          "event": "k-",
+          "state": {
+            "i": 5,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ba": "white",
+              "bb": "black"
+            },
+            "turn": "white",
+            "K": [
+              "cb"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 6,
+          "move": "pass",
+          "played": "white",
+          "event": "p-",
+          "state": {
+            "i": 6,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ba": "white",
+              "bb": "black"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Ko"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 0,
+          "end": 6,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 2,
+          "ko": 2,
+          "result": "Ko"
+        }
+      ],
+      "result": "Ko",
+      "traces": {
+        "p": [
+          "",
+          "+-"
+        ],
+        "k": [
+          "",
+          "+-"
+        ]
+      },
+      "ko_value": [
+        "1/2",
+        "1/2",
+        "1/4",
+        "1/4"
+      ]
+    }
+  },
+  {
+    "id": "TWO-C",
+    "board": "KO-002",
+    "title": "白が二段目を取り返す",
+    "moves": [
+      "aa",
+      "ba",
+      "pass",
+      "cb",
+      "bb",
+      "cb"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ba": "white",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "aa",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 1,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "aa": "black"
+            },
+            "turn": "white",
+            "K": [
+              "ba"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "ba",
+          "played": "white",
+          "event": "k+",
+          "state": {
+            "i": 2,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ba": "white"
+            },
+            "turn": "black",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "pass",
+          "played": "black",
+          "event": "p+",
+          "state": {
+            "i": 3,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ba": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "cb",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 4,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ba": "white",
+              "cb": "white"
+            },
+            "turn": "black",
+            "K": [
+              "bb"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 5,
+          "move": "bb",
+          "played": "black",
+          "event": "k-",
+          "state": {
+            "i": 5,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ba": "white",
+              "bb": "black"
+            },
+            "turn": "white",
+            "K": [
+              "cb"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 6,
+          "move": "cb",
+          "played": "white",
+          "event": "k+",
+          "state": {
+            "i": 6,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ba": "white",
+              "cb": "white"
+            },
+            "turn": "black",
+            "K": [
+              "bb"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Ko"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 4,
+          "end": 6,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 0,
+          "ko": 2,
+          "result": "Ko"
+        }
+      ],
+      "result": "Ko",
+      "traces": {
+        "p": [
+          "+",
+          ""
+        ],
+        "k": [
+          "+",
+          "-+"
+        ]
+      },
+      "ko_value": [
+        "1",
+        "1/2",
+        "0",
+        "1/4"
+      ]
+    }
+  },
+  {
+    "id": "APP-A",
+    "board": "KO-003",
+    "title": "直ちに仕掛ける",
+    "moves": [
+      "ab",
+      "aa",
+      "ab"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "aa": "black",
+              "ea": "black",
+              "bb": "black",
+              "cb": "black",
+              "db": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "ba": "white",
+              "fa": "white",
+              "fb": "white",
+              "cc": "white",
+              "dc": "white",
+              "ec": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "ab",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 1,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "cb": "black",
+              "db": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "ba": "white",
+              "fa": "white",
+              "fb": "white",
+              "cc": "white",
+              "dc": "white",
+              "ec": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "aa",
+          "played": "black",
+          "event": "k-",
+          "state": {
+            "i": 2,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "cb": "black",
+              "db": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "ba": "white",
+              "fa": "white",
+              "fb": "white",
+              "cc": "white",
+              "dc": "white",
+              "ec": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "aa": "black"
+            },
+            "turn": "white",
+            "K": [
+              "ab"
+            ],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "ab",
+          "played": "white",
+          "event": "k+",
+          "state": {
+            "i": 3,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "cb": "black",
+              "db": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "ba": "white",
+              "fa": "white",
+              "fb": "white",
+              "cc": "white",
+              "dc": "white",
+              "ec": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Ko"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 1,
+          "end": 3,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 0,
+          "ko": 2,
+          "result": "Ko"
+        }
+      ],
+      "result": "Ko",
+      "traces": {
+        "p": [
+          "",
+          ""
+        ],
+        "k": [
+          "",
+          "-+"
+        ]
+      },
+      "ko_value": [
+        "0",
+        "-1/2",
+        "0",
+        "-1/4"
+      ]
+    }
+  },
+  {
+    "id": "APP-B",
+    "board": "KO-003",
+    "title": "ヨセ手と相手のパス",
+    "moves": [
+      "da",
+      "pass",
+      "ab",
+      "aa",
+      "ab"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "aa": "black",
+              "ea": "black",
+              "bb": "black",
+              "cb": "black",
+              "db": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "ba": "white",
+              "fa": "white",
+              "fb": "white",
+              "cc": "white",
+              "dc": "white",
+              "ec": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "da",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 1,
+            "board": {
+              "aa": "black",
+              "ea": "black",
+              "bb": "black",
+              "cb": "black",
+              "db": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "ba": "white",
+              "fa": "white",
+              "fb": "white",
+              "cc": "white",
+              "dc": "white",
+              "ec": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "da": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "pass",
+          "played": "black",
+          "event": "p+",
+          "state": {
+            "i": 2,
+            "board": {
+              "aa": "black",
+              "ea": "black",
+              "bb": "black",
+              "cb": "black",
+              "db": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "ba": "white",
+              "fa": "white",
+              "fb": "white",
+              "cc": "white",
+              "dc": "white",
+              "ec": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "da": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "ab",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 3,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "cb": "black",
+              "db": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "ba": "white",
+              "fa": "white",
+              "fb": "white",
+              "cc": "white",
+              "dc": "white",
+              "ec": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "da": "white",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "aa",
+          "played": "black",
+          "event": "k-",
+          "state": {
+            "i": 4,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "cb": "black",
+              "db": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "ba": "white",
+              "fa": "white",
+              "fb": "white",
+              "cc": "white",
+              "dc": "white",
+              "ec": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "da": "white",
+              "aa": "black"
+            },
+            "turn": "white",
+            "K": [
+              "ab"
+            ],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 5,
+          "move": "ab",
+          "played": "white",
+          "event": "k+",
+          "state": {
+            "i": 5,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "cb": "black",
+              "db": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "ba": "white",
+              "fa": "white",
+              "fb": "white",
+              "cc": "white",
+              "dc": "white",
+              "ec": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "da": "white",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Ko"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 3,
+          "end": 5,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 0,
+          "ko": 2,
+          "result": "Ko"
+        }
+      ],
+      "result": "Ko",
+      "traces": {
+        "p": [
+          "+",
+          ""
+        ],
+        "k": [
+          "",
+          "-+"
+        ]
+      },
+      "ko_value": [
+        "1",
+        "-1/2",
+        "0",
+        "-1/4"
+      ]
+    }
+  },
+  {
+    "id": "APP2-A",
+    "board": "KO-004",
+    "title": "取り返しから別のコウへ",
+    "moves": [
+      "ab",
+      "aa",
+      "bc",
+      "ca",
+      "pass",
+      "ab",
+      "ba",
+      "ca",
+      "ba"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "aa": "black",
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "ab",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 1,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "aa",
+          "played": "black",
+          "event": "k+",
+          "state": {
+            "i": 2,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "aa": "black"
+            },
+            "turn": "white",
+            "K": [
+              "ab"
+            ],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "bc",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 3,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "aa": "black",
+              "bc": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "ca",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 4,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "aa": "black",
+              "bc": "white",
+              "ca": "black"
+            },
+            "turn": "white",
+            "K": [
+              "ba"
+            ],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 5,
+          "move": "pass",
+          "played": "white",
+          "event": "p+",
+          "state": {
+            "i": 5,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "aa": "black",
+              "bc": "white",
+              "ca": "black"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 6,
+          "move": "ab",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 6,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "aa": "black",
+              "bc": "white",
+              "ca": "black",
+              "ab": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 7,
+          "move": "ba",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 7,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "aa": "black",
+              "bc": "white",
+              "ab": "black",
+              "ba": "white"
+            },
+            "turn": "black",
+            "K": [
+              "ca"
+            ],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 8,
+          "move": "ca",
+          "played": "black",
+          "event": "k+",
+          "state": {
+            "i": 8,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "aa": "black",
+              "bc": "white",
+              "ab": "black",
+              "ca": "black"
+            },
+            "turn": "white",
+            "K": [
+              "ba"
+            ],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 9,
+          "move": "ba",
+          "played": "white",
+          "event": "k-",
+          "state": {
+            "i": 9,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "aa": "black",
+              "bc": "white",
+              "ab": "black",
+              "ba": "white"
+            },
+            "turn": "black",
+            "K": [
+              "ca"
+            ],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Ko"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 7,
+          "end": 9,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 0,
+          "ko": 2,
+          "result": "Ko"
+        }
+      ],
+      "result": "Ko",
+      "traces": {
+        "p": [
+          "+",
+          ""
+        ],
+        "k": [
+          "+",
+          "+-"
+        ]
+      },
+      "ko_value": [
+        "1",
+        "3/2",
+        "0",
+        "-1/4"
+      ]
+    }
+  },
+  {
+    "id": "APP2-B",
+    "board": "KO-004",
+    "title": "先にパスしてヨセ手を許す",
+    "moves": [
+      "pass",
+      "ae",
+      "ab",
+      "aa",
+      "ab"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "aa": "black",
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "pass",
+          "played": "white",
+          "event": "p+",
+          "state": {
+            "i": 1,
+            "board": {
+              "aa": "black",
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "ae",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 2,
+            "board": {
+              "aa": "black",
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "ae": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "ab",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 3,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "ae": "black",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "aa",
+          "played": "black",
+          "event": "k+",
+          "state": {
+            "i": 4,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "ae": "black",
+              "aa": "black"
+            },
+            "turn": "white",
+            "K": [
+              "ab"
+            ],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 5,
+          "move": "ab",
+          "played": "white",
+          "event": "k-",
+          "state": {
+            "i": 5,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "ae": "black",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Ko"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 3,
+          "end": 5,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 0,
+          "ko": 2,
+          "result": "Ko"
+        }
+      ],
+      "result": "Ko",
+      "traces": {
+        "p": [
+          "+",
+          ""
+        ],
+        "k": [
+          "",
+          "+-"
+        ]
+      },
+      "ko_value": [
+        "1",
+        "1/2",
+        "0",
+        "1/4"
+      ]
+    }
+  },
+  {
+    "id": "MAN-A",
+    "board": "KO-005",
+    "title": "直ちに仕掛ける",
+    "moves": [
+      "da",
+      "ba",
+      "aa",
+      "ba"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "aa": "white",
+              "ca": "white",
+              "bb": "white",
+              "cb": "white",
+              "fa": "white",
+              "fb": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "ec"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "da",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 1,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "aa": "white",
+              "ca": "white",
+              "bb": "white",
+              "cb": "white",
+              "fa": "white",
+              "fb": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white",
+              "da": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "ec"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "ba",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 2,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ca": "white",
+              "bb": "white",
+              "cb": "white",
+              "fa": "white",
+              "fb": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white",
+              "da": "white",
+              "ba": "black"
+            },
+            "turn": "white",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "ec"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "aa",
+          "played": "white",
+          "event": "k+",
+          "state": {
+            "i": 3,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ca": "white",
+              "bb": "white",
+              "cb": "white",
+              "fa": "white",
+              "fb": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white",
+              "da": "white",
+              "aa": "white"
+            },
+            "turn": "black",
+            "K": [
+              "ba"
+            ],
+            "R": [
+              "ec"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "ba",
+          "played": "black",
+          "event": "k-",
+          "state": {
+            "i": 4,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ca": "white",
+              "bb": "white",
+              "cb": "white",
+              "fa": "white",
+              "fb": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white",
+              "da": "white",
+              "ba": "black"
+            },
+            "turn": "white",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "ec"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Ko"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 2,
+          "end": 4,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 0,
+          "ko": 2,
+          "result": "Ko"
+        }
+      ],
+      "result": "Ko",
+      "traces": {
+        "p": [
+          "",
+          ""
+        ],
+        "k": [
+          "",
+          "+-"
+        ]
+      },
+      "ko_value": [
+        "0",
+        "1/2",
+        "0",
+        "1/4"
+      ]
+    }
+  },
+  {
+    "id": "MAN-B",
+    "board": "KO-005",
+    "title": "相互パス後に仕掛ける",
+    "moves": [
+      "pass",
+      "pass",
+      "da",
+      "ba",
+      "aa",
+      "ba"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "aa": "white",
+              "ca": "white",
+              "bb": "white",
+              "cb": "white",
+              "fa": "white",
+              "fb": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "ec"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "pass",
+          "played": "white",
+          "event": "p-",
+          "state": {
+            "i": 1,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "aa": "white",
+              "ca": "white",
+              "bb": "white",
+              "cb": "white",
+              "fa": "white",
+              "fb": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "ec"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "pass",
+          "played": "black",
+          "event": "p+",
+          "state": {
+            "i": 2,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "aa": "white",
+              "ca": "white",
+              "bb": "white",
+              "cb": "white",
+              "fa": "white",
+              "fb": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "ec"
+            ],
+            "ep": 0,
+            "ek": 1,
+            "automatic": "deactivate-pass",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "da",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 3,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "aa": "white",
+              "ca": "white",
+              "bb": "white",
+              "cb": "white",
+              "fa": "white",
+              "fb": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white",
+              "da": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "ec"
+            ],
+            "ep": 0,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "ba",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 4,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ca": "white",
+              "bb": "white",
+              "cb": "white",
+              "fa": "white",
+              "fb": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white",
+              "da": "white",
+              "ba": "black"
+            },
+            "turn": "white",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "ec"
+            ],
+            "ep": 0,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 5,
+          "move": "aa",
+          "played": "white",
+          "event": "k+",
+          "state": {
+            "i": 5,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ca": "white",
+              "bb": "white",
+              "cb": "white",
+              "fa": "white",
+              "fb": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white",
+              "da": "white",
+              "aa": "white"
+            },
+            "turn": "black",
+            "K": [
+              "ba"
+            ],
+            "R": [
+              "ec"
+            ],
+            "ep": 0,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 6,
+          "move": "ba",
+          "played": "black",
+          "event": "k-",
+          "state": {
+            "i": 6,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "ac": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ca": "white",
+              "bb": "white",
+              "cb": "white",
+              "fa": "white",
+              "fb": "white",
+              "fc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white",
+              "da": "white",
+              "ba": "black"
+            },
+            "turn": "white",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "ec"
+            ],
+            "ep": 0,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Ko"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 0,
+          "end": 2,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 2,
+          "ko": 0,
+          "result": "deactivate-pass"
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 0,
+          "ko": 2,
+          "result": "Ko"
+        }
+      ],
+      "result": "Ko",
+      "traces": {
+        "p": [
+          "",
+          "-+"
+        ],
+        "k": [
+          "",
+          "+-"
+        ]
+      },
+      "ko_value": [
+        "-1/2",
+        "1/2",
+        "-1/4",
+        "1/4"
+      ]
+    }
+  },
+  {
+    "id": "BENT-A",
+    "board": "BENT-001",
+    "title": "両資源無効化後、白がパス",
+    "moves": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "ab",
+      "pass",
+      "da"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "pass",
+          "played": "black",
+          "event": "p-",
+          "state": {
+            "i": 1,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "pass",
+          "played": "white",
+          "event": "p+",
+          "state": {
+            "i": 2,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 1,
+            "automatic": "deactivate-pass",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "pass",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 3,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "pass",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 4,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "deactivate-ko",
+            "outcome": null
+          }
+        },
+        {
+          "i": 5,
+          "move": "ab",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 5,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "ab": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 6,
+          "move": "pass",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 6,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "ab": "black"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 7,
+          "move": "da",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 7,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ab": "black",
+              "da": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": "Dead"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 0,
+          "end": 2,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 2,
+          "ko": 0,
+          "result": "deactivate-pass"
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 2,
+          "ko": 0,
+          "result": "deactivate-ko"
+        }
+      ],
+      "result": "Dead"
+    }
+  },
+  {
+    "id": "BENT-B",
+    "board": "BENT-001",
+    "title": "両資源無効化後、最長抵抗例",
+    "moves": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "ab",
+      "da",
+      "ba",
+      "pass",
+      "aa",
+      "pass",
+      "ab",
+      "ca",
+      "aa",
+      "pass",
+      "ab",
+      "ba",
+      "aa",
+      "pass",
+      "ab"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "pass",
+          "played": "black",
+          "event": "p-",
+          "state": {
+            "i": 1,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "pass",
+          "played": "white",
+          "event": "p+",
+          "state": {
+            "i": 2,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 1,
+            "automatic": "deactivate-pass",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "pass",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 3,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "pass",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 4,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "deactivate-ko",
+            "outcome": null
+          }
+        },
+        {
+          "i": 5,
+          "move": "ab",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 5,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "ab": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 6,
+          "move": "da",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 6,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 7,
+          "move": "ba",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 7,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 8,
+          "move": "pass",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 8,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 9,
+          "move": "aa",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 9,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black",
+              "aa": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 10,
+          "move": "pass",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 10,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black",
+              "aa": "black"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 11,
+          "move": "ab",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 11,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black",
+              "aa": "black",
+              "ab": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 12,
+          "move": "ca",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 12,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ca": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 13,
+          "move": "aa",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 13,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ca": "white",
+              "aa": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 14,
+          "move": "pass",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 14,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ca": "white",
+              "aa": "black"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 15,
+          "move": "ab",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 15,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ca": "white",
+              "aa": "black",
+              "ab": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 16,
+          "move": "ba",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 16,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ca": "white",
+              "ba": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 17,
+          "move": "aa",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 17,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ca": "white",
+              "ba": "white",
+              "aa": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 18,
+          "move": "pass",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 18,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ca": "white",
+              "ba": "white",
+              "aa": "black"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 19,
+          "move": "ab",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 19,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "aa": "black",
+              "ab": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": "Dead"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 0,
+          "end": 2,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 2,
+          "ko": 0,
+          "result": "deactivate-pass"
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 2,
+          "ko": 0,
+          "result": "deactivate-ko"
+        }
+      ],
+      "result": "Dead"
+    }
+  },
+  {
+    "id": "TWO-D",
+    "board": "KO-002",
+    "title": "守りだけが二回パスする周期",
+    "moves": [
+      "pass",
+      "aa",
+      "ac",
+      "ab",
+      "pass",
+      "ba"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ba": "white",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "pass",
+          "played": "black",
+          "event": "p+",
+          "state": {
+            "i": 1,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ba": "white",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "aa",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 2,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ba": "white",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "aa": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "ac",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 3,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ac": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "ab",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 4,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 5,
+          "move": "pass",
+          "played": "black",
+          "event": "p+",
+          "state": {
+            "i": 5,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ab": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 6,
+          "move": "ba",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 6,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "ab": "white",
+              "ba": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Alive"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 0,
+          "end": 6,
+          "delta": [
+            2,
+            0
+          ],
+          "passes": 2,
+          "ko": 0,
+          "result": "Alive"
+        }
+      ],
+      "result": "Alive"
+    }
+  },
+  {
+    "id": "APP2-C",
+    "board": "KO-004",
+    "title": "攻めだけがパスする周期",
+    "moves": [
+      "ab",
+      "pass",
+      "aa",
+      "ca",
+      "ba",
+      "aa"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "aa": "black",
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "ab",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 1,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "pass",
+          "played": "black",
+          "event": "p-",
+          "state": {
+            "i": 2,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "ab": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "aa",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 3,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "ba": "white",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "ab": "white",
+              "aa": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "ca",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 4,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "ca": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 5,
+          "move": "ba",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 5,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "ba": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 6,
+          "move": "aa",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 6,
+            "board": {
+              "ea": "black",
+              "bb": "black",
+              "eb": "black",
+              "ac": "black",
+              "dc": "black",
+              "dd": "black",
+              "ce": "black",
+              "af": "black",
+              "cf": "black",
+              "bg": "black",
+              "cg": "black",
+              "ah": "black",
+              "bh": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "bd": "white",
+              "cd": "white",
+              "be": "white",
+              "bf": "white",
+              "ba": "white",
+              "aa": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "cb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Dead"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 0,
+          "end": 6,
+          "delta": [
+            -1,
+            0
+          ],
+          "passes": 1,
+          "ko": 0,
+          "result": "Dead"
+        }
+      ],
+      "result": "Dead"
+    }
+  },
+  {
+    "id": "BENT-OPT",
+    "board": "BENT-001",
+    "title": "BENT-OPT",
+    "moves": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "ab",
+      "da",
+      "ba",
+      "aa",
+      "ab",
+      "pass",
+      "ca"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "pass",
+          "played": "black",
+          "event": "p-",
+          "state": {
+            "i": 1,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "pass",
+          "played": "white",
+          "event": "p+",
+          "state": {
+            "i": 2,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 1,
+            "automatic": "deactivate-pass",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "pass",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 3,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "pass",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 4,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "deactivate-ko",
+            "outcome": null
+          }
+        },
+        {
+          "i": 5,
+          "move": "ab",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 5,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "ab": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 6,
+          "move": "da",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 6,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 7,
+          "move": "ba",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 7,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 8,
+          "move": "aa",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 8,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black",
+              "aa": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 9,
+          "move": "ab",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 9,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black",
+              "ab": "black"
+            },
+            "turn": "white",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 10,
+          "move": "pass",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 10,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black",
+              "ab": "black"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 11,
+          "move": "ca",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 11,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ba": "black",
+              "ab": "black",
+              "ca": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": "Dead"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 0,
+          "end": 2,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 2,
+          "ko": 0,
+          "result": "deactivate-pass"
+        },
+        {
+          "start": 2,
+          "end": 4,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 2,
+          "ko": 0,
+          "result": "deactivate-ko"
+        }
+      ],
+      "result": "Dead"
+    }
+  },
+  {
+    "id": "BENT-DIRECT",
+    "board": "BENT-001",
+    "title": "BENT-DIRECT",
+    "moves": [
+      "ab",
+      "da",
+      "ba",
+      "aa",
+      "ab",
+      "aa",
+      "ab"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "ab",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 1,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "ab": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "da",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 2,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "ba",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 3,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "aa",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 4,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black",
+              "aa": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 5,
+          "move": "ab",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 5,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black",
+              "ab": "black"
+            },
+            "turn": "white",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 6,
+          "move": "aa",
+          "played": "white",
+          "event": "k-",
+          "state": {
+            "i": 6,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black",
+              "aa": "white"
+            },
+            "turn": "black",
+            "K": [
+              "ab"
+            ],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 7,
+          "move": "ab",
+          "played": "black",
+          "event": "k+",
+          "state": {
+            "i": 7,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "white",
+              "ba": "black",
+              "ab": "black"
+            },
+            "turn": "white",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Ko"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 5,
+          "end": 7,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 0,
+          "ko": 2,
+          "result": "Ko"
+        }
+      ],
+      "result": "Ko",
+      "traces": {
+        "p": [
+          "",
+          ""
+        ],
+        "k": [
+          "",
+          "-+"
+        ]
+      },
+      "ko_value": [
+        "0",
+        "-1/2",
+        "0",
+        "-1/4"
+      ]
+    }
+  },
+  {
+    "id": "BENT-OTHER",
+    "board": "BENT-001",
+    "title": "BENT-OTHER",
+    "moves": [
+      "da",
+      "ab",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "da",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 1,
+            "board": {
+              "aa": "black",
+              "ba": "black",
+              "ca": "black",
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "da": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "ab",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 2,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "pass",
+          "played": "black",
+          "event": "p-",
+          "state": {
+            "i": 3,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "ab": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "pass",
+          "played": "white",
+          "event": "p+",
+          "state": {
+            "i": 4,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 1,
+            "automatic": "deactivate-pass",
+            "outcome": null
+          }
+        },
+        {
+          "i": 5,
+          "move": "pass",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 5,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "ab": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 6,
+          "move": "pass",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 6,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "deactivate-ko",
+            "outcome": null
+          }
+        },
+        {
+          "i": 7,
+          "move": "pass",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 7,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "ab": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 8,
+          "move": "pass",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 8,
+            "board": {
+              "fa": "black",
+              "fb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "fc": "black",
+              "ad": "black",
+              "bd": "black",
+              "cd": "black",
+              "ea": "white",
+              "bb": "white",
+              "cb": "white",
+              "db": "white",
+              "eb": "white",
+              "ac": "white",
+              "bc": "white",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 0,
+            "ek": 0,
+            "automatic": "",
+            "outcome": "Alive"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 2,
+          "end": 4,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 2,
+          "ko": 0,
+          "result": "deactivate-pass"
+        },
+        {
+          "start": 4,
+          "end": 6,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 2,
+          "ko": 0,
+          "result": "deactivate-ko"
+        },
+        {
+          "start": 6,
+          "end": 8,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 2,
+          "ko": 0,
+          "result": "Alive"
+        }
+      ],
+      "result": "Alive"
+    }
+  },
+  {
+    "id": "KO-OPT",
+    "board": "KO-001",
+    "moves": [
+      "ba",
+      "ca",
+      "ba",
+      "ca"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "aa": "black",
+              "bb": "black",
+              "ac": "black",
+              "bc": "black",
+              "bd": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "cd": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "ba",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 1,
+            "board": {
+              "aa": "black",
+              "bb": "black",
+              "ac": "black",
+              "bc": "black",
+              "bd": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "cd": "white",
+              "ba": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "ca",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 2,
+            "board": {
+              "aa": "black",
+              "bb": "black",
+              "ac": "black",
+              "bc": "black",
+              "bd": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "cd": "white",
+              "ca": "black"
+            },
+            "turn": "white",
+            "K": [
+              "ba"
+            ],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "ba",
+          "played": "white",
+          "event": "k+",
+          "state": {
+            "i": 3,
+            "board": {
+              "aa": "black",
+              "bb": "black",
+              "ac": "black",
+              "bc": "black",
+              "bd": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "cd": "white",
+              "ba": "white"
+            },
+            "turn": "black",
+            "K": [
+              "ca"
+            ],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "ca",
+          "played": "black",
+          "event": "k-",
+          "state": {
+            "i": 4,
+            "board": {
+              "aa": "black",
+              "bb": "black",
+              "ac": "black",
+              "bc": "black",
+              "bd": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "cd": "white",
+              "ca": "black"
+            },
+            "turn": "white",
+            "K": [
+              "ba"
+            ],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Ko"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 2,
+          "end": 4,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 0,
+          "ko": 2,
+          "result": "Ko"
+        }
+      ],
+      "result": "Ko",
+      "traces": {
+        "p": [
+          "",
+          ""
+        ],
+        "k": [
+          "",
+          "+-"
+        ]
+      },
+      "ko_value": [
+        "0",
+        "1/2",
+        "0",
+        "1/4"
+      ]
+    }
+  },
+  {
+    "id": "KO-PASS",
+    "board": "KO-001",
+    "moves": [
+      "pass",
+      "ba"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "aa": "black",
+              "bb": "black",
+              "ac": "black",
+              "bc": "black",
+              "bd": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "cd": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "pass",
+          "played": "white",
+          "event": "p-",
+          "state": {
+            "i": 1,
+            "board": {
+              "aa": "black",
+              "bb": "black",
+              "ac": "black",
+              "bc": "black",
+              "bd": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "cd": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "ba",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 2,
+            "board": {
+              "aa": "black",
+              "bb": "black",
+              "ac": "black",
+              "bc": "black",
+              "bd": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "cd": "white",
+              "ba": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Alive"
+          }
+        }
+      ],
+      "cycles": [],
+      "result": "Alive"
+    }
+  },
+  {
+    "id": "KO-CA",
+    "board": "KO-001",
+    "moves": [
+      "ca",
+      "ba"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "aa": "black",
+              "bb": "black",
+              "ac": "black",
+              "bc": "black",
+              "bd": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "cd": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "ca",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 1,
+            "board": {
+              "aa": "black",
+              "bb": "black",
+              "ac": "black",
+              "bc": "black",
+              "bd": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "cd": "white",
+              "ca": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "ba",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 2,
+            "board": {
+              "aa": "black",
+              "bb": "black",
+              "ac": "black",
+              "bc": "black",
+              "bd": "black",
+              "da": "white",
+              "cb": "white",
+              "db": "white",
+              "cc": "white",
+              "cd": "white",
+              "ca": "white",
+              "ba": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "bb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Alive"
+          }
+        }
+      ],
+      "cycles": [],
+      "result": "Alive"
+    }
+  },
+  {
+    "id": "CAP-PASS",
+    "board": "CAP-001",
+    "moves": [
+      "pass",
+      "ab"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "ba": "black",
+              "aa": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "aa"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "pass",
+          "played": "black",
+          "event": "p-",
+          "state": {
+            "i": 1,
+            "board": {
+              "ba": "black",
+              "aa": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "aa"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "ab",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 2,
+            "board": {
+              "ba": "black",
+              "aa": "white",
+              "ab": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "aa"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Alive"
+          }
+        }
+      ],
+      "cycles": [],
+      "result": "Alive"
+    }
+  },
+  {
+    "id": "KO-008-DA",
+    "board": "KO-008",
+    "title": "初手に黒 da を打つ変化",
+    "moves": [
+      "da",
+      "aa",
+      "ba",
+      "aa"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "ba": "black",
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ca": "white",
+              "fa": "white",
+              "bb": "white",
+              "cb": "white",
+              "fb": "white",
+              "fc": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white",
+              "ae": "white",
+              "be": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "ec"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "da",
+          "played": "black",
+          "event": "—",
+          "state": {
+            "i": 1,
+            "board": {
+              "ba": "black",
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ca": "white",
+              "fa": "white",
+              "bb": "white",
+              "cb": "white",
+              "fb": "white",
+              "fc": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white",
+              "ae": "white",
+              "be": "white",
+              "da": "black"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "ec"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "aa",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 2,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ca": "white",
+              "fa": "white",
+              "bb": "white",
+              "cb": "white",
+              "fb": "white",
+              "fc": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white",
+              "ae": "white",
+              "be": "white",
+              "da": "black",
+              "aa": "white"
+            },
+            "turn": "black",
+            "K": [
+              "ba"
+            ],
+            "R": [
+              "ec"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "ba",
+          "played": "black",
+          "event": "k-",
+          "state": {
+            "i": 3,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ca": "white",
+              "fa": "white",
+              "bb": "white",
+              "cb": "white",
+              "fb": "white",
+              "fc": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white",
+              "ae": "white",
+              "be": "white",
+              "da": "black",
+              "ba": "black"
+            },
+            "turn": "white",
+            "K": [
+              "aa"
+            ],
+            "R": [
+              "ec"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "aa",
+          "played": "white",
+          "event": "k+",
+          "state": {
+            "i": 4,
+            "board": {
+              "ea": "black",
+              "ab": "black",
+              "eb": "black",
+              "bc": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ca": "white",
+              "fa": "white",
+              "bb": "white",
+              "cb": "white",
+              "fb": "white",
+              "fc": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "fd": "white",
+              "ae": "white",
+              "be": "white",
+              "da": "black",
+              "aa": "white"
+            },
+            "turn": "black",
+            "K": [
+              "ba"
+            ],
+            "R": [
+              "ec"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Ko"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 2,
+          "end": 4,
+          "delta": [
+            0,
+            0
+          ],
+          "passes": 0,
+          "ko": 2,
+          "result": "Ko"
+        }
+      ],
+      "result": "Ko",
+      "traces": {
+        "p": [
+          "",
+          ""
+        ],
+        "k": [
+          "",
+          "-+"
+        ]
+      },
+      "ko_value": [
+        "0",
+        "-1/2",
+        "0",
+        "-1/4"
+      ]
+    }
+  },
+  {
+    "id": "TWO-PASS",
+    "board": "KO-002",
+    "title": "黒が初手にパスする",
+    "moves": [
+      "pass",
+      "cb",
+      "bb",
+      "pass"
+    ],
+    "analysis": {
+      "rows": [
+        {
+          "i": 0,
+          "move": null,
+          "played": null,
+          "event": "—",
+          "state": {
+            "i": 0,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ba": "white",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 1,
+          "move": "pass",
+          "played": "black",
+          "event": "p+",
+          "state": {
+            "i": 1,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "bb": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ba": "white",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white"
+            },
+            "turn": "white",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 2,
+          "move": "cb",
+          "played": "white",
+          "event": "—",
+          "state": {
+            "i": 2,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ba": "white",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "cb": "white"
+            },
+            "turn": "black",
+            "K": [
+              "bb"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 3,
+          "move": "bb",
+          "played": "black",
+          "event": "k-",
+          "state": {
+            "i": 3,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ba": "white",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "bb": "black"
+            },
+            "turn": "white",
+            "K": [
+              "cb"
+            ],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": null
+          }
+        },
+        {
+          "i": 4,
+          "move": "pass",
+          "played": "white",
+          "event": "p-",
+          "state": {
+            "i": 4,
+            "board": {
+              "ca": "black",
+              "ea": "black",
+              "db": "black",
+              "eb": "black",
+              "cc": "black",
+              "dc": "black",
+              "ec": "black",
+              "ba": "white",
+              "ab": "white",
+              "bc": "white",
+              "ad": "white",
+              "bd": "white",
+              "cd": "white",
+              "dd": "white",
+              "ed": "white",
+              "bb": "black"
+            },
+            "turn": "black",
+            "K": [],
+            "R": [
+              "eb"
+            ],
+            "ep": 1,
+            "ek": 1,
+            "automatic": "",
+            "outcome": "Dead"
+          }
+        }
+      ],
+      "cycles": [
+        {
+          "start": 0,
+          "end": 4,
+          "delta": [
+            0,
+            -1
+          ],
+          "passes": 2,
+          "ko": 1,
+          "result": "Dead"
+        }
+      ],
+      "result": "Dead"
+    }
+  }
+]

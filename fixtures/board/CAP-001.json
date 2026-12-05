@@ -1,0 +1,68 @@
+{
+  "title": "一手捕獲",
+  "size": 3,
+  "black": [
+    "ba"
+  ],
+  "white": [
+    "aa"
+  ],
+  "q": [
+    "ab"
+  ],
+  "targets": [
+    "aa"
+  ],
+  "defender": "white",
+  "turn": "black",
+  "source": "one_move_capture",
+  "status": "minimax-checked",
+  "expected": "Dead",
+  "trace": {
+    "moves": [
+      "ab"
+    ],
+    "states": [
+      {
+        "i": 0,
+        "board": {
+          "ba": "black",
+          "aa": "white"
+        },
+        "turn": "black",
+        "K": [],
+        "R": [
+          "aa"
+        ],
+        "ep": 1,
+        "ek": 1,
+        "automatic": "",
+        "outcome": null
+      },
+      {
+        "i": 1,
+        "board": {
+          "ba": "black",
+          "ab": "black"
+        },
+        "turn": "white",
+        "K": [],
+        "R": [],
+        "ep": 1,
+        "ek": 1,
+        "automatic": "",
+        "outcome": "Dead"
+      }
+    ]
+  },
+  "optimal_moves": [
+    "ab"
+  ],
+  "optimal_line": [
+    "ab"
+  ],
+  "root_values": {
+    "ab": "Dead",
+    "pass": "Alive"
+  }
+}

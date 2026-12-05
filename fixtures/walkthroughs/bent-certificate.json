@@ -1,0 +1,31 @@
+{
+  "states": 176,
+  "ranked": 117,
+  "root_rank": 15,
+  "root_moves": {
+    "pass": 16,
+    "ab": 14,
+    "da": null
+  },
+  "white_responses": {
+    "pass": 1,
+    "da": 13
+  },
+  "longest_line": [
+    "ab",
+    "da",
+    "ba",
+    "pass",
+    "aa",
+    "pass",
+    "ab",
+    "ca",
+    "aa",
+    "pass",
+    "ab",
+    "ba",
+    "aa",
+    "pass",
+    "ab"
+  ]
+}

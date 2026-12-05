@@ -1,0 +1,249 @@
+{
+  "title": "一眼ずつのセキ",
+  "size": 4,
+  "black": [
+    "ab",
+    "ac",
+    "ad",
+    "ba",
+    "bb",
+    "bd"
+  ],
+  "white": [
+    "ca",
+    "cb",
+    "cc",
+    "cd",
+    "da",
+    "db",
+    "dc"
+  ],
+  "q": "all",
+  "targets": [
+    "cc"
+  ],
+  "defender": "white",
+  "turn": "black",
+  "source": "seki_pass_settlement",
+  "status": "minimax-checked",
+  "expected": "Alive",
+  "trace": {
+    "moves": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "pass"
+    ],
+    "states": [
+      {
+        "i": 0,
+        "board": {
+          "ab": "black",
+          "ac": "black",
+          "ad": "black",
+          "ba": "black",
+          "bb": "black",
+          "bd": "black",
+          "ca": "white",
+          "cb": "white",
+          "cc": "white",
+          "cd": "white",
+          "da": "white",
+          "db": "white",
+          "dc": "white"
+        },
+        "turn": "black",
+        "K": [],
+        "R": [
+          "cc"
+        ],
+        "ep": 1,
+        "ek": 1,
+        "automatic": "",
+        "outcome": null
+      },
+      {
+        "i": 1,
+        "board": {
+          "ab": "black",
+          "ac": "black",
+          "ad": "black",
+          "ba": "black",
+          "bb": "black",
+          "bd": "black",
+          "ca": "white",
+          "cb": "white",
+          "cc": "white",
+          "cd": "white",
+          "da": "white",
+          "db": "white",
+          "dc": "white"
+        },
+        "turn": "white",
+        "K": [],
+        "R": [
+          "cc"
+        ],
+        "ep": 1,
+        "ek": 1,
+        "automatic": "",
+        "outcome": null
+      },
+      {
+        "i": 2,
+        "board": {
+          "ab": "black",
+          "ac": "black",
+          "ad": "black",
+          "ba": "black",
+          "bb": "black",
+          "bd": "black",
+          "ca": "white",
+          "cb": "white",
+          "cc": "white",
+          "cd": "white",
+          "da": "white",
+          "db": "white",
+          "dc": "white"
+        },
+        "turn": "black",
+        "K": [],
+        "R": [
+          "cc"
+        ],
+        "ep": 0,
+        "ek": 1,
+        "automatic": "deactivate-pass",
+        "outcome": null
+      },
+      {
+        "i": 3,
+        "board": {
+          "ab": "black",
+          "ac": "black",
+          "ad": "black",
+          "ba": "black",
+          "bb": "black",
+          "bd": "black",
+          "ca": "white",
+          "cb": "white",
+          "cc": "white",
+          "cd": "white",
+          "da": "white",
+          "db": "white",
+          "dc": "white"
+        },
+        "turn": "white",
+        "K": [],
+        "R": [
+          "cc"
+        ],
+        "ep": 0,
+        "ek": 1,
+        "automatic": "",
+        "outcome": null
+      },
+      {
+        "i": 4,
+        "board": {
+          "ab": "black",
+          "ac": "black",
+          "ad": "black",
+          "ba": "black",
+          "bb": "black",
+          "bd": "black",
+          "ca": "white",
+          "cb": "white",
+          "cc": "white",
+          "cd": "white",
+          "da": "white",
+          "db": "white",
+          "dc": "white"
+        },
+        "turn": "black",
+        "K": [],
+        "R": [
+          "cc"
+        ],
+        "ep": 0,
+        "ek": 0,
+        "automatic": "deactivate-ko",
+        "outcome": null
+      },
+      {
+        "i": 5,
+        "board": {
+          "ab": "black",
+          "ac": "black",
+          "ad": "black",
+          "ba": "black",
+          "bb": "black",
+          "bd": "black",
+          "ca": "white",
+          "cb": "white",
+          "cc": "white",
+          "cd": "white",
+          "da": "white",
+          "db": "white",
+          "dc": "white"
+        },
+        "turn": "white",
+        "K": [],
+        "R": [
+          "cc"
+        ],
+        "ep": 0,
+        "ek": 0,
+        "automatic": "",
+        "outcome": null
+      },
+      {
+        "i": 6,
+        "board": {
+          "ab": "black",
+          "ac": "black",
+          "ad": "black",
+          "ba": "black",
+          "bb": "black",
+          "bd": "black",
+          "ca": "white",
+          "cb": "white",
+          "cc": "white",
+          "cd": "white",
+          "da": "white",
+          "db": "white",
+          "dc": "white"
+        },
+        "turn": "black",
+        "K": [],
+        "R": [
+          "cc"
+        ],
+        "ep": 0,
+        "ek": 0,
+        "automatic": "",
+        "outcome": "Alive"
+      }
+    ]
+  },
+  "optimal_moves": [
+    "aa",
+    "bc",
+    "pass"
+  ],
+  "optimal_line": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "pass"
+  ],
+  "root_values": {
+    "aa": "Alive",
+    "bc": "Alive",
+    "pass": "Alive"
+  }
+}

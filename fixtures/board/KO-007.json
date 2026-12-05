@@ -1,0 +1,104 @@
+{
+  "title": "駄目付き万年コウ",
+  "size": 9,
+  "black": [
+    "ea",
+    "ab",
+    "eb",
+    "ac",
+    "bc",
+    "cc",
+    "dc",
+    "ec"
+  ],
+  "white": [
+    "aa",
+    "ca",
+    "bb",
+    "cb",
+    "fa",
+    "fb",
+    "fc",
+    "bd",
+    "cd",
+    "dd",
+    "ed",
+    "fd",
+    "ae"
+  ],
+  "q": [
+    "ba",
+    "da",
+    "db",
+    "aa",
+    "ca",
+    "ea",
+    "ab",
+    "bb",
+    "cb",
+    "eb",
+    "ac",
+    "bc",
+    "cc",
+    "dc",
+    "ec",
+    "ad"
+  ],
+  "targets": [
+    "ec"
+  ],
+  "defender": "black",
+  "turn": "white",
+  "status": "minimax-checked",
+  "expected": "Ko",
+  "optimal_moves": [
+    "pass"
+  ],
+  "optimal_line": [
+    "pass",
+    "pass",
+    "ad",
+    "ba",
+    "pass",
+    "pass",
+    "aa",
+    "pass",
+    "da",
+    "ba",
+    "aa",
+    "ba"
+  ],
+  "root_values": {
+    "ba": "Alive",
+    "da": [
+      "1",
+      "3/2",
+      "0",
+      "-1/4"
+    ],
+    "db": [
+      "1",
+      "3/2",
+      "0",
+      "-1/4"
+    ],
+    "ad": [
+      "1/2",
+      "1/2",
+      "1/4",
+      "1/4"
+    ],
+    "pass": [
+      "-1/2",
+      "1/2",
+      "-1/4",
+      "1/4"
+    ]
+  },
+  "expected_value": [
+    "-1/2",
+    "1/2",
+    "-1/4",
+    "1/4"
+  ]
+}

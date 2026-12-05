@@ -1,0 +1,73 @@
+{
+  "title": "長生",
+  "size": 9,
+  "black": [
+    "ca",
+    "da",
+    "ga",
+    "ab",
+    "eb",
+    "fb",
+    "ac",
+    "bc",
+    "cc",
+    "dc",
+    "ec"
+  ],
+  "white": [
+    "ba",
+    "fa",
+    "bb",
+    "cb",
+    "db",
+    "gb",
+    "hb",
+    "fc",
+    "ad",
+    "bd",
+    "cd",
+    "dd",
+    "ed",
+    "fd"
+  ],
+  "q": [
+    "aa",
+    "ba",
+    "ca",
+    "da",
+    "ea",
+    "fa",
+    "ab",
+    "bb",
+    "cb",
+    "db",
+    "eb",
+    "fb",
+    "ac",
+    "bc",
+    "cc",
+    "dc",
+    "ec"
+  ],
+  "targets": [
+    "ab"
+  ],
+  "defender": "black",
+  "turn": "white",
+  "status": "minimax-checked",
+  "expected": "Alive",
+  "optimal_moves": [
+    "ea",
+    "pass"
+  ],
+  "optimal_line": [
+    "ea",
+    "da",
+    "fa",
+    "ca"
+  ],
+  "root_values": {
+    "ea": "Alive",
+    "pass": "Alive"
+  }
+}

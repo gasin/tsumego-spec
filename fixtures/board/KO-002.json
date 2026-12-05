@@ -1,0 +1,77 @@
+{
+  "title": "二段コウ",
+  "size": 5,
+  "black": [
+    "ca",
+    "ea",
+    "bb",
+    "db",
+    "eb",
+    "cc",
+    "dc",
+    "ec"
+  ],
+  "white": [
+    "ba",
+    "ab",
+    "bc",
+    "ad",
+    "bd",
+    "cd",
+    "dd",
+    "ed"
+  ],
+  "q": [
+    "aa",
+    "ab",
+    "ac",
+    "ba",
+    "bb",
+    "ca",
+    "cb",
+    "cc",
+    "da",
+    "db",
+    "dc",
+    "ea",
+    "eb",
+    "ec"
+  ],
+  "targets": [
+    "eb"
+  ],
+  "defender": "black",
+  "turn": "black",
+  "source": "two_stage_ko_reference",
+  "legacy_fixed": [],
+  "status": "minimax-checked",
+  "expected": "Ko",
+  "expected_value": [
+    "1/2",
+    "1/2",
+    "1/4",
+    "1/4"
+  ],
+  "optimal_moves": [
+    "aa"
+  ],
+  "optimal_line": [
+    "aa",
+    "ba",
+    "pass",
+    "cb",
+    "bb",
+    "pass"
+  ],
+  "root_values": {
+    "aa": [
+      "1/2",
+      "1/2",
+      "1/4",
+      "1/4"
+    ],
+    "da": "Dead",
+    "cb": "Dead",
+    "pass": "Dead"
+  }
+}

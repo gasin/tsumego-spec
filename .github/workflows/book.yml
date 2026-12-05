@@ -1,0 +1,76 @@
+name: mdBook
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install mdBook
+        run: |
+          curl --fail --silent --show-error --location https://github.com/rust-lang/mdBook/releases/download/v0.5.4/mdbook-v0.5.4-x86_64-unknown-linux-gnu.tar.gz -o /tmp/mdbook.tar.gz
+          mkdir -p "$RUNNER_TEMP/mdbook"
+          tar -xzf /tmp/mdbook.tar.gz -C "$RUNNER_TEMP/mdbook"
+          echo "$RUNNER_TEMP/mdbook" >> "$GITHUB_PATH"
+      - name: Check example fixtures
+        run: |
+          python3 scripts/check_walkthroughs.py
+          python3 scripts/check_example_minimax.py
+      - name: Build
+        run: |
+          mdbook --version
+          mdbook build book
+          test -f book/book/index.html
+      - name: Upload private preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: mdbook
+          path: book/book/
+          if-no-files-found: error
+      - name: Upload Pages artifact
+        if: github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: book/book/
+
+  verify-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install Elan
+        run: |
+          curl --fail --silent --show-error --location https://github.com/leanprover/elan/releases/download/v4.1.2/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP"
+          "$RUNNER_TEMP/elan-init" -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check Lean proofs
+        run: |
+          lean --version
+          bash scripts/check-lean.sh
+
+  deploy:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [build, verify-lean]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

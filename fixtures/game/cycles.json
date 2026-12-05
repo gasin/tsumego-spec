@@ -1,0 +1,86 @@
+[
+  {
+    "id": "CY-01",
+    "ep": 1,
+    "ek": 1,
+    "delta": [
+      1,
+      -1
+    ],
+    "passes": 1,
+    "ko": 1,
+    "expected": "Alive"
+  },
+  {
+    "id": "CY-02",
+    "ep": 1,
+    "ek": 1,
+    "delta": [
+      -1,
+      1
+    ],
+    "passes": 1,
+    "ko": 1,
+    "expected": "Dead"
+  },
+  {
+    "id": "CY-03",
+    "ep": 1,
+    "ek": 1,
+    "delta": [
+      0,
+      0
+    ],
+    "passes": 2,
+    "ko": 2,
+    "expected": "Ko"
+  },
+  {
+    "id": "CY-04",
+    "ep": 1,
+    "ek": 1,
+    "delta": [
+      0,
+      0
+    ],
+    "passes": 0,
+    "ko": 0,
+    "expected": "Alive"
+  },
+  {
+    "id": "CY-05",
+    "ep": 1,
+    "ek": 1,
+    "delta": [
+      0,
+      0
+    ],
+    "passes": 2,
+    "ko": 0,
+    "expected": "deactivate-pass"
+  },
+  {
+    "id": "CY-06",
+    "ep": 0,
+    "ek": 1,
+    "delta": [
+      0,
+      0
+    ],
+    "passes": 2,
+    "ko": 0,
+    "expected": "deactivate-ko"
+  },
+  {
+    "id": "CY-07",
+    "ep": 0,
+    "ek": 0,
+    "delta": [
+      0,
+      0
+    ],
+    "passes": 2,
+    "ko": 0,
+    "expected": "Alive"
+  }
+]

@@ -1,0 +1,131 @@
+{
+  "title": "一手ヨセ二段コウ",
+  "size": 9,
+  "black": [
+    "aa",
+    "ea",
+    "bb",
+    "eb",
+    "ac",
+    "dc",
+    "dd",
+    "ce",
+    "af",
+    "cf",
+    "bg",
+    "cg",
+    "ah",
+    "bh"
+  ],
+  "white": [
+    "ba",
+    "da",
+    "cb",
+    "db",
+    "cc",
+    "bd",
+    "cd",
+    "be",
+    "bf"
+  ],
+  "q": [
+    "aa",
+    "ba",
+    "ca",
+    "da",
+    "ab",
+    "bb",
+    "cb",
+    "db",
+    "ac",
+    "bc",
+    "cc",
+    "ad",
+    "bd",
+    "cd",
+    "be",
+    "bf",
+    "ae",
+    "ag",
+    "af"
+  ],
+  "targets": [
+    "cb"
+  ],
+  "defender": "white",
+  "turn": "white",
+  "source": "one_approach_two_stage_ko_reference",
+  "legacy_fixed": [
+    "ea",
+    "eb",
+    "dc",
+    "dd",
+    "ce",
+    "af",
+    "cf",
+    "bg",
+    "cg"
+  ],
+  "status": "minimax-checked",
+  "expected": "Ko",
+  "legacy_fixed_without_external_liberty": [
+    "af"
+  ],
+  "expected_value": [
+    "3/2",
+    "3/2",
+    "-1/4",
+    "-1/4"
+  ],
+  "optimal_moves": [
+    "ab"
+  ],
+  "optimal_line": [
+    "ab",
+    "aa",
+    "pass",
+    "ca",
+    "pass",
+    "bc",
+    "ba",
+    "pass",
+    "ab",
+    "aa",
+    "pass",
+    "ca",
+    "ba"
+  ],
+  "root_values": {
+    "ca": "Dead",
+    "ab": [
+      "3/2",
+      "3/2",
+      "-1/4",
+      "-1/4"
+    ],
+    "bc": [
+      "1",
+      "1/2",
+      "0",
+      "1/4"
+    ],
+    "ad": [
+      "0",
+      "-1/2",
+      "0",
+      "-1/4"
+    ],
+    "ae": [
+      "0",
+      "-1/2",
+      "0",
+      "-1/4"
+    ],
+    "pass": [
+      "1/2",
+      "3/2",
+      "1/4",
+      "-1/4"
+    ]
+  }
+}

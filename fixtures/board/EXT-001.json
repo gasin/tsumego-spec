@@ -1,0 +1,23 @@
+{
+  "title": "外部呼吸点",
+  "size": 3,
+  "black": [
+    "ba"
+  ],
+  "white": [
+    "aa"
+  ],
+  "q": [
+    "bb"
+  ],
+  "targets": [
+    "aa"
+  ],
+  "defender": "white",
+  "turn": "black",
+  "status": "minimax-checked",
+  "expected": "Alive",
+  "optimal_moves": [],
+  "optimal_line": [],
+  "root_values": {}
+}

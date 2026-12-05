@@ -1,0 +1,88 @@
+{
+  "title": "一手ヨセコウ",
+  "size": 9,
+  "black": [
+    "aa",
+    "ea",
+    "bb",
+    "cb",
+    "db",
+    "eb",
+    "ac",
+    "bc"
+  ],
+  "white": [
+    "ba",
+    "fa",
+    "fb",
+    "cc",
+    "dc",
+    "ec",
+    "fc",
+    "ad",
+    "bd",
+    "cd"
+  ],
+  "q": [
+    "ab",
+    "ca",
+    "da",
+    "aa",
+    "ba",
+    "ea",
+    "bb",
+    "cb",
+    "db",
+    "eb",
+    "ac",
+    "bc"
+  ],
+  "targets": [
+    "bb"
+  ],
+  "defender": "black",
+  "turn": "white",
+  "source": "one_approach_ko_reference",
+  "legacy_fixed": [
+    "fa",
+    "fb",
+    "cc",
+    "dc",
+    "ec",
+    "fc",
+    "ad",
+    "bd",
+    "cd"
+  ],
+  "status": "minimax-checked",
+  "expected": "Ko",
+  "legacy_fixed_without_external_liberty": [],
+  "expected_value": [
+    "1",
+    "1/2",
+    "0",
+    "1/4"
+  ],
+  "optimal_moves": [
+    "ab"
+  ],
+  "optimal_line": [
+    "ab",
+    "pass",
+    "ca",
+    "aa",
+    "ab",
+    "aa"
+  ],
+  "root_values": {
+    "ca": "Alive",
+    "da": "Alive",
+    "ab": [
+      "1",
+      "1/2",
+      "0",
+      "1/4"
+    ],
+    "pass": "Alive"
+  }
+}

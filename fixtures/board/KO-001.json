@@ -1,0 +1,202 @@
+{
+  "title": "本コウ（4路盤）",
+  "size": 4,
+  "black": [
+    "aa",
+    "bb",
+    "ac",
+    "bc",
+    "bd"
+  ],
+  "white": [
+    "da",
+    "cb",
+    "db",
+    "cc",
+    "cd"
+  ],
+  "q": [
+    "aa",
+    "ab",
+    "ac",
+    "ad",
+    "ba",
+    "bb",
+    "bc",
+    "bd",
+    "ca"
+  ],
+  "targets": [
+    "bb"
+  ],
+  "defender": "black",
+  "turn": "white",
+  "status": "minimax-checked",
+  "expected": "Ko",
+  "source": "https://github.com/gasin/golver/blob/main/fixtures/benchmarks/4x4_ko.sgf",
+  "trace": {
+    "moves": [
+      "ba",
+      "ca",
+      "ba",
+      "ca"
+    ],
+    "states": [
+      {
+        "i": 0,
+        "board": {
+          "aa": "black",
+          "bb": "black",
+          "ac": "black",
+          "bc": "black",
+          "bd": "black",
+          "da": "white",
+          "cb": "white",
+          "db": "white",
+          "cc": "white",
+          "cd": "white"
+        },
+        "turn": "white",
+        "K": [],
+        "R": [
+          "bb"
+        ],
+        "ep": 1,
+        "ek": 1,
+        "automatic": "",
+        "outcome": null
+      },
+      {
+        "i": 1,
+        "board": {
+          "aa": "black",
+          "bb": "black",
+          "ac": "black",
+          "bc": "black",
+          "bd": "black",
+          "da": "white",
+          "cb": "white",
+          "db": "white",
+          "cc": "white",
+          "cd": "white",
+          "ba": "white"
+        },
+        "turn": "black",
+        "K": [],
+        "R": [
+          "bb"
+        ],
+        "ep": 1,
+        "ek": 1,
+        "automatic": "",
+        "outcome": null
+      },
+      {
+        "i": 2,
+        "board": {
+          "aa": "black",
+          "bb": "black",
+          "ac": "black",
+          "bc": "black",
+          "bd": "black",
+          "da": "white",
+          "cb": "white",
+          "db": "white",
+          "cc": "white",
+          "cd": "white",
+          "ca": "black"
+        },
+        "turn": "white",
+        "K": [
+          "ba"
+        ],
+        "R": [
+          "bb"
+        ],
+        "ep": 1,
+        "ek": 1,
+        "automatic": "",
+        "outcome": null
+      },
+      {
+        "i": 3,
+        "board": {
+          "aa": "black",
+          "bb": "black",
+          "ac": "black",
+          "bc": "black",
+          "bd": "black",
+          "da": "white",
+          "cb": "white",
+          "db": "white",
+          "cc": "white",
+          "cd": "white",
+          "ba": "white"
+        },
+        "turn": "black",
+        "K": [
+          "ca"
+        ],
+        "R": [
+          "bb"
+        ],
+        "ep": 1,
+        "ek": 1,
+        "automatic": "",
+        "outcome": null
+      },
+      {
+        "i": 4,
+        "board": {
+          "aa": "black",
+          "bb": "black",
+          "ac": "black",
+          "bc": "black",
+          "bd": "black",
+          "da": "white",
+          "cb": "white",
+          "db": "white",
+          "cc": "white",
+          "cd": "white",
+          "ca": "black"
+        },
+        "turn": "white",
+        "K": [
+          "ba"
+        ],
+        "R": [
+          "bb"
+        ],
+        "ep": 1,
+        "ek": 1,
+        "automatic": "",
+        "outcome": "Ko"
+      }
+    ]
+  },
+  "expected_value": [
+    "0",
+    "1/2",
+    "0",
+    "1/4"
+  ],
+  "optimal_moves": [
+    "ba"
+  ],
+  "optimal_line": [
+    "ba",
+    "ca",
+    "ba",
+    "ca"
+  ],
+  "root_values": {
+    "ba": [
+      "0",
+      "1/2",
+      "0",
+      "1/4"
+    ],
+    "ca": "Alive",
+    "pass": "Alive"
+  }
+}

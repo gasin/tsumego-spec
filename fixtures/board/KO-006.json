@@ -1,0 +1,88 @@
+{
+  "title": "万年コウ2（aaを空けて黒ba）",
+  "size": 9,
+  "black": [
+    "ea",
+    "ab",
+    "eb",
+    "ac",
+    "bc",
+    "cc",
+    "dc",
+    "ec",
+    "ba"
+  ],
+  "white": [
+    "ca",
+    "bb",
+    "cb",
+    "fa",
+    "fb",
+    "fc",
+    "ad",
+    "bd",
+    "cd",
+    "dd",
+    "ed",
+    "fd"
+  ],
+  "q": [
+    "ba",
+    "da",
+    "db",
+    "aa",
+    "ca",
+    "ea",
+    "ab",
+    "bb",
+    "cb",
+    "eb",
+    "ac",
+    "bc",
+    "cc",
+    "dc",
+    "ec"
+  ],
+  "targets": [
+    "ec"
+  ],
+  "defender": "black",
+  "turn": "white",
+  "status": "minimax-checked",
+  "expected": "Ko",
+  "expected_value": [
+    "-1/2",
+    "1/2",
+    "-1/4",
+    "1/4"
+  ],
+  "optimal_moves": [
+    "pass"
+  ],
+  "optimal_line": [
+    "pass",
+    "pass",
+    "aa",
+    "pass",
+    "da",
+    "ba",
+    "aa",
+    "ba"
+  ],
+  "root_values": {
+    "aa": [
+      "1/2",
+      "1/2",
+      "1/4",
+      "1/4"
+    ],
+    "da": "Alive",
+    "db": "Alive",
+    "pass": [
+      "-1/2",
+      "1/2",
+      "-1/4",
+      "1/4"
+    ]
+  }
+}

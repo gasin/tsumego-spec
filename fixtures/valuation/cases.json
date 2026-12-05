@@ -1,0 +1,86 @@
+[
+  {
+    "id": "VAL-001",
+    "prefix": "",
+    "period": "+-",
+    "mu": "1/2",
+    "beta": "1/4"
+  },
+  {
+    "id": "VAL-002",
+    "prefix": "",
+    "period": "-+",
+    "mu": "-1/2",
+    "beta": "-1/4"
+  },
+  {
+    "id": "VAL-003",
+    "prefix": "++--",
+    "period": "",
+    "mu": "0",
+    "beta": "4"
+  },
+  {
+    "id": "VAL-004",
+    "prefix": "+-+-",
+    "period": "",
+    "mu": "0",
+    "beta": "2"
+  },
+  {
+    "id": "VAL-005",
+    "prefix": "-+",
+    "period": "+-",
+    "mu": "1/2",
+    "beta": "-7/4"
+  },
+  {
+    "id": "VAL-006",
+    "prefix": "",
+    "period": "+--+",
+    "mu": "0",
+    "beta": "1/2"
+  },
+  {
+    "id": "VAL-007",
+    "prefix": "",
+    "period": "-++-",
+    "mu": "0",
+    "beta": "-1/2"
+  },
+  {
+    "id": "VAL-008",
+    "prefix": "+--+",
+    "period": "",
+    "mu": "0",
+    "beta": "0"
+  },
+  {
+    "id": "VAL-009",
+    "prefix": "-++-",
+    "period": "",
+    "mu": "0",
+    "beta": "0"
+  },
+  {
+    "id": "VAL-010",
+    "prefix": "+",
+    "period": "-+",
+    "mu": "1/2",
+    "beta": "1/4"
+  },
+  {
+    "id": "VAL-011",
+    "prefix": "",
+    "period": "+--+-++-",
+    "mu": "0",
+    "beta": "0"
+  },
+  {
+    "id": "VAL-012",
+    "prefix": "",
+    "period": "-++-+--+",
+    "mu": "0",
+    "beta": "0"
+  }
+]

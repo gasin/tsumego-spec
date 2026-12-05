@@ -1,0 +1,297 @@
+{
+  "title": "隅の曲がり四目",
+  "size": 9,
+  "black": [
+    "aa",
+    "ba",
+    "ca",
+    "fa",
+    "fb",
+    "cc",
+    "dc",
+    "ec",
+    "fc",
+    "ad",
+    "bd",
+    "cd"
+  ],
+  "white": [
+    "ea",
+    "bb",
+    "cb",
+    "db",
+    "eb",
+    "ac",
+    "bc"
+  ],
+  "q": [
+    "aa",
+    "ba",
+    "ca",
+    "da",
+    "ea",
+    "ab",
+    "bb",
+    "cb",
+    "db",
+    "eb",
+    "ac",
+    "bc"
+  ],
+  "targets": [
+    "bb"
+  ],
+  "defender": "white",
+  "turn": "black",
+  "source": "bent_four_reference",
+  "legacy_fixed": [
+    "fa",
+    "fb",
+    "cc",
+    "dc",
+    "ec",
+    "fc",
+    "ad",
+    "bd",
+    "cd"
+  ],
+  "status": "minimax-checked",
+  "expected": "Dead",
+  "legacy_fixed_without_external_liberty": [],
+  "trace": {
+    "moves": [
+      "pass",
+      "pass",
+      "pass",
+      "pass",
+      "ab"
+    ],
+    "states": [
+      {
+        "i": 0,
+        "board": {
+          "aa": "black",
+          "ba": "black",
+          "ca": "black",
+          "fa": "black",
+          "fb": "black",
+          "cc": "black",
+          "dc": "black",
+          "ec": "black",
+          "fc": "black",
+          "ad": "black",
+          "bd": "black",
+          "cd": "black",
+          "ea": "white",
+          "bb": "white",
+          "cb": "white",
+          "db": "white",
+          "eb": "white",
+          "ac": "white",
+          "bc": "white"
+        },
+        "turn": "black",
+        "K": [],
+        "R": [
+          "bb"
+        ],
+        "ep": 1,
+        "ek": 1,
+        "automatic": "",
+        "outcome": null
+      },
+      {
+        "i": 1,
+        "board": {
+          "aa": "black",
+          "ba": "black",
+          "ca": "black",
+          "fa": "black",
+          "fb": "black",
+          "cc": "black",
+          "dc": "black",
+          "ec": "black",
+          "fc": "black",
+          "ad": "black",
+          "bd": "black",
+          "cd": "black",
+          "ea": "white",
+          "bb": "white",
+          "cb": "white",
+          "db": "white",
+          "eb": "white",
+          "ac": "white",
+          "bc": "white"
+        },
+        "turn": "white",
+        "K": [],
+        "R": [
+          "bb"
+        ],
+        "ep": 1,
+        "ek": 1,
+        "automatic": "",
+        "outcome": null
+      },
+      {
+        "i": 2,
+        "board": {
+          "aa": "black",
+          "ba": "black",
+          "ca": "black",
+          "fa": "black",
+          "fb": "black",
+          "cc": "black",
+          "dc": "black",
+          "ec": "black",
+          "fc": "black",
+          "ad": "black",
+          "bd": "black",
+          "cd": "black",
+          "ea": "white",
+          "bb": "white",
+          "cb": "white",
+          "db": "white",
+          "eb": "white",
+          "ac": "white",
+          "bc": "white"
+        },
+        "turn": "black",
+        "K": [],
+        "R": [
+          "bb"
+        ],
+        "ep": 0,
+        "ek": 1,
+        "automatic": "deactivate-pass",
+        "outcome": null
+      },
+      {
+        "i": 3,
+        "board": {
+          "aa": "black",
+          "ba": "black",
+          "ca": "black",
+          "fa": "black",
+          "fb": "black",
+          "cc": "black",
+          "dc": "black",
+          "ec": "black",
+          "fc": "black",
+          "ad": "black",
+          "bd": "black",
+          "cd": "black",
+          "ea": "white",
+          "bb": "white",
+          "cb": "white",
+          "db": "white",
+          "eb": "white",
+          "ac": "white",
+          "bc": "white"
+        },
+        "turn": "white",
+        "K": [],
+        "R": [
+          "bb"
+        ],
+        "ep": 0,
+        "ek": 1,
+        "automatic": "",
+        "outcome": null
+      },
+      {
+        "i": 4,
+        "board": {
+          "aa": "black",
+          "ba": "black",
+          "ca": "black",
+          "fa": "black",
+          "fb": "black",
+          "cc": "black",
+          "dc": "black",
+          "ec": "black",
+          "fc": "black",
+          "ad": "black",
+          "bd": "black",
+          "cd": "black",
+          "ea": "white",
+          "bb": "white",
+          "cb": "white",
+          "db": "white",
+          "eb": "white",
+          "ac": "white",
+          "bc": "white"
+        },
+        "turn": "black",
+        "K": [],
+        "R": [
+          "bb"
+        ],
+        "ep": 0,
+        "ek": 0,
+        "automatic": "deactivate-ko",
+        "outcome": null
+      },
+      {
+        "i": 5,
+        "board": {
+          "aa": "black",
+          "ba": "black",
+          "ca": "black",
+          "fa": "black",
+          "fb": "black",
+          "cc": "black",
+          "dc": "black",
+          "ec": "black",
+          "fc": "black",
+          "ad": "black",
+          "bd": "black",
+          "cd": "black",
+          "ea": "white",
+          "bb": "white",
+          "cb": "white",
+          "db": "white",
+          "eb": "white",
+          "ac": "white",
+          "bc": "white",
+          "ab": "black"
+        },
+        "turn": "white",
+        "K": [],
+        "R": [
+          "bb"
+        ],
+        "ep": 0,
+        "ek": 0,
+        "automatic": "",
+        "outcome": null
+      }
+    ]
+  },
+  "optimal_moves": [
+    "pass"
+  ],
+  "optimal_line": [
+    "pass",
+    "pass",
+    "pass",
+    "pass",
+    "ab",
+    "da",
+    "ba",
+    "aa",
+    "ab",
+    "pass",
+    "ca"
+  ],
+  "root_values": {
+    "da": "Alive",
+    "ab": [
+      "0",
+      "-1/2",
+      "0",
+      "-1/4"
+    ],
+    "pass": "Dead"
+  }
+}

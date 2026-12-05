@@ -1,0 +1,31 @@
+{
+  "title": "二眼",
+  "size": 7,
+  "black": [],
+  "white": [
+    "bb",
+    "cb",
+    "db",
+    "eb",
+    "fb",
+    "bc",
+    "dc",
+    "fc",
+    "bd",
+    "cd",
+    "dd",
+    "ed",
+    "fd"
+  ],
+  "q": "all",
+  "targets": [
+    "bb"
+  ],
+  "defender": "white",
+  "turn": "black",
+  "status": "minimax-checked",
+  "expected": "Alive",
+  "optimal_moves": [],
+  "optimal_line": [],
+  "root_values": {}
+}

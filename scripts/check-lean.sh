@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+build=$(mktemp -d)
+trap 'rm -rf -- "$build"' EXIT
+export LEAN_PATH="$build"
+for module in TsumegoSpecBoard TsumegoSpec TsumegoSpecValuation TsumegoSpecCesaro TsumegoSpecSolution TsumegoSpecBound; do
+  lean -DwarningAsError=true --root=proofs/lean -o "$build/$module.olean" "proofs/lean/$module.lean"
+done
