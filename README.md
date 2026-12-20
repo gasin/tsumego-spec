@@ -4,7 +4,7 @@ How should a Go solver compare two ko fights when both sides can play elsewhere?
 This project defines a game for local life-and-death problems (*tsumego*).
 It tracks passes and ko threats separately and assigns an exact value to each outcome.
 
-[Implementation guide](GUIDE.md) · [Specification (Japanese)](https://gasin.github.io/tsumego-spec/) · [Browser demo](https://golver.pages.dev/)
+[Specification (Japanese)](https://gasin.github.io/tsumego-spec/) · [Browser demo](https://golver.pages.dev/)
 
 ## Try a position
 
@@ -28,12 +28,13 @@ KO-001  Ko (0, 1/2, 0, 1/4)  (22211 nodes)
 ```
 
 The defender maximizes and the attacker minimizes, with **Dead < Ko < Alive**.
-Compare ko values from left to right. The [guide](GUIDE.md)
-derives the four numbers above.
+Compare ko values from left to right. The first two numbers are the mean
+balances for passes and ko threats. The last two are the corresponding
+corrections, used to break ties.
 
 ## Implement and verify a solver
 
-- Read the [rules](GUIDE.md) alongside the [normative Japanese definitions](book/src/spec/formal-model.md).
+- Read the [formal specification in Japanese](book/src/spec/formal-model.md).
 - Use the [JSON fixtures](fixtures/README.md) to compare legal moves, intermediate states and exact results with your implementation.
 - Inspect [the Python model](scripts/tsumego.py) for local rules, replay and rational arithmetic.
 - Follow the [Lean proof index](proofs/README.md) for the formal definitions, termination bounds and optimal strategies.

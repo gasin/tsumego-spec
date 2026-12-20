@@ -1,6 +1,6 @@
 # Formal definitions and proofs
 
-[Implementation guide](../GUIDE.md) · [Formal specification in Japanese](../book/src/spec/formal-model.md)
+[Formal specification in Japanese](../book/src/spec/formal-model.md)
 
 The six modules use Lean 4 and its standard library in the namespace
 `Golver.TsumegoSpec`. With [Elan](https://github.com/leanprover/elan)
