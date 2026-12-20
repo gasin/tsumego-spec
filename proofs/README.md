@@ -1,26 +1,27 @@
 # Formal definitions and proofs
 
-[Formal specification in Japanese](../book/src/spec/formal-model.md)
+The Lean modules formalize the [game model](../book/src/spec/formal-model.md)
+in the namespace `Golver.TsumegoSpec`. They use Lean 4.36.0 and its standard
+library.
 
-The six modules use Lean 4 and its standard library in the namespace
-`Golver.TsumegoSpec`. With [Elan](https://github.com/leanprover/elan)
-installed, run these commands from the repository root. The
-[toolchain file](../lean-toolchain) selects Lean 4.36.0.
+## Verification
+
+[Elan](https://github.com/leanprover/elan) selects the version specified in
+[lean-toolchain](../lean-toolchain). The verification script treats warnings
+as errors.
 
 ```sh
-lean --version
 bash scripts/check-lean.sh
 ```
 
-The script compiles the modules in dependency order in a temporary directory
-and treats warnings as errors. It checks properties of the Lean model.
-The [Python checks](../fixtures/README.md) test the example data separately.
+## Modules
 
-## Where to start
+- [Board](lean/TsumegoSpecBoard.lean) defines adjacency, strings, liberties and captures.
+- [Game](lean/TsumegoSpec.lean) defines states, transitions and outcomes.
+- [Valuation](lean/TsumegoSpecValuation.lean) and [Cesaro](lean/TsumegoSpecCesaro.lean) formalize resource values and their limits.
+- [Solution](lean/TsumegoSpecSolution.lean) and [Bound](lean/TsumegoSpecBound.lean) establish optimality and termination bounds.
 
-1. [TsumegoSpecBoard](lean/TsumegoSpecBoard.lean) defines sides, adjacency, strings, liberties and captures.
-2. [TsumegoSpec](lean/TsumegoSpec.lean) builds the game on those rules. Follow this module to see how positions, histories and outcomes fit together.
-3. For resource arithmetic, read [Valuation](lean/TsumegoSpecValuation.lean) then [Cesaro](lean/TsumegoSpecCesaro.lean). For optimal play and termination, read [Solution](lean/TsumegoSpecSolution.lean) then [Bound](lean/TsumegoSpecBound.lean).
+## Theorems
 
 | Property | Module | Theorem |
 |---|---|---|
