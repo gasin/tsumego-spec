@@ -1,10 +1,10 @@
-# 形式的な定義
+# Formal definitions
 
-**規範** ／ [用語一覧](terminology.md)
+**Normative English text** · [Terminology](terminology.md)
 
 ## 1. Primitives and Problem
 
-<span class="math-inline">&#92;(w,h&#92;)</span> は碁盤の横と縦の交点数、<span class="math-inline">&#92;(X&#92;)</span> は全交点の集合とする。交点 <span class="math-inline">&#92;(q,r&#92;)</span> の座標の差の絶対値の和を <span class="math-inline">&#92;(&#92;&#124;q-r&#92;&#124;&#95;1&#92;)</span> と書く。<span class="math-inline">&#92;(A,D&#92;)</span> はそれぞれ攻め、守りで、役割の集合を <span class="math-inline">&#92;(P&#92;)</span> とする。役割 <span class="math-inline">&#92;(t&#92;)</span> の相手を <span class="math-inline">&#92;(&#92;bar t&#92;)</span>、空点を <span class="math-inline">&#92;(&#92;varnothing&#92;)</span> と書く。<span class="math-inline">&#92;(&#92;mathcal B&#95;0&#92;)</span> は空点と両役割の石を交点に割り当てたすべての石配置の集合である。
+Let <span class="math-inline">&#92;(w,h&#92;)</span> denote the width and height of the board in intersections, and let <span class="math-inline">&#92;(X&#92;)</span> be the set of intersections. For points <span class="math-inline">&#92;(q,r&#92;)</span>, the sum of the absolute coordinate differences is <span class="math-inline">&#92;(&#92;&#124;q-r&#92;&#124;&#95;1&#92;)</span>. The roles <span class="math-inline">&#92;(A,D&#92;)</span> are attacker and defender, respectively, and <span class="math-inline">&#92;(P&#92;)</span> is the set of roles. For a role <span class="math-inline">&#92;(t&#92;)</span>, the opponent is <span class="math-inline">&#92;(&#92;bar t&#92;)</span>. An empty point has value <span class="math-inline">&#92;(&#92;varnothing&#92;)</span>. The set <span class="math-inline">&#92;(&#92;mathcal B&#95;0&#92;)</span> contains all assignments of a role or an empty point to each intersection.
 
 
 <div class="math-display">
@@ -19,9 +19,9 @@ P&amp;=\{A,D\},\quad \bar A=D,\quad \bar D=A\\
 </div>
 
 
-石配置 <span class="math-inline">&#92;(b&#92;)</span> で役割 <span class="math-inline">&#92;(t&#92;)</span> の石が置かれた交点の集合を <span class="math-inline">&#92;(b^{-1}(t)&#92;)</span> とする。
+For a board <span class="math-inline">&#92;(b&#92;)</span> and a role <span class="math-inline">&#92;(t&#92;)</span>, the set of points occupied by that role is <span class="math-inline">&#92;(b^{-1}(t)&#92;)</span>.
 
-<span class="math-inline">&#92;(&#92;operatorname{Blocks}&#95;t(b)&#92;)</span>：<span class="math-inline">&#92;(b^{-1}(t)&#92;)</span> の極大連結成分の集合。<span class="math-inline">&#92;(&#92;operatorname{Block}&#95;b(q)&#92;)</span>：石配置 <span class="math-inline">&#92;(b&#92;)</span> の占有点 <span class="math-inline">&#92;(q&#92;)</span> を含む連。以下の <span class="math-inline">&#92;(U&#92;)</span> は一つの連を表す。<span class="math-inline">&#92;(&#92;operatorname{Lib}&#95;b(U)&#92;)</span> はその呼吸点の集合、<span class="math-inline">&#92;(B&#92;)</span> はすべての連に呼吸点がある石配置の集合である。
+The set <span class="math-inline">&#92;(&#92;operatorname{Blocks}&#95;t(b)&#92;)</span> consists of the maximal connected components of <span class="math-inline">&#92;(b^{-1}(t)&#92;)</span>. The string <span class="math-inline">&#92;(&#92;operatorname{Block}&#95;b(q)&#92;)</span> on board <span class="math-inline">&#92;(b&#92;)</span> contains the occupied point <span class="math-inline">&#92;(q&#92;)</span>. For a string <span class="math-inline">&#92;(U&#92;)</span>, the set <span class="math-inline">&#92;(&#92;operatorname{Lib}&#95;b(U)&#92;)</span> consists of its liberties. The set <span class="math-inline">&#92;(B&#92;)</span> contains exactly the boards on which every string has a liberty.
 
 
 <div class="math-display">
@@ -34,7 +34,7 @@ B&amp;=\{b\in\mathcal B_0\mid\forall t\in P,\ \forall U\in\operatorname{Blocks}_
 </div>
 
 
-<span class="math-inline">&#92;(I&#92;)</span> は問題の入力とする。<span class="math-inline">&#92;(b&#95;0&#92;)</span> は初期の石配置、<span class="math-inline">&#92;(Q&#92;)</span> は着手範囲、<span class="math-inline">&#92;(G&#92;)</span> は生存対象を表す初期連の代表点の集合、<span class="math-inline">&#92;(t&#95;0&#92;)</span> は最初の手番である。
+The problem input <span class="math-inline">&#92;(I&#92;)</span> specifies the initial board <span class="math-inline">&#92;(b&#95;0&#92;)</span>, the playable region <span class="math-inline">&#92;(Q&#92;)</span>, a set <span class="math-inline">&#92;(G&#92;)</span> of representative points of distinct initial target strings, and the first player <span class="math-inline">&#92;(t&#95;0&#92;)</span>.
 
 <div class="math-display">
 \[
@@ -50,11 +50,11 @@ b_0&amp;\in B,\quad Q\subseteq X,\quad t_0\in P\\
 
 ## 2. Board Rules
 
-<span class="math-inline">&#92;(a&#91;Y&#92;mapsto v&#93;&#92;)</span>：集合 <span class="math-inline">&#92;(Y&#92;)</span> の各点を <span class="math-inline">&#92;(v&#92;)</span> に更新する写像。
+The map <span class="math-inline">&#92;(a&#91;Y&#92;mapsto v&#93;&#92;)</span> assigns each point of <span class="math-inline">&#92;(Y&#92;)</span> the value <span class="math-inline">&#92;(v&#92;)</span> and agrees with the original map elsewhere.
 
-`↓` は、盤上着手の規則に従ってその点に打てて、着手後の盤面が得られることを表す。コウ禁とコウ資源の条件は第4節で調べる。
+The symbol `↓` indicates that placement is defined and yields a board under the rules of this section. Section 4 imposes the additional conditions on ko bans and threat use.
 
-ここでは <span class="math-inline">&#92;(b&#92;)</span> を着手前の石配置、<span class="math-inline">&#92;(t&#92;)</span> を着手側、<span class="math-inline">&#92;(q&#92;)</span> を着手点とする。<span class="math-inline">&#92;(a&#92;)</span> は石を置いた直後の配置、<span class="math-inline">&#92;(d&#92;)</span> は相手の石を取った後の配置である。
+Let <span class="math-inline">&#92;(b&#92;)</span> be the board before placement, <span class="math-inline">&#92;(t&#92;)</span> the player making the move, and <span class="math-inline">&#92;(q&#92;)</span> the point of placement. The board <span class="math-inline">&#92;(a&#92;)</span> includes the new stone. The board <span class="math-inline">&#92;(d&#92;)</span> results from removing captured opposing stones.
 
 
 <div class="math-display">
@@ -88,7 +88,7 @@ d&amp; b(q)=\varnothing\ \land\ \operatorname{Lib}_d(\operatorname{Block}_d(q))\
 
 ## 3. Board Termination
 
-<span class="math-inline">&#92;(R&#92;)</span> は残存対象の代表点の集合、<span class="math-inline">&#92;(b'&#92;)</span> は着手後の石配置とする。<span class="math-inline">&#92;(Q^*&#92;)</span> は着手範囲から選んだ交点を並べた有限列の集合で、空列も含む。
+Let <span class="math-inline">&#92;(R&#92;)</span> be the set of surviving target markers and <span class="math-inline">&#92;(b'&#92;)</span> the board after placement. The set <span class="math-inline">&#92;(Q^*&#92;)</span> contains all finite sequences of points in the playable region, including the empty sequence.
 
 
 <div class="math-display">
@@ -111,7 +111,7 @@ b^{(i)}=\operatorname{Place}(b^{(i-1)},A,q_i)\downarrow\quad(1\le i\le n)
 </div>
 
 
-仮想着手列 <span class="math-inline">&#92;(z&#92;)</span> の後の石配置を <span class="math-inline">&#92;(b&#95;z=b^{(&#124;z&#124;)}&#92;)</span> と書く。仮想着手列には手番交代・コウ禁・資源・再訪裁定・終端判定を適用しない。
+For a hypothetical sequence <span class="math-inline">&#92;(z&#92;)</span>, the resulting board is <span class="math-inline">&#92;(b&#95;z=b^{(&#124;z&#124;)}&#92;)</span>. These placements use no alternation of turns, ko bans, resources, revisit rules or termination tests.
 
 <div class="math-display">
 \[
@@ -120,7 +120,7 @@ b^{(i)}=\operatorname{Place}(b^{(i-1)},A,q_i)\downarrow\quad(1\le i\le n)
 </div>
 
 
-<span class="math-inline">&#92;(T(b,R)&#92;)</span> は盤面終端の判定とする。死には <span class="math-inline">&#92;(&#92;mathrm{Dead}&#92;)</span>、生きは <span class="math-inline">&#92;(&#92;mathrm{Alive}&#92;)</span>、盤面だけでは未確定の場合は <span class="math-inline">&#92;(&#92;bot&#92;)</span> と書く。
+The board test <span class="math-inline">&#92;(T(b,R)&#92;)</span> returns <span class="math-inline">&#92;(&#92;mathrm{Dead}&#92;)</span> for death, <span class="math-inline">&#92;(&#92;mathrm{Alive}&#92;)</span> for life and <span class="math-inline">&#92;(&#92;bot&#92;)</span> when the board alone does not determine the outcome.
 
 <div class="math-display">
 \[
@@ -135,7 +135,7 @@ T(b,R)=\begin{cases}
 
 ## 4. Configuration and Legal Moves
 
-<span class="math-inline">&#92;(&#92;mathcal P(U)&#92;)</span> は集合 <span class="math-inline">&#92;(U&#92;)</span> のすべての部分集合からなる集合とする。以下では局面を <span class="math-inline">&#92;(c&#92;)</span>、局面全体の集合を <span class="math-inline">&#92;(C&#92;)</span> と書く。<span class="math-inline">&#92;(K&#92;)</span> はコウ禁の点の集合とする。<span class="math-inline">&#92;(e&#95;p,e&#95;k&#92;)</span> はそれぞれパス資源とコウ資源の有効・無効を表し、1 が有効、0 が無効である。<span class="math-inline">&#92;(t&#92;)</span> は手番、<span class="math-inline">&#92;(M&#92;)</span> はパスと盤上着手の集合、<span class="math-inline">&#92;(m&#92;)</span> はその要素である。
+The power set <span class="math-inline">&#92;(&#92;mathcal P(U)&#92;)</span> consists of all subsets of <span class="math-inline">&#92;(U&#92;)</span>. A configuration <span class="math-inline">&#92;(c&#92;)</span> belongs to the set <span class="math-inline">&#92;(C&#92;)</span> of configurations. The set <span class="math-inline">&#92;(K&#92;)</span> contains the banned points. The flags <span class="math-inline">&#92;(e&#95;p,e&#95;k&#92;)</span> indicate whether the pass and ko resources, respectively, are enabled (1) or disabled (0). The player to move is <span class="math-inline">&#92;(t&#92;)</span>. The move set <span class="math-inline">&#92;(M&#92;)</span> contains passes and placements, and <span class="math-inline">&#92;(m&#92;)</span> denotes a move.
 
 
 <div class="math-display">
@@ -178,11 +178,11 @@ K'&amp;=\{r\in Q\mid\operatorname{Place}(b',\bar t,r)\downarrow,\ \operatorname{
 </div>
 
 
-<span class="math-inline">&#92;(&#92;delta&#92;)</span> の定義域は <span class="math-inline">&#92;(m&#92;in L(c)&#92;)</span>。到達可能な <span class="math-inline">&#92;(c&#92;)</span> のみを以下の規則の対象とする。
+The transition <span class="math-inline">&#92;(&#92;delta&#92;)</span> is defined for <span class="math-inline">&#92;(m&#92;in L(c)&#92;)</span>. The following rules apply only to reachable configurations <span class="math-inline">&#92;(c&#92;)</span>.
 
 ## 5. Resources and History
 
-資源の添字 <span class="math-inline">&#92;(r&#92;)</span> はパスなら <span class="math-inline">&#92;(p&#92;)</span>、コウ材なら <span class="math-inline">&#92;(k&#92;)</span> とする。<span class="math-inline">&#92;(w(c,m)&#92;)</span> は着手による資源差の増減を、パス、コウ材の順の組で表す。その組を一般に <span class="math-inline">&#92;(z&#92;)</span>、資源 <span class="math-inline">&#92;(r&#92;)</span> の成分を <span class="math-inline">&#92;(z&#95;r&#92;)</span> と書く。<span class="math-inline">&#92;(&#92;varepsilon&#92;)</span> は空列、<span class="math-inline">&#92;(++&#92;)</span> は列の連結、<span class="math-inline">&#92;(v^&#92;omega&#92;)</span> は列 <span class="math-inline">&#92;(v&#92;)</span> の無限反復である。集合に付けた上付きの * はその要素からなる有限列全体、上付きの + は空列を除いた有限列全体を表す。
+The resource index <span class="math-inline">&#92;(r&#92;)</span> is <span class="math-inline">&#92;(p&#92;)</span> for passes and <span class="math-inline">&#92;(k&#92;)</span> for ko threats. The pair <span class="math-inline">&#92;(w(c,m)&#92;)</span> gives the changes in the pass and ko balances, in that order. For an arbitrary pair <span class="math-inline">&#92;(z&#92;)</span>, the component for resource <span class="math-inline">&#92;(r&#92;)</span> is <span class="math-inline">&#92;(z&#95;r&#92;)</span>. The empty sequence is <span class="math-inline">&#92;(&#92;varepsilon&#92;)</span>, concatenation is <span class="math-inline">&#92;(++&#92;)</span>, and <span class="math-inline">&#92;(v^&#92;omega&#92;)</span> denotes infinite repetition of <span class="math-inline">&#92;(v&#92;)</span>. The superscripts `*` and `+` on a set denote all finite sequences and all nonempty finite sequences over that set, respectively.
 
 
 <div class="math-display">
@@ -211,7 +211,7 @@ w(c,m)&amp;=\begin{cases}
 </div>
 
 
-<span class="math-inline">&#92;(H&#92;)</span> は現在の資源区間の局面・着手・資源差の増減の記録、<span class="math-inline">&#92;(&#92;rho&#95;p,&#92;rho&#95;k&#92;)</span> はパスとコウ材それぞれの資源列とする。<span class="math-inline">&#92;(&#92;pi&#95;r&#92;)</span> は資源 <span class="math-inline">&#92;(r&#92;)</span> の増減だけを取り出し、増減が 0 の位置を除く。ゲーム状態の集合を <span class="math-inline">&#92;(S&#92;)</span> と書く。
+The phase history <span class="math-inline">&#92;(H&#92;)</span> records configurations, moves and changes in balance during the current resource phase. The traces <span class="math-inline">&#92;(&#92;rho&#95;p,&#92;rho&#95;k&#92;)</span> record pass and ko events, respectively. The projection <span class="math-inline">&#92;(&#92;pi&#95;r&#92;)</span> retains only changes to resource <span class="math-inline">&#92;(r&#92;)</span> and omits zero entries. The set of game states is <span class="math-inline">&#92;(S&#92;)</span>.
 
 <div class="math-display">
 \[
@@ -239,7 +239,7 @@ e_r=1&amp;\implies\rho_r\in\Gamma^*
 
 ## 6. First Revisit and Deactivation
 
-履歴 <span class="math-inline">&#92;(H&#92;)</span> の長さを <span class="math-inline">&#92;(n&#92;)</span> とする。<span class="math-inline">&#92;(c&#95;i,m&#95;i,z&#95;i&#92;)</span> はそれぞれ履歴の位置 <span class="math-inline">&#92;(i&#92;)</span> の局面、着手、資源差の増減で、<span class="math-inline">&#92;(K&#95;i&#92;)</span> は <span class="math-inline">&#92;(c&#95;i&#92;)</span> のコウ禁である。<span class="math-inline">&#92;(j&#92;)</span> は再訪した局面が前に出現した位置、<span class="math-inline">&#92;(&#92;Delta&#92;)</span> は周期内の資源差の合計、<span class="math-inline">&#92;(N&#95;p,N&#95;k&#92;)</span> は周期内のパスとコウ材付き着手の数である。角括弧で囲んだ条件が成り立つときは 1、そうでなければ 0 と数える。
+Let the phase history <span class="math-inline">&#92;(H&#92;)</span> have length <span class="math-inline">&#92;(n&#92;)</span>. The entries <span class="math-inline">&#92;(c&#95;i,m&#95;i,z&#95;i&#92;)</span> are the configuration, move and change in balances at index <span class="math-inline">&#92;(i&#92;)</span>. The set <span class="math-inline">&#92;(K&#95;i&#92;)</span> is the ko ban in <span class="math-inline">&#92;(c&#95;i&#92;)</span>. The index <span class="math-inline">&#92;(j&#92;)</span> is the previous occurrence of the current configuration. The pair <span class="math-inline">&#92;(&#92;Delta&#92;)</span> gives the net changes over the cycle. The counts <span class="math-inline">&#92;(N&#95;p,N&#95;k&#92;)</span> give the numbers of passes and moves using threats, respectively. A bracketed condition contributes 1 if true and 0 otherwise.
 
 
 <div class="math-display">
@@ -257,7 +257,7 @@ v_r&amp;=\pi_r(z_j\cdots z_{n-1})
 </div>
 
 
-以下の確定処理は <span class="math-inline">&#92;(&#92;Delta=(0,0)&#92;)</span> の場合に限る。<span class="math-inline">&#92;(v&#95;r&#92;)</span> は周期内の資源 <span class="math-inline">&#92;(r&#92;)</span> の列である。その資源が有効なら、<span class="math-inline">&#92;(u&#95;r&#92;)</span> は初手から周期に入る直前までの列とする。
+The following operation applies only when <span class="math-inline">&#92;(&#92;Delta=(0,0)&#92;)</span>. The sequence <span class="math-inline">&#92;(v&#95;r&#92;)</span> contains the events for resource <span class="math-inline">&#92;(r&#92;)</span> in the cycle. For an enabled resource, <span class="math-inline">&#92;(u&#95;r&#92;)</span> contains its events from the first move up to the start of the cycle.
 
 
 <div class="math-display">
@@ -280,10 +280,10 @@ v_r&amp;=\pi_r(z_j\cdots z_{n-1})
 </div>
 
 
-資源列は組 <span class="math-inline">&#92;( (&#92;rho&#95;p,&#92;rho&#95;k) &#92;)</span> として保持し、異種資源を一つの時系列に連結しない。
+The two traces form an ordered pair <span class="math-inline">&#92;( (&#92;rho&#95;p,&#92;rho&#95;k) &#92;)</span>. Each trace has its own event index.
 
 
-<span class="math-inline">&#92;(S&#95;{&#92;mathrm{reach}}&#92;)</span>：初期状態から合法着手と自動遷移によって到達可能な状態。<span class="math-inline">&#92;(s&#92;to s'&#92;)</span>：第8節の検査結果が許す遷移。
+The set <span class="math-inline">&#92;(S&#95;{&#92;mathrm{reach}}&#92;)</span> consists of the states reachable from the initial state by legal moves and automatic transitions. The relation <span class="math-inline">&#92;(s&#92;to s'&#92;)</span> denotes a transition permitted by the inspection rule in Section 8.
 
 <div class="math-display">
 \[
@@ -298,7 +298,7 @@ v_r&amp;=\pi_r(z_j\cdots z_{n-1})
 
 ## 7. Valuation
 
-資源列の一つを <span class="math-inline">&#92;(x&#92;)</span>、その <span class="math-inline">&#92;(i&#92;)</span> 番目の増減を <span class="math-inline">&#92;(x&#95;i&#92;)</span> とする。有限列は末尾を 0 で補う。<span class="math-inline">&#92;(S&#95;x(n)&#92;)</span> は最初の <span class="math-inline">&#92;(n&#92;)</span> 項の累積差、<span class="math-inline">&#92;(&#92;mu(x)&#92;)</span> はその長期平均、<span class="math-inline">&#92;(&#92;beta(x)&#92;)</span> は一次補正である。<span class="math-inline">&#92;(N&#92;)</span> は平均を取る項数を表す。<span class="math-inline">&#92;(&#92;Phi(x,y)&#92;)</span> では <span class="math-inline">&#92;(x&#92;)</span> をパスの列、<span class="math-inline">&#92;(y&#92;)</span> をコウ材の列とする。比較する四つの成分は、パスの長期平均 <span class="math-inline">&#92;(&#92;mu&#95;p&#92;)</span>、コウ材の長期平均 <span class="math-inline">&#92;(&#92;mu&#95;k&#92;)</span>、パスの一次補正 <span class="math-inline">&#92;(&#92;beta&#95;p&#92;)</span>、コウ材の一次補正 <span class="math-inline">&#92;(&#92;beta&#95;k&#92;)</span> の順とする。
+Let <span class="math-inline">&#92;(x&#92;)</span> denote a resource trace and let its event at index <span class="math-inline">&#92;(i&#92;)</span> be <span class="math-inline">&#92;(x&#95;i&#92;)</span>. A finite trace is extended by zeros. The balance <span class="math-inline">&#92;(S&#95;x(n)&#92;)</span> is the sum of the first <span class="math-inline">&#92;(n&#92;)</span> events. Its long-run mean is <span class="math-inline">&#92;(&#92;mu(x)&#92;)</span> and its first-order correction is <span class="math-inline">&#92;(&#92;beta(x)&#92;)</span>. The variable <span class="math-inline">&#92;(N&#92;)</span> counts the terms in the average. In <span class="math-inline">&#92;(&#92;Phi(x,y)&#92;)</span>, <span class="math-inline">&#92;(x&#92;)</span> is the pass trace and <span class="math-inline">&#92;(y&#92;)</span> the ko trace. The comparison order is pass mean <span class="math-inline">&#92;(&#92;mu&#95;p&#92;)</span>, ko mean <span class="math-inline">&#92;(&#92;mu&#95;k&#92;)</span>, pass correction <span class="math-inline">&#92;(&#92;beta&#95;p&#92;)</span> and ko correction <span class="math-inline">&#92;(&#92;beta&#95;k&#92;)</span>.
 
 
 <div class="math-display">
@@ -313,7 +313,7 @@ S_x(n)&amp;=\sum_{i=1}^n x_i\\
 </div>
 
 
-<span class="math-inline">&#92;(W&#92;)</span> は評価値の集合である。以下の <span class="math-inline">&#92;(a,b&#92;)</span> はそれぞれ四つの評価成分の組を表す。コウ同士の比較に使う <span class="math-inline">&#92;(&#92;le&#95;{&#92;mathrm{lex}}&#92;)</span> は、左から順に比べて最初に異なる成分で決める順序とする。
+Let <span class="math-inline">&#92;(W&#92;)</span> be the set of game values. The symbols <span class="math-inline">&#92;(a,b&#92;)</span> denote four-component tuples. The lexicographic order <span class="math-inline">&#92;(&#92;le&#95;{&#92;mathrm{lex}}&#92;)</span> compares them at the first component at which they differ, from left to right.
 
 <div class="math-display">
 \[
@@ -326,9 +326,9 @@ W&amp;=\{\mathrm{Dead}\}\sqcup\{\mathrm{Ko}(a)\mid a\in\mathbb Q^4\}\sqcup\{\mat
 </div>
 
 
-### 閉形式
+### Closed forms
 
-累積資源差の和と、その累積和を使えば、極限をそのまま計算せずに評価値を求められる。<span class="math-inline">&#92;(S&#95;i&#92;)</span> は <span class="math-inline">&#92;(S&#95;x(i)&#92;)</span> の略とする。<span class="math-inline">&#92;(A&#95;n&#92;)</span> は最初の <span class="math-inline">&#92;(n&#92;)</span> 項までの累積資源差の和、<span class="math-inline">&#92;(B&#95;n&#92;)</span> は最初の <span class="math-inline">&#92;(n&#92;)</span> 項までの <span class="math-inline">&#92;(A&#95;i&#92;)</span> の和である。<span class="math-inline">&#92;(S&#95;0=A&#95;0=B&#95;0=0&#92;)</span> と置く。有限列では <span class="math-inline">&#92;(n&#92;)</span> は列の長さである。周期列では <span class="math-inline">&#92;(m&#92;)</span> は前置列の長さ、<span class="math-inline">&#92;(&#92;ell&gt;0&#92;)</span> は周期の長さ、<span class="math-inline">&#92;(n=m+&#92;ell&#92;)</span> は前置列と一周を合わせた長さである。周期の和は 0 なので <span class="math-inline">&#92;(S&#95;n=S&#95;m&#92;)</span> が成り立つ。
+The coefficients admit finite expressions. Write <span class="math-inline">&#92;(S&#95;i&#92;)</span> for <span class="math-inline">&#92;(S&#95;x(i)&#92;)</span>. Let <span class="math-inline">&#92;(A&#95;n&#92;)</span> be the sum of the first <span class="math-inline">&#92;(n&#92;)</span> cumulative balances and <span class="math-inline">&#92;(B&#95;n&#92;)</span> the sum of the first <span class="math-inline">&#92;(n&#92;)</span> terms <span class="math-inline">&#92;(A&#95;i&#92;)</span>. Set <span class="math-inline">&#92;(S&#95;0=A&#95;0=B&#95;0=0&#92;)</span>. For a finite trace, <span class="math-inline">&#92;(n&#92;)</span> is its length. For an eventually periodic trace, <span class="math-inline">&#92;(m&#92;)</span> is the prefix length, <span class="math-inline">&#92;(&#92;ell&gt;0&#92;)</span> is the period length and <span class="math-inline">&#92;(n=m+&#92;ell&#92;)</span> is the combined length of the prefix and one period. The sum over one period is zero, so <span class="math-inline">&#92;(S&#95;n=S&#95;m&#92;)</span>.
 
 <div class="math-display">
 \[
@@ -348,11 +348,11 @@ A_n=\sum_{i=1}^n S_i,\qquad B_n=\sum_{i=1}^n A_i
 \]
 </div>
 
-有限列・周期列とも値は有理数である。周期は最短の形に直す必要がない。
+Both coefficients are rational for finite and eventually periodic traces. The period need not be minimal.
 
 ## 8. Game Semantics
 
-<span class="math-inline">&#92;(&#92;mathcal O&#92;)</span> は判定の結果を表す集合である。<span class="math-inline">&#92;(&#92;mathrm{Finish}&#92;)</span> は終了、<span class="math-inline">&#92;(&#92;mathrm{Continue}&#92;)</span> は資源を無効にして続行、<span class="math-inline">&#92;(&#92;mathrm{Choose}&#92;)</span> は合法手の選択を表す。<span class="math-inline">&#92;(F(s)&#92;)</span> は再訪した状態の裁定である。
+The set <span class="math-inline">&#92;(&#92;mathcal O&#92;)</span> contains the possible inspection results. The result <span class="math-inline">&#92;(&#92;mathrm{Finish}&#92;)</span> terminates play, <span class="math-inline">&#92;(&#92;mathrm{Continue}&#92;)</span> disables a resource and continues play, and <span class="math-inline">&#92;(&#92;mathrm{Choose}&#92;)</span> requires a legal move. The function <span class="math-inline">&#92;(F(s)&#92;)</span> adjudicates a revisit.
 
 
 <div class="math-display">
@@ -373,7 +373,7 @@ F(s)&amp;=\begin{cases}
 </div>
 
 
-各分岐は上から順に適用する。<span class="math-inline">&#92;(&#92;mathrm{Finish}&#92;)</span> からの遷移は存在しない。
+The first applicable branch takes precedence. No transition follows <span class="math-inline">&#92;(&#92;mathrm{Finish}&#92;)</span>.
 
 
 <div class="math-display">
@@ -389,7 +389,7 @@ F(s)&amp;\operatorname{Revisit}(s)\\
 
 ## 9. Solution
 
-<span class="math-inline">&#92;(V(s)&#92;)</span> は状態 <span class="math-inline">&#92;(s&#92;)</span> の最善値、<span class="math-inline">&#92;(M^*(s)&#92;)</span> はその状態の正解手の集合である。終了時の値を <span class="math-inline">&#92;(w&#92;)</span>、資源を無効にした後の状態を <span class="math-inline">&#92;(s'&#92;)</span> と書く。
+The value <span class="math-inline">&#92;(V(s)&#92;)</span> is the minimax value of state <span class="math-inline">&#92;(s&#92;)</span>. The set <span class="math-inline">&#92;(M^*(s)&#92;)</span> contains its optimal moves. The terminal value is <span class="math-inline">&#92;(w&#92;)</span> and the state after deactivation is <span class="math-inline">&#92;(s'&#92;)</span>.
 
 
 <div class="math-display">
@@ -422,7 +422,7 @@ M^*(s')&amp;\operatorname{Inspect}(s)=\mathrm{Continue}(s')\\
 </div>
 
 
-<span class="math-inline">&#92;(&#92;mathcal H&#95;t&#92;)</span> は、初期状態から資源無効化と合法着手を辿り、<span class="math-inline">&#92;(&#92;mathrm{Choose}&#92;)</span> で手番が <span class="math-inline">&#92;(t&#92;)</span> の状態に至る履歴の集合とする。履歴 <span class="math-inline">&#92;(h&#92;)</span> の終点を <span class="math-inline">&#92;(s&#95;h&#92;)</span>、その局面を <span class="math-inline">&#92;(c&#95;h&#92;)</span> と書く。
+The set <span class="math-inline">&#92;(&#92;mathcal H&#95;t&#92;)</span> consists of all play histories ending in a state where inspection returns <span class="math-inline">&#92;(&#92;mathrm{Choose}&#92;)</span> and the player to move is <span class="math-inline">&#92;(t&#92;)</span>. For a play history <span class="math-inline">&#92;(h&#92;)</span>, its final state is <span class="math-inline">&#92;(s&#95;h&#92;)</span> and the corresponding configuration is <span class="math-inline">&#92;(c&#95;h&#92;)</span>.
 
 
 <div class="math-display">
@@ -432,4 +432,4 @@ M^*(s')&amp;\operatorname{Inspect}(s)=\mathrm{Continue}(s')\\
 </div>
 
 
-[Specification guarantees](../verification/termination.md)
+[Mathematical properties](../verification/termination.md)

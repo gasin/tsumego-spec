@@ -1,4 +1,4 @@
-"""Generate the Japanese book's SVGs with python3 -m book.scripts.render_boards."""
+"""Generate the shared board diagrams with python3 -m book.scripts.render_boards."""
 
 import html
 import json
@@ -94,8 +94,11 @@ def optimal_prefix(name, board, variations):
     return f"{name}-optimal"
 
 
-def render():
-    titles = json.loads((BOOK / "diagram-titles.json").read_text(encoding="utf-8"))
+def render(*, english=False):
+    if english:
+        titles = {"guide-ko-other-turn": "Direct ko, attacker captures first"}
+    else:
+        titles = json.loads((BOOK / "diagram-titles.json").read_text(encoding="utf-8"))
     fixtures = {
         key: {**f, "title": titles.get(key, f["title"])}
         for key, f in load_boards().items()

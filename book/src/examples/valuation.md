@@ -1,10 +1,10 @@
-# 資源評価の計算例
+# Resource calculations
 
-## μ と β の求め方
+## Mean and first-order correction
 
-長期平均（μ）と一次補正（β）を求める。各符号を +1 または −1 として順に足す。i 番目までの累積差を Sᵢ、その和を Aᵢ、さらに Aᵢ を足した値を Bᵢ とする。
+Each event has value +1 or −1. Let Sᵢ be the cumulative balance through event i, Aᵢ the sum of those balances and Bᵢ the sum of the A terms.
 
-有限列では n は列の長さ。周期列では m は周期に入る前の長さ、ℓ は一周の長さ、n は一周を終えた位置なので n = m + ℓ となる。
+For a finite trace, n is its length. For an eventually periodic trace, m is the prefix length, ℓ is the period length and n = m + ℓ.
 
 <div class="math-display">
 \[
@@ -14,35 +14,35 @@ A_n=\sum_{i=1}^n S_i,\qquad B_n=\sum_{i=1}^n A_i
 
 <div class="math-display">
 \[
-\text{有限列:}\quad \mu=S_n,\quad \beta=A_n-nS_n
+\text{Finite:}\quad \mu=S_n,\quad \beta=A_n-nS_n
 \]
 </div>
 
 <div class="math-display">
 \[
-\text{周期列:}\quad \mu=\frac{A_n-A_m}{\ell},\quad \beta=\frac{B_n-B_m}{\ell}-\mu\left(m+\frac{\ell+1}{2}\right)
+\text{Periodic:}\quad \mu=\frac{A_n-A_m}{\ell},\quad \beta=\frac{B_n-B_m}{\ell}-\mu\left(m+\frac{\ell+1}{2}\right)
 \]
 </div>
 
-周期の一周分の増減は釣り合うので、周期に入る前と一周後の累積差は等しい。 [各記号の定義と計算式](../spec/formal-model.md#閉形式)
+The balance at the end of one period equals the balance at the start because the period has sum zero. See the [closed forms](../spec/formal-model.md#closed-forms).
 
-## 計算結果
+## Results
 
-表の ∅ は空列を表す。
+The symbol ∅ denotes the empty sequence.
 
-| ID | 前置列 | 周期 | μ | β |
+| ID | Prefix | Period | μ | β |
 |---|---|---|---:|---:|
 | VAL-001 | `∅` | `+-` | 1/2 | 1/4 |
 | VAL-002 | `∅` | `-+` | −1/2 | −1/4 |
-| VAL-003 | `++--` | `有限` | 0 | 4 |
-| VAL-004 | `+-+-` | `有限` | 0 | 2 |
+| VAL-003 | `++--` | `finite` | 0 | 4 |
+| VAL-004 | `+-+-` | `finite` | 0 | 2 |
 | VAL-005 | `-+` | `+-` | 1/2 | −7/4 |
 | VAL-006 | `∅` | `+--+` | 0 | 1/2 |
 | VAL-007 | `∅` | `-++-` | 0 | −1/2 |
-| VAL-008 | `+--+` | `有限` | 0 | 0 |
-| VAL-009 | `-++-` | `有限` | 0 | 0 |
+| VAL-008 | `+--+` | `finite` | 0 | 0 |
+| VAL-009 | `-++-` | `finite` | 0 | 0 |
 | VAL-010 | `+` | `-+` | 1/2 | 1/4 |
 | VAL-011 | `∅` | `+--+-++-` | 0 | 0 |
 | VAL-012 | `∅` | `-++-+--+` | 0 | 0 |
 
-VAL-001 と VAL-010 は同じ無限列を異なる形で表す。両者の評価は一致する。VAL-008 と VAL-009 は異なる有限列だが同価値。
+VAL-001 and VAL-010 represent the same infinite trace. VAL-008 and VAL-009 are distinct finite traces with equal values.

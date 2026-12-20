@@ -1,60 +1,60 @@
-# KO-005 — 万年コウ
+# KO-005 — Ten-thousand-year ko
 
 <div class="problem-layout">
-  <section aria-labelledby="問題">
+  <section aria-labelledby="problem">
     <div class="problem-heading">
-      <h2 id="問題"><a class="header" href="#問題">問題</a></h2>
-      <span>手番 白（攻め）</span>
+      <h2 id="problem"><a class="header" href="#problem">Problem</a></h2>
+      <span>White to move (attacker)</span>
     </div>
-    <figure class="board"><img src="../assets/KO-005.svg" alt="初期盤面"></figure>
+    <figure class="board"><img src="../assets/KO-005.svg" alt="Initial board"></figure>
   </section>
-  <section aria-labelledby="解">
-    <h2 id="解"><a class="header" href="#解">解</a></h2>
+  <section aria-labelledby="solution">
+    <h2 id="solution"><a class="header" href="#solution">Solution</a></h2>
 
-**最善値** コウ (−1/2, 1/2, −1/4, 1/4)\
-**最善初手** 白 パス
+**Game value** Ko (−1/2, 1/2, −1/4, 1/4)\
+**Optimal first move** White pass
 
   </section>
 </div>
 
-## 初手の比較
+## First moves
 
-| 白の初手 | 双方が最善を尽くした場合の値 |
+| White’s first move | Value under optimal play |
 |---|---|
-| パス（最善） | コウ (−1/2, 1/2, −1/4, 1/4) |
-| `da`、`db` | コウ (0, 1/2, 0, 1/4) |
-| `ba` | 生き |
+| pass (optimal) | Ko (−1/2, 1/2, −1/4, 1/4) |
+| `da`, `db` | Ko (0, 1/2, 0, 1/4) |
+| `ba` | Alive |
 
-## 説明
+## Analysis
 
-白は攻めなので、パス資源の長期平均が小さい手が有利になる。初手 `da` や `db` の場合は 0、パスの場合は −1/2 となる。
+White attacks and prefers the smaller pass mean. It is 0 for `da` and `db`, and −1/2 for a pass.
 
-## 最適手順
+## Optimal line
 
-2手目でパス資源が無効になり、パス列 `(−+)∞` が確定する。6手目で4手目直後の局面に戻り、コウ材列 `(+−)∞` が確定する。
+Move 2 disables the pass resource and fixes the trace `(-+)∞`. Move 6 restores the configuration after move 4 and fixes the ko trace `(+-)∞`.
 
 <ol class="move-sequence" role="list" data-line="KO-005">
-  <li data-ply="0"><figure class="board"><img src="../assets/KO-005.svg" alt="0. 初期局面"><figcaption>0. 初期局面</figcaption></figure></li>
-  <li data-ply="1"><figure class="board"><img src="../assets/MAN-B-1.svg" alt="1. 白 パス"><figcaption>1. 白 パス</figcaption></figure></li>
-  <li data-ply="2"><figure class="board"><img src="../assets/MAN-B-2.svg" alt="2. 黒 パス"><figcaption>2. 黒 パス<span>パス資源を無効化</span></figcaption></figure></li>
-  <li data-ply="3"><figure class="board"><img src="../assets/MAN-B-3.svg" alt="3. 白 da"><figcaption>3. 白 da</figcaption></figure></li>
-  <li data-ply="4"><figure class="board"><img src="../assets/MAN-B-4.svg" alt="4. 黒 ba"><figcaption>4. 黒 ba</figcaption></figure></li>
-  <li data-ply="5"><figure class="board"><img src="../assets/MAN-B-5.svg" alt="5. 白 aa（コウ材付き）"><figcaption>5. 白 aa（コウ材付き）</figcaption></figure></li>
-  <li data-ply="6"><figure class="board"><img src="../assets/MAN-B-6.svg" alt="6. 黒 ba（コウ材付き）"><figcaption>6. 黒 ba（コウ材付き）<span>コウ</span></figcaption></figure></li>
+  <li data-ply="0"><figure class="board"><img src="../assets/KO-005.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>
+  <li data-ply="1"><figure class="board"><img src="../assets/MAN-B-1.svg" alt="1. White pass"><figcaption>1. White pass</figcaption></figure></li>
+  <li data-ply="2"><figure class="board"><img src="../assets/MAN-B-2.svg" alt="2. Black pass"><figcaption>2. Black pass<span>Pass resource disabled</span></figcaption></figure></li>
+  <li data-ply="3"><figure class="board"><img src="../assets/MAN-B-3.svg" alt="3. White da"><figcaption>3. White da</figcaption></figure></li>
+  <li data-ply="4"><figure class="board"><img src="../assets/MAN-B-4.svg" alt="4. Black ba"><figcaption>4. Black ba</figcaption></figure></li>
+  <li data-ply="5"><figure class="board"><img src="../assets/MAN-B-5.svg" alt="5. White aa (threat used)"><figcaption>5. White aa (threat used)</figcaption></figure></li>
+  <li data-ply="6"><figure class="board"><img src="../assets/MAN-B-6.svg" alt="6. Black ba (threat used)"><figcaption>6. Black ba (threat used)<span>Ko</span></figcaption></figure></li>
 </ol>
 
-## その他の手順
+## Other lines
 
-### 直ちに仕掛ける（MAN-A）
+### Immediate attack (MAN-A)
 
-**手順の帰結** コウ (0, 1/2, 0, 1/4)
+**Outcome** Ko (0, 1/2, 0, 1/4)
 
-白が先に `da` に打つと、4手目で2手目直後の局面に戻る。パスがないためパス資源の長期平均は 0 となる。
+If White opens at `da`, move 4 restores the configuration after move 2. No pass occurs, so the pass mean is 0.
 
 <ol class="move-sequence" role="list" data-line="MAN-A">
-  <li data-ply="0"><figure class="board"><img src="../assets/KO-005.svg" alt="0. 初期局面"><figcaption>0. 初期局面</figcaption></figure></li>
-  <li data-ply="1"><figure class="board"><img src="../assets/MAN-A-1.svg" alt="1. 白 da"><figcaption>1. 白 da</figcaption></figure></li>
-  <li data-ply="2"><figure class="board"><img src="../assets/MAN-A-2.svg" alt="2. 黒 ba"><figcaption>2. 黒 ba</figcaption></figure></li>
-  <li data-ply="3"><figure class="board"><img src="../assets/MAN-A-3.svg" alt="3. 白 aa（コウ材付き）"><figcaption>3. 白 aa（コウ材付き）</figcaption></figure></li>
-  <li data-ply="4"><figure class="board"><img src="../assets/MAN-A-4.svg" alt="4. 黒 ba（コウ材付き）"><figcaption>4. 黒 ba（コウ材付き）<span>コウ</span></figcaption></figure></li>
+  <li data-ply="0"><figure class="board"><img src="../assets/KO-005.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>
+  <li data-ply="1"><figure class="board"><img src="../assets/MAN-A-1.svg" alt="1. White da"><figcaption>1. White da</figcaption></figure></li>
+  <li data-ply="2"><figure class="board"><img src="../assets/MAN-A-2.svg" alt="2. Black ba"><figcaption>2. Black ba</figcaption></figure></li>
+  <li data-ply="3"><figure class="board"><img src="../assets/MAN-A-3.svg" alt="3. White aa (threat used)"><figcaption>3. White aa (threat used)</figcaption></figure></li>
+  <li data-ply="4"><figure class="board"><img src="../assets/MAN-A-4.svg" alt="4. Black ba (threat used)"><figcaption>4. Black ba (threat used)<span>Ko</span></figcaption></figure></li>
 </ol>

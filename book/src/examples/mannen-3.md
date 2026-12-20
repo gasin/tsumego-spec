@@ -1,53 +1,53 @@
-# KO-007 — 駄目付き万年コウ
+# KO-007 — Ten-thousand-year ko with an extra liberty
 
 <div class="problem-layout">
-  <section aria-labelledby="問題">
+  <section aria-labelledby="problem">
     <div class="problem-heading">
-      <h2 id="問題"><a class="header" href="#問題">問題</a></h2>
-      <span>手番 白（攻め）</span>
+      <h2 id="problem"><a class="header" href="#problem">Problem</a></h2>
+      <span>White to move (attacker)</span>
     </div>
-    <figure class="board"><img src="../assets/KO-007.svg" alt="初期盤面"></figure>
+    <figure class="board"><img src="../assets/KO-007.svg" alt="Initial board"></figure>
   </section>
-  <section aria-labelledby="解">
-    <h2 id="解"><a class="header" href="#解">解</a></h2>
+  <section aria-labelledby="solution">
+    <h2 id="solution"><a class="header" href="#solution">Solution</a></h2>
 
-**最善値** コウ (−1/2, 1/2, −1/4, 1/4)\
-**最善初手** 白 パス
+**Game value** Ko (−1/2, 1/2, −1/4, 1/4)\
+**Optimal first move** White pass
 
   </section>
 </div>
 
-## 初手の比較
+## First moves
 
-| 白の初手 | 双方が最善を尽くした場合の値 |
+| White’s first move | Value under optimal play |
 |---|---|
-| パス（最善） | コウ (−1/2, 1/2, −1/4, 1/4) |
-| `ad` | コウ (1/2, 1/2, 1/4, 1/4) |
-| `da`、`db` | コウ (1, 3/2, 0, −1/4) |
-| `ba` | 生き |
+| pass (optimal) | Ko (−1/2, 1/2, −1/4, 1/4) |
+| `ad` | Ko (1/2, 1/2, 1/4, 1/4) |
+| `da`, `db` | Ko (1, 3/2, 0, −1/4) |
+| `ba` | Alive |
 
-## 説明
+## Analysis
 
-通常の万年コウの白石を `ad` から `ae` に移し、空いた `ad` を着手範囲に加えた。外側に打てる空点が一つ増えても、この例の最善値は通常の万年コウと同じコウ (−1/2, 1/2, −1/4, 1/4) となる。 [万年コウ](mannen.md)
+The white stone at `ad` in the [original position](mannen.md) moves to `ae`, and the playable region now includes the vacant point `ad`. The extra playable point leaves the value at Ko (−1/2, 1/2, −1/4, 1/4).
 
-攻めの白にとっては、パス資源の長期平均が 1/2 になる `ad` より、−1/2 になるパスが有利である。
+As the attacker, White minimizes the pass mean μₚ. Passing gives −1/2, compared with 1/2 for `ad`.
 
-## 最適手順
+## Optimal line
 
-2手目でパス資源が無効になり、白が3手目に `ad` へ打つ。12手目で10手目直後の局面に戻る。一周にコウ材付き着手が2回あるためコウと裁定する。
+Move 2 disables the pass resource. White plays `ad` on move 3. Move 12 restores the configuration after move 10. The balanced cycle contains two moves using threats, giving Ko.
 
 <ol class="move-sequence" role="list" data-line="KO-007">
-  <li data-ply="0"><figure class="board"><img src="../assets/KO-007.svg" alt="0. 初期局面"><figcaption>0. 初期局面</figcaption></figure></li>
-  <li data-ply="1"><figure class="board"><img src="../assets/KO-007-optimal-1.svg" alt="1. 白 パス"><figcaption>1. 白 パス</figcaption></figure></li>
-  <li data-ply="2"><figure class="board"><img src="../assets/KO-007-optimal-2.svg" alt="2. 黒 パス"><figcaption>2. 黒 パス<span>パス資源を無効化</span></figcaption></figure></li>
-  <li data-ply="3"><figure class="board"><img src="../assets/KO-007-optimal-3.svg" alt="3. 白 ad"><figcaption>3. 白 ad</figcaption></figure></li>
-  <li data-ply="4"><figure class="board"><img src="../assets/KO-007-optimal-4.svg" alt="4. 黒 ba"><figcaption>4. 黒 ba</figcaption></figure></li>
-  <li data-ply="5"><figure class="board"><img src="../assets/KO-007-optimal-5.svg" alt="5. 白 パス"><figcaption>5. 白 パス</figcaption></figure></li>
-  <li data-ply="6"><figure class="board"><img src="../assets/KO-007-optimal-6.svg" alt="6. 黒 パス"><figcaption>6. 黒 パス</figcaption></figure></li>
-  <li data-ply="7"><figure class="board"><img src="../assets/KO-007-optimal-7.svg" alt="7. 白 aa"><figcaption>7. 白 aa</figcaption></figure></li>
-  <li data-ply="8"><figure class="board"><img src="../assets/KO-007-optimal-8.svg" alt="8. 黒 パス"><figcaption>8. 黒 パス</figcaption></figure></li>
-  <li data-ply="9"><figure class="board"><img src="../assets/KO-007-optimal-9.svg" alt="9. 白 da"><figcaption>9. 白 da</figcaption></figure></li>
-  <li data-ply="10"><figure class="board"><img src="../assets/KO-007-optimal-10.svg" alt="10. 黒 ba"><figcaption>10. 黒 ba</figcaption></figure></li>
-  <li data-ply="11"><figure class="board"><img src="../assets/KO-007-optimal-11.svg" alt="11. 白 aa（コウ材付き）"><figcaption>11. 白 aa（コウ材付き）</figcaption></figure></li>
-  <li data-ply="12"><figure class="board"><img src="../assets/KO-007-optimal-12.svg" alt="12. 黒 ba（コウ材付き）"><figcaption>12. 黒 ba（コウ材付き）<span>コウ</span></figcaption></figure></li>
+  <li data-ply="0"><figure class="board"><img src="../assets/KO-007.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>
+  <li data-ply="1"><figure class="board"><img src="../assets/KO-007-optimal-1.svg" alt="1. White pass"><figcaption>1. White pass</figcaption></figure></li>
+  <li data-ply="2"><figure class="board"><img src="../assets/KO-007-optimal-2.svg" alt="2. Black pass"><figcaption>2. Black pass<span>Pass resource disabled</span></figcaption></figure></li>
+  <li data-ply="3"><figure class="board"><img src="../assets/KO-007-optimal-3.svg" alt="3. White ad"><figcaption>3. White ad</figcaption></figure></li>
+  <li data-ply="4"><figure class="board"><img src="../assets/KO-007-optimal-4.svg" alt="4. Black ba"><figcaption>4. Black ba</figcaption></figure></li>
+  <li data-ply="5"><figure class="board"><img src="../assets/KO-007-optimal-5.svg" alt="5. White pass"><figcaption>5. White pass</figcaption></figure></li>
+  <li data-ply="6"><figure class="board"><img src="../assets/KO-007-optimal-6.svg" alt="6. Black pass"><figcaption>6. Black pass</figcaption></figure></li>
+  <li data-ply="7"><figure class="board"><img src="../assets/KO-007-optimal-7.svg" alt="7. White aa"><figcaption>7. White aa</figcaption></figure></li>
+  <li data-ply="8"><figure class="board"><img src="../assets/KO-007-optimal-8.svg" alt="8. Black pass"><figcaption>8. Black pass</figcaption></figure></li>
+  <li data-ply="9"><figure class="board"><img src="../assets/KO-007-optimal-9.svg" alt="9. White da"><figcaption>9. White da</figcaption></figure></li>
+  <li data-ply="10"><figure class="board"><img src="../assets/KO-007-optimal-10.svg" alt="10. Black ba"><figcaption>10. Black ba</figcaption></figure></li>
+  <li data-ply="11"><figure class="board"><img src="../assets/KO-007-optimal-11.svg" alt="11. White aa (threat used)"><figcaption>11. White aa (threat used)</figcaption></figure></li>
+  <li data-ply="12"><figure class="board"><img src="../assets/KO-007-optimal-12.svg" alt="12. Black ba (threat used)"><figcaption>12. Black ba (threat used)<span>Ko</span></figcaption></figure></li>
 </ol>

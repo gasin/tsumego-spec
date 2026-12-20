@@ -1,29 +1,26 @@
-# 1. 問題の入力
+# 1. Problem input
 
 <div class="boards">
-<figure class="board"><img src="../assets/CAP-001.svg" alt="△：対象、緑の点線：着手範囲"><figcaption>△：対象、緑の点線：着手範囲</figcaption></figure>
-<figure class="board"><img src="../assets/EXT-001.svg" alt="着手範囲の外に呼吸点がある"><figcaption>着手範囲の外に呼吸点がある</figcaption></figure>
+<figure class="board"><img src="../assets/CAP-001.svg" alt="White at aa has its last liberty at ab"><figcaption>Triangle for the target, dashed outlines for the playable region</figcaption></figure>
+<figure class="board"><img src="../assets/EXT-001.svg" alt="The liberty at ab lies outside the playable region"><figcaption>External liberty at ab</figcaption></figure>
 </div>
 
-二つの図はどちらも黒番で、黒が攻め、白が守り。△が生存対象の連、緑の点線が着手範囲を示す。一つ目の図では黒は `ab` に打って白を取れる。二つ目の図では白の呼吸点 `ab` が着手範囲の外にあるので、白は最初から生きている。
+Black attacks and moves first in both positions. In the first diagram, Black can capture White by playing `ab`. In the second diagram, `ab` lies outside the playable region, so White is alive before the first move.
 
-問題では、盤面の大きさと石の配置、着手範囲、生存対象、最初の手番を指定する。生存対象を複数指定した場合、一つでも生きれば守りの成功で、すべて取られれば死にとなる。
+## Input fields
 
-## 入力の定義
-
-| 指定するもの | 指定の仕方 |
+| Field | Meaning |
 |---|---|
-| 盤面と石の配置 | 縦横の大きさを決め、各交点を空点、黒石、白石のいずれかにする。 |
-| 攻めと守り | 黒白のどちらを攻めにするかを決める。もう一方が守りとなる。 |
-| 着手範囲 | 盤上着手を許す交点を指定する。初期配置で石がある交点も指定できる。 |
-| 生存対象 | 守りの連を一つ以上選ぶ。各対象は、その連に属する一つの石の位置で指定する。 |
-| 最初の手番 | 攻め、守りのどちらが先に打つかを指定する。 |
+| Board | Width, height and the initial assignment of black, white or empty to every intersection. |
+| Roles | One color attacks and the other defends. |
+| Playable region | A set of intersections. Initially occupied points may belong to the set. |
+| Targets | One or more distinct initial defending strings, each identified by one of its stones. |
+| First player | Either the attacker or the defender. |
 
-## 初期条件
+The defender succeeds if at least one target lives. Capture of all targets gives death.
 
-- 最初の配置では、すべての連に一つ以上の呼吸点がある。着手範囲は空でもよい。
-- 着手範囲の外にある石も、連の呼吸点がなくなれば取られる。
-- 外側の石を取られない壁として使うときは、その連に着手範囲の外の呼吸点を残す。誰もその呼吸点を埋められないので、生存対象が壁につながれば無条件生になる。
-- 開始時にはコウ禁がなく、パス資源とコウ資源の両方が有効で、生存対象がすべて盤上にある。
+## Initial conditions
 
-通常の問題の入力で指定するのは、上の表に挙げた項目である。
+- Every initial string has at least one liberty. The playable region may be empty.
+- A string outside the playable region is subject to capture. An external liberty ensures that a string used as a wall cannot be captured. A target connected to that wall is unconditionally alive.
+- All target markers are present, both resources are enabled and the ko ban is empty.

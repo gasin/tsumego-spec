@@ -1,41 +1,41 @@
-# KO-001 — 本コウ
+# KO-001 — Direct ko
 
 <div class="problem-layout">
-  <section aria-labelledby="問題">
+  <section aria-labelledby="problem">
     <div class="problem-heading">
-      <h2 id="問題"><a class="header" href="#問題">問題</a></h2>
-      <span>手番 白（攻め）</span>
+      <h2 id="problem"><a class="header" href="#problem">Problem</a></h2>
+      <span>White to move (attacker)</span>
     </div>
-    <figure class="board"><img src="../assets/KO-001.svg" alt="初期盤面"></figure>
+    <figure class="board"><img src="../assets/KO-001.svg" alt="Initial board"></figure>
   </section>
-  <section aria-labelledby="解">
-    <h2 id="解"><a class="header" href="#解">解</a></h2>
+  <section aria-labelledby="solution">
+    <h2 id="solution"><a class="header" href="#solution">Solution</a></h2>
 
-**最善値** コウ (0, 1/2, 0, 1/4)\
-**最善初手** 白 `ba`
+**Game value** Ko (0, 1/2, 0, 1/4)\
+**Optimal first move** White `ba`
 
   </section>
 </div>
 
-## 初手の比較
+## First moves
 
-| 白の初手 | 双方が最善を尽くした場合の値 |
+| White’s first move | Value under optimal play |
 |---|---|
-| `ba`（最善） | コウ (0, 1/2, 0, 1/4) |
-| `ca`、パス | 生き |
+| `ba` (optimal) | Ko (0, 1/2, 0, 1/4) |
+| `ca`, pass | Alive |
 
-## 説明
+## Analysis
 
-攻めの白は `ba` でコウに持ち込める。白がパスするか `ca` に打つと、黒は `ba` で生きを得る。
+Under optimal play, White’s opening move at `ba` leads to ko. After a pass or `ca`, Black lives by playing `ba`.
 
-## 最適手順
+## Optimal line
 
-白 `ba` に黒が `ca` と応じ、4手目で2手目直後の局面に戻る。3手目と1手目はコウ禁が異なる。周期にパスはなく、白、黒の順にコウ材を使う。パス列は空、コウ材列は `(+−)∞` となる。
+Black answers White `ba` with `ca`. The ko bans after moves 1 and 3 differ. Move 4 restores the configuration after move 2. The cycle contains no passes. White spends a threat first and Black second. The pass trace is empty and the ko trace is `(+-)∞`.
 
 <ol class="move-sequence" role="list" data-line="KO-001">
-  <li data-ply="0"><figure class="board"><img src="../assets/KO-001.svg" alt="0. 初期局面"><figcaption>0. 初期局面</figcaption></figure></li>
-  <li data-ply="1"><figure class="board"><img src="../assets/KO-001-1.svg" alt="1. 白 ba"><figcaption>1. 白 ba</figcaption></figure></li>
-  <li data-ply="2"><figure class="board"><img src="../assets/KO-001-2.svg" alt="2. 黒 ca"><figcaption>2. 黒 ca</figcaption></figure></li>
-  <li data-ply="3"><figure class="board"><img src="../assets/KO-001-3.svg" alt="3. 白 ba（コウ材付き）"><figcaption>3. 白 ba（コウ材付き）</figcaption></figure></li>
-  <li data-ply="4"><figure class="board"><img src="../assets/KO-001-4.svg" alt="4. 黒 ca（コウ材付き）"><figcaption>4. 黒 ca（コウ材付き）<span>コウ</span></figcaption></figure></li>
+  <li data-ply="0"><figure class="board"><img src="../assets/KO-001.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>
+  <li data-ply="1"><figure class="board"><img src="../assets/KO-001-1.svg" alt="1. White ba"><figcaption>1. White ba</figcaption></figure></li>
+  <li data-ply="2"><figure class="board"><img src="../assets/KO-001-2.svg" alt="2. Black ca"><figcaption>2. Black ca</figcaption></figure></li>
+  <li data-ply="3"><figure class="board"><img src="../assets/KO-001-3.svg" alt="3. White ba (threat used)"><figcaption>3. White ba (threat used)</figcaption></figure></li>
+  <li data-ply="4"><figure class="board"><img src="../assets/KO-001-4.svg" alt="4. Black ca (threat used)"><figcaption>4. Black ca (threat used)<span>Ko</span></figcaption></figure></li>
 </ol>

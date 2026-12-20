@@ -1,7 +1,9 @@
-# 仕様が保証すること
+# Mathematical properties
 
-この仕様に沿って入力した詰碁には、次の性質がある。
+Every valid problem has the following properties.
 
-- **循環があっても裁定は終わる。** コウや長生のように同じ形に戻る手順でも、再訪の規則に従って進めれば、有限の手数で帰結が決まる。 [長生の例](../examples/chosei.md)
-- **双方が最善を尽くしたときの評価は一つに決まる。** 同じ評価を得られる正解手は複数あってよい。例えばセキの例では、黒の `aa`、`bc`、パスのいずれも生きになる。 [セキの例](../examples/seki.md)
-- **同じ資源の繰り返しは、書き方を変えても同じ評価になる。** 例えば `(+−)∞` と `+(−+)∞` は、繰り返しの始まりを違う位置に書いている。どちらも最初から「プラス、マイナス」を繰り返すため、資源の評価値は同じになる。 [資源評価](../spec/valuation.md)
+- **Termination.** Every legal line reaches an outcome after finitely many moves, including lines that repeat a shape as in ko or [eternal life](../examples/chosei.md).
+- **Unique value.** Optimal play determines a unique value. Several moves may attain it. In [seki](../examples/seki.md), Black `aa`, Black `bc` and a pass all give Alive.
+- **Independence of representation.** Equivalent representations of a resource trace have the same [valuation](../spec/valuation.md). For example, `(+-)∞` and `+(-+)∞` both alternate positive and negative events starting with a positive event.
+
+The [Lean proof index](https://github.com/gasin/tsumego-spec/tree/main/proofs) lists the corresponding theorems.

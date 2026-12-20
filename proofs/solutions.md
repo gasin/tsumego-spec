@@ -14,4 +14,4 @@ Induction on the remaining depth gives this guarantee even against an
 opponent whose strategy depends on the full history.
 
 All moves attaining the extremum belong to the
-[set of optimal moves](../book/src/spec/solution.md) (Japanese).
+[set of optimal moves](../book/src/spec/solution.md).

@@ -1,8 +1,3 @@
-# サンプルソルバ
+# Sample solver
 
-Webブラウザ上で動作する軽量な詰碁ソルバです。小さな盤面のシンプルな問題を試せます。
-
-[サンプルソルバを開く](https://golver.pages.dev/)
-
-> **対応範囲**  
-> 複雑な問題や、盤面・着手領域が大きい問題は解けません。
+The [browser-based solver](https://golver.pages.dev/) supports simple problems on small boards. Its search capacity is limited for complex positions, large boards and large playable regions.
