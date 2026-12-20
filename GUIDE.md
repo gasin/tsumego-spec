@@ -3,13 +3,13 @@
 A *tsumego* problem asks whether a group of Go stones can live under best play.
 This model also compares ko fights by accounting for moves played elsewhere
 and threats spent to recapture. This guide summarizes the
-[formal specification in Japanese](spec/formal-model.md).
-The [repository](https://github.com/gasin/tsumego-spec) includes executable
+[formal specification in Japanese](book/src/spec/formal-model.md).
+The [repository](README.md) includes executable
 examples and Lean proofs.
 
 ## Start with a capture
 
-![Black at ba, White at aa, and the only playable point at ab](assets/CAP-001.svg)
+![Black at ba, White at aa, and the only playable point at ab](book/src/assets/CAP-001.svg)
 
 In `CAP-001`, Black attacks the marked white stone. Coordinates start at
 `aa` in the upper left. The first letter goes right and the second goes down.
@@ -98,9 +98,9 @@ Use exact fractions for both the long-run mean μ and the correction β.
 | Finite | S | A − m × μ |
 | Periodic | (A − A_m) / n | (B − B_m) / n − μ × (m + (n + 1) / 2) |
 
-![KO-001 with Black defending the marked string and White to move](assets/KO-001.svg)
+![KO-001 with Black defending the marked string and White to move](book/src/assets/KO-001.svg)
 
-In [KO-001](examples/ko.md), White attacks. Play through the recorded line.
+In [KO-001](book/src/examples/ko.md), White attacks. Play through the recorded line.
 
 | Move | Next player | New ban | Threat change |
 |---|---|---|---|
@@ -123,6 +123,6 @@ tied for best. A terminal position has no best moves. A cache keyed only by
 the repetition key can give incorrect values because the history and resource
 sequences affect future outcomes.
 
-Try the [JSON cases](https://github.com/gasin/tsumego-spec/tree/main/fixtures)
-or explore [seki](examples/seki.md) and [bent four in the corner](examples/bent.md)
+Try the [JSON cases](fixtures/README.md)
+or explore [seki](book/src/examples/seki.md) and [bent four in the corner](book/src/examples/bent.md)
 in the illustrated Japanese chapters.

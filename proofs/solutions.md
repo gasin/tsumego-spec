@@ -1,10 +1,17 @@
-# 最善値と最善戦略の存在
+# Existence of a game value and optimal strategies
 
-**参考 · 証明草稿**
+*Proof sketch*
 
-## 証明
+Work backwards through the [finite game tree](termination.md).
+Each leaf has a unique outcome. An automatic transition inherits the value
+of its only child. At a choice node, take the minimum child value for attack
+and the maximum for defense. The children form a finite nonempty set and the
+values are totally ordered, so the extremal value exists and is unique.
 
+A player who chooses a move attaining that value at every choice guarantees
+at least the root value for defense or at most the root value for attack.
+Induction on the remaining depth gives this guarantee even against an
+opponent whose strategy depends on the full history.
 
-有限ゲーム木の葉は一意の評価値を持つ。深さに関する帰納法で、攻め節点では子の最小値、守り節点では最大値、自動遷移節点では唯一の子の値を割り当てる。有限の非空集合上の全順序により最善値は存在し、一意。各選択節点で最善値を達成する手を選ぶ戦略が値を保証する。相手の任意の履歴依存戦略に対してこの保証が成立する。
-
-正解手集合の定義は[ゲームの値と解](../book/src/spec/solution.md)を参照。
+All moves attaining the extremum belong to the
+[set of optimal moves](../book/src/spec/solution.md) (Japanese).

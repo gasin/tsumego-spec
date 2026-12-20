@@ -4,7 +4,12 @@ import json
 from tsumego import allowed, allpts, load_boards, root, state, trace, xy
 
 src = root / "book/src"
-fixtures = load_boards()
+# Keep the book's SVG titles independent of the solver fixture labels.
+titles = json.loads((src.parent / "diagram-titles.json").read_text(encoding="utf-8"))
+fixtures = {
+    key: {**board, "title": titles.get(key, board["title"])}
+    for key, board in load_boards().items()
+}
 
 
 def svg_board(f, name, b=None, R=None, K=(), last=None):
@@ -125,7 +130,7 @@ svg_board(guide_ko, "guide-ko")
 assert "ca" not in guide_ko["black"] + guide_ko["white"]
 guide_reverse_ko = {
     **guide_ko,
-    "title": "攻め取り番の本コウ",
+    "title": titles["guide-ko-other-turn"],
     "white": [*guide_ko["white"], "ca"],
 }
 svg_board(guide_reverse_ko, "guide-ko-other-turn")

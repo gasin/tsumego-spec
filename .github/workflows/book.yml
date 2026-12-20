@@ -30,7 +30,6 @@ jobs:
           mdbook --version
           mdbook build book
           test -f book/book/index.html
-          test -f book/book/english.html
       - name: Upload private preview
         uses: actions/upload-artifact@v4
         with:

@@ -33,7 +33,3 @@
 
 - [設計根拠](rationale/model.md)
 - [仕様が保証すること](verification/termination.md)
-
----
-
-- [English guide for developers](english.md)

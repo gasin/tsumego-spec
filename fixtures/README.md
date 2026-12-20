@@ -1,6 +1,6 @@
 # Test a solver against the fixtures
 
-[日本語](README.ja.md) · [Rules and worked ko example](../book/src/english.md)
+[Rules and worked ko example](../GUIDE.md)
 
 Start with [CAP-001](board/CAP-001.json). Feed only the input fields to
 your solver. Compare the result with the recorded outcome and check every
@@ -33,8 +33,8 @@ is the case ID. The input for CAP-001 is small enough to copy directly.
 | `defender`, `turn` | Defending color and first player, each either `black` or `white` |
 
 Treat `title`, `source`, `status`, `legacy_fixed` and
-`legacy_fixed_without_external_liberty` as metadata. Japanese titles label
-the book diagrams. Use the ID to identify a test.
+`legacy_fixed_without_external_liberty` as metadata. Use the ID
+to identify a test.
 
 ## Compare the output
 

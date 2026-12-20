@@ -1,29 +1,26 @@
-# ゲームの停止性
+# Termination
 
-**参考 · 証明草稿**
+*Proof sketch*
 
-## 前提
+Placement, ko bans, surviving targets and board outcomes are deterministic.
+On a repeat, the first matching rule determines the result. Until the first
+repeat in a resource phase, all keys are distinct, so the previous occurrence
+is unique. At a choice node, passing is always legal.
 
+Let B be the finite set of valid boards and Q the playable region. With the
+resource flags and surviving targets fixed, a key consists of a board, one
+of two players and a subset of Q for the ko ban. There are at most
 
-Place、コウ禁計算、R 更新、盤面終端は一意に定まる。裁定表は上から適用するため互いに排他的な分岐として実行できる。選択状態には Pass が常に存在する。資源無効化は一方向で R は捕獲でしか減少しない。現資源区間における最初の再訪まではキーがすべて相異なるため、再訪先は一意。
+$$N = 2 |B| 2^{|Q|}$$
 
-## 着手数の上界
+such keys. By the pigeonhole principle, within N moves play must revisit a
+key, terminate or change the flags or surviving targets.
 
-盤面集合 B は有限。Q の部分集合は有限、手番は2通り。資源・対象集合を除くキーの総数の上界を
+With g initial targets, the surviving set takes at most g + 1 distinct values
+along any play because it only shrinks. Each resource can be disabled once,
+so there are at most three resource phases. Hence the move count satisfies
 
-<div class="math-display">
-\[
-N=2|B|\,2^{|Q|}
-\]
-</div>
+$$|h|_{\\mathrm{moves}} \\le 3(g+1)N.$$
 
-とする。初期対象数 g=|G|。一つの手順では R は高々 g+1 個の異なる値をとり、資源状態は高々3種類。各固定の (eₚ,eₖ,R) 区間において、N 回の着手以内に再訪、終端、または区間の変化が起きる（鳩の巣原理）。
-
-<div class="math-display">
-\[
-\boxed{|h|_{\rm moves}\le 3(g+1)N}
-\]
-</div>
-
-無効化自体は着手ではなく、高々2回。上界は安全側であり最良の上界ではない。分岐数も有限なので、ゲーム木は有限。
-
+The two possible automatic transitions consume no moves. This upper bound
+need not be tight. Since branching is also finite, the game tree is finite.

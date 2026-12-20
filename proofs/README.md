@@ -1,6 +1,6 @@
 # Formal definitions and proofs
 
-[日本語](README.ja.md) · [English guide](../book/src/english.md) · [Formal specification in Japanese](../book/src/spec/formal-model.md)
+[Implementation guide](../GUIDE.md) · [Formal specification in Japanese](../book/src/spec/formal-model.md)
 
 The six modules use Lean 4 and its standard library in the namespace
 `Golver.TsumegoSpec`. With [Elan](https://github.com/leanprover/elan)
@@ -36,5 +36,5 @@ The [Python checks](../fixtures/README.md) test the example data separately.
 Here g counts initial targets. N counts combinations of a valid board, side to
 move and subset of the playable region as a potential ko ban.
 
-The handwritten notes in Japanese cover [termination](termination.md),
+The proof sketches cover [termination](termination.md),
 [solutions](solutions.md) and [resource valuation](resource.md).
