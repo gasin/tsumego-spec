@@ -1,120 +1,83 @@
-# 具体例でのラフなイメージ
-守りは **死に ＜ コウ ＜ 生き** の順で高い評価を、攻めは低い評価を選ぶ。
+# Guide to game values
 
-初手の値は、双方が最善を尽くした場合の結果となる。
-<p>コウの欄では、パスとコウ材それぞれの長期平均を μ で示す。</p>
-<div class="table-wrapper">
-<table>
-<thead><tr><th>例</th><th>最善値（コウはパスの μ、コウ材の μ）</th><th>評価を分ける点</th></tr></thead>
-<tbody>
-<tr><td><a href="#評価例-セキ">セキ</a></td><td>生き</td><td>両資源が消えた後も互いに待てる</td></tr>
-<tr><td><a href="#評価例-守り取り番の本コウ">守り取り番の本コウ</a></td><td>コウ (0, 1/2)</td><td>攻めが先にコウ材を使う</td></tr>
-<tr><td><a href="#評価例-攻め取り番の本コウ">攻め取り番の本コウ</a></td><td>コウ (0, −1/2)</td><td>守りが先にコウ材を使う</td></tr>
-<tr><td><a href="#評価例-一手ヨセコウ">一手ヨセコウ</a></td><td>コウ (1, 1/2)</td><td>守りのパスが一回先に入る</td></tr>
-<tr><td><a href="#評価例-守り先手の万年コウ">守り先手の万年コウ</a></td><td>コウ (1/2, 1/2)</td><td>守りのパスから始まる周期が残る</td></tr>
-<tr><td><a href="#評価例-攻め先手の万年コウ">攻め先手の万年コウ</a></td><td>コウ (−1/2, 1/2)</td><td>攻めのパスから始まる周期が残る</td></tr>
-<tr><td><a href="#評価例-隅の曲がり四目">隅の曲がり四目</a></td><td>死に</td><td>攻めが待つと捕獲を強制できる</td></tr>
-</tbody>
-</table>
-</div>
-<p>本ページではすべての図で黒が攻め、白が守り。△を付けた白石が生存対象。</p>
+Black attacks and White defends in every diagram on this page. A triangle marks the target white string. Coordinates start at `aa` in the upper left. The first letter increases to the right and the second downwards.
 
-## 生き・死に・コウはどう決まるか
+The value of a first move assumes optimal play by both sides thereafter. White maximizes the value and Black minimizes it. The order is **Dead < Ko < Alive**. For ko, the table shows only the two long-run means **(μ pass, μ ko)**.
 
-- 対象の連がすべて取られれば死に。
-- 対象の連のうち一つでも、攻めが一方的に打っても取れない状態になれば生き。
-- 石の配置、手番、コウ禁、資源の有効・無効などが揃って同じ局面に戻ったら、一周の資源差と手順を調べて裁定する。
+| Position | Game value | Decisive feature |
+|---|---|---|
+| [Seki](#seki) | Alive | Both sides can wait after both resources are disabled. |
+| [Direct ko, defender captures first](#defender-captures-first) | Ko (0, 1/2) | Black spends the first threat. |
+| [Direct ko, attacker captures first](#attacker-captures-first) | Ko (0, −1/2) | White spends the first threat. |
+| [One-step approach ko](#one-step-approach-ko) | Ko (1, 1/2) | White gains one extra pass. |
+| [Ten-thousand-year ko, White to move](#white-to-move) | Ko (1/2, 1/2) | The repeating pass sequence starts with White. |
+| [Ten-thousand-year ko, Black to move](#black-to-move) | Ko (−1/2, 1/2) | The repeating pass sequence starts with Black. |
+| [Bent four in the corner](#bent-four-in-the-corner) | Dead | Black can force capture by waiting. |
 
-<h3 id="評価例-セキ"><a class="header" href="#評価例-セキ">セキ</a></h3>
+## Life and death
 
-<figure class="board"><img src="assets/SEKI-001.svg" alt="盤面図"><figcaption>黒番</figcaption></figure>
+Capture of all targets gives **Dead**. A single surviving target that cannot be captured even by consecutive attacking moves gives **Alive**. Otherwise, a repeated configuration triggers [cycle adjudication](spec/state.md). Equality of the stone arrangements alone is insufficient.
 
-**最善値は生き。**
+### Seki
 
-共有点 `bc` に先に打つと、相手が着手した側の連を取れる。
+<figure class="board"><img src="assets/SEKI-001.svg" alt="Each string has one eye and shares the liberty bc"><figcaption>Black to move</figcaption></figure>
 
-双方がパスする手順では、2手目でパス資源、4手目でコウ資源が無効になる。
+**Alive.** The first player to fill the shared liberty `bc` allows the opponent to capture that player’s string. In the [six-pass line](examples/seki.md), move 2 disables the pass resource and move 4 disables the ko resource. At move 6 the configuration repeats with both resources disabled and no change in either balance.
 
-もう一組パスすると、6手目で資源のやり取りのない再訪が成立し、生きになる。
+### Bent four in the corner
 
-[セキの手順](examples/seki.md)
+<figure class="board"><img src="assets/BENT-001.svg" alt="White target in the upper left corner"><figcaption>Black to move</figcaption></figure>
 
-<h3 id="評価例-隅の曲がり四目"><a class="header" href="#評価例-隅の曲がり四目">隅の曲がり四目</a></h3>
+**Dead.** Black’s optimal first move is a pass. Four consecutive passes disable both resources. Black can then force capture. In the [illustrated line](examples/bent.md), White answers Black `ab` with `da`, and Black captures at `ca` on move 11.
 
-<figure class="board"><img src="assets/BENT-001.svg" alt="盤面図"><figcaption>黒番</figcaption></figure>
+## Comparison of ko values
 
-**最善初手は黒パス、最善値は死に。**
+A positive balance favors White and a negative balance favors Black. A pass benefits the player who passes. Spending a ko threat benefits the opponent in the resource accounting.
 
-4手目までの相互パスで両方の資源が無効になり、黒は捕獲を強制できる。
+In these examples, a mean of 1 represents a persistent one-move advantage. A mean of 1/2 arises when White leads by one for half of each cycle. The signs reverse for a Black advantage. The pass mean takes precedence over the ko mean. If both tie, the [first-order corrections](spec/valuation.md) apply in the same order.
 
-図の手順では、黒 `ab` に白が `da` と応じても、黒は11手目の `ca` で白石を取る。
+### Direct ko
 
-[隅の曲がり四目の手順](examples/bent.md)
+#### Defender captures first
 
-## コウ同士はどう比べるか
+<figure class="board"><img src="assets/guide-ko.svg" alt="Direct ko with ca empty"><figcaption>Black to move</figcaption></figure>
 
-このページでは、コウの値を **(パスの μ, コウ材の μ)** の二つで示す。
+**Ko (0, 1/2).** Neither player passes. Black spends the first threat, giving White the initial advantage in each cycle. The [direct ko example](examples/ko.md) shows the same line with colors reversed.
 
-ここでの μ は長期平均である。白が守りなので、正なら白、負なら黒に有利となる。
+#### Attacker captures first
 
-まずパスの長期平均を比べ、同じならコウ材の長期平均を比べる。両方が同じ場合は、パス、コウ材の順に一次補正 β を比べる。 [評価値の順序](spec/valuation.md#評価値の順序)
+<figure class="board"><img src="assets/guide-ko-other-turn.svg" alt="Direct ko with an additional white stone at ca"><figcaption>Black to move</figcaption></figure>
 
-このページの例では、**1** は白に一手分の差がある場合、**1/2** は交互の繰り返しの中で白に有利な側が先行する場合に現れる。黒が有利な場合は符号が逆になる。
+**Ko (0, −1/2).** The pass mean remains zero. White spends the first threat, giving Black the initial advantage.
 
-パスは先にできる側に有利で、コウ材は先に使う側に不利となる。
+### One-step approach ko
 
-<h3 id="評価例-守り取り番の本コウ"><a class="header" href="#評価例-守り取り番の本コウ">守り取り番の本コウ</a></h3>
+<figure class="board"><img src="assets/guide-approach.svg" alt="Ko requiring one approach move"><figcaption>Black to move</figcaption></figure>
 
-<figure class="board"><img src="assets/guide-ko.svg" alt="盤面図"><figcaption>黒番</figcaption></figure>
+**Ko (1, 1/2).** White passes once more than Black. The resulting pass balance remains at 1. Black also spends the first threat. The [approach ko example](examples/approach.md) uses the opposite colors.
 
-**最善値はコウ (0, 1/2)。**
+### Ten-thousand-year ko
 
-パスの長期平均は 0 になる。黒が先にコウ材を使うため、白に有利な先行差がつく。
+#### White to move
 
-[本コウの手順](examples/ko.md)
+<figure class="board"><img src="assets/guide-mannen.svg" alt="Ten-thousand-year ko with White defending"><figcaption>White to move</figcaption></figure>
 
-<h3 id="評価例-攻め取り番の本コウ"><a class="header" href="#評価例-攻め取り番の本コウ">攻め取り番の本コウ</a></h3>
+**Ko (1/2, 1/2).** White passes, then Black passes. The pass resource is disabled with White leading in the repeating sequence. Black subsequently spends the first threat. Both means favor White.
 
-<figure class="board"><img src="assets/guide-ko-other-turn.svg" alt="本コウの盤面に白 ca を加えた図"><figcaption>黒番</figcaption></figure>
+#### Black to move
 
-**最善値はコウ (0, −1/2)。**
+<figure class="board"><img src="assets/guide-mannen.svg" alt="Same position with Black attacking first"><figcaption>Black to move</figcaption></figure>
 
-パスの長期平均は 0 になる。白が先にコウ材を使うため、黒に有利な先行差がつく。
+**Ko (−1/2, 1/2).** Black passes, then White passes. The pass resource is disabled with Black leading. Black subsequently spends the first threat. The pass mean favors Black and the ko mean favors White. The [corresponding example](examples/mannen.md) reverses the colors.
 
-<h3 id="評価例-一手ヨセコウ"><a class="header" href="#評価例-一手ヨセコウ">一手ヨセコウ</a></h3>
+## Ordering from White’s perspective
 
-<figure class="board"><img src="assets/guide-approach.svg" alt="盤面図"><figcaption>黒番</figcaption></figure>
+In decreasing order of value to the defender, the positions are
 
-**最善値はコウ (1, 1/2)。**
-
-白が一回多くパスするため、パスの長期平均は白に一手分有利な 1 になる。コウ材も黒が先に使うため、白に有利な先行差がつく。
-
-[一手ヨセコウの手順](examples/approach.md)
-
-<h3 id="評価例-守り先手の万年コウ"><a class="header" href="#評価例-守り先手の万年コウ">守り先手の万年コウ</a></h3>
-
-<figure class="board"><img src="assets/guide-mannen.svg" alt="万年コウの盤面"><figcaption>白番</figcaption></figure>
-
-**最善値はコウ (1/2, 1/2)。**
-
-白、黒の順にパスすると、パス資源が無効になる。その後は攻めの黒が先にコウ材を使う。
-
-長期平均は、パスもコウ材も白に有利になる。
-
-<h3 id="評価例-攻め先手の万年コウ"><a class="header" href="#評価例-攻め先手の万年コウ">攻め先手の万年コウ</a></h3>
-
-<figure class="board"><img src="assets/guide-mannen.svg" alt="盤面図"><figcaption>黒番</figcaption></figure>
-
-**最善値はコウ (−1/2, 1/2)。**
-
-黒、白の順にパスすると、パス資源が無効になる。その後は攻めの黒が先にコウ材を使う。
-
-長期平均は、パスでは黒に、コウ材では白に有利になる。
-
-[万年コウの手順](examples/mannen.md)
-
-## 白石が生きやすい順
-
-双方が最善を尽くすとき、守り側の白に有利な順に並べると、次のようになる。
-
-**セキ ＞ 一手ヨセコウ ＞ 守り先手の万年コウ ＞ 守り取り番の本コウ ＞ 攻め取り番の本コウ ＞ 攻め先手の万年コウ ＞ 隅の曲がり四目**
+1. Seki
+2. One-step approach ko
+3. Ten-thousand-year ko, White to move
+4. Direct ko, defender captures first
+5. Direct ko, attacker captures first
+6. Ten-thousand-year ko, Black to move
+7. Bent four in the corner

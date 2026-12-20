@@ -1,26 +1,26 @@
-# 2. 盤面規則と終端
+# 2. Board rules and termination
 
-## 盤上着手
+## Placement
 
-着手範囲の空点に石を置き、呼吸点がなくなった相手の連を取る。その後、打った石の連に呼吸点がなければ自殺手として打てない。上下左右のつながりや呼吸点は、着手範囲の外も含めて盤面全体で調べる。
-
-<div class="boards">
-<figure class="board"><img src="../assets/CAP-001.svg" alt="着手前"><figcaption>着手前</figcaption></figure>
-<figure class="board"><img src="../assets/CAP-001-1.svg" alt="黒 ab：白 aa を捕獲"><figcaption>黒 ab：白 aa を捕獲</figcaption></figure>
-</div>
-
-## コウ禁
-
-石を打った直後、相手が上の盤上着手の規則に従って打つと、直前の一手を打つ前の石配置に戻る点がコウ禁になる。コウ資源が有効なら、コウ材を使ってその点に打てる。パスするとコウ禁が消える。
-
-## 盤面終端
-
-- **死に（Dead）**。初期生存対象がすべて捕獲済み。
-- **生き（Alive）**。残っている生存対象のうち、一つでも無条件生なら生きとなる。守りが一切打たず、攻めだけが着手範囲に何手打っても取れない対象を無条件生とする。この確認には盤上着手の規則を使い、コウ禁・資源・繰り返しの裁定は考えない。
+A placement adds a stone to an empty point in the playable region. It removes all opposing strings with no liberties. If the string containing the new stone then has no liberty, the move is illegal by suicide. Connectivity and liberties are computed on the entire board, including points outside the playable region.
 
 <div class="boards">
-<figure class="board"><img src="../assets/EXT-001.svg" alt="外部呼吸点 ab は着手範囲外のため埋められない"><figcaption>外部呼吸点 ab は着手範囲外のため埋められない</figcaption></figure>
-<figure class="board"><img src="../assets/LIVE-001.svg" alt="二眼"><figcaption>二眼</figcaption></figure>
+<figure class="board"><img src="../assets/CAP-001.svg" alt="White at aa before capture"><figcaption>Before placement</figcaption></figure>
+<figure class="board"><img src="../assets/CAP-001-1.svg" alt="Black stone at ab after capture"><figcaption>Black ab captures White aa</figcaption></figure>
 </div>
 
-無条件生の判定に関する先行研究として Benson 法がある。本規格では、指定された着手範囲の中で判定する。 [Benson (1976), *Life in the Game of Go*](https://webdocs.cs.ualberta.ca/~games/go/seminar/2002/020717/benson.pdf)
+## Ko ban
+
+After a placement, the new ban consists of all points at which an otherwise legal opposing placement would restore the stone arrangement immediately before the move. A placement on a banned point requires the ko resource to be enabled and costs one threat. A pass clears the ban.
+
+## Board termination
+
+- **Dead.** All initial targets have been captured. A subsequent placement at a captured marker’s point does not restore the marker.
+- **Alive.** At least one surviving target is unconditionally alive. A target satisfies this condition if no finite sequence of attacking placements in the playable region captures it. This test applies only the placement rules. The defender makes no replies, and ko bans, resources and repetition rules do not apply.
+
+<div class="boards">
+<figure class="board"><img src="../assets/EXT-001.svg" alt="White has an external liberty at ab"><figcaption>The external liberty at ab cannot be filled</figcaption></figure>
+<figure class="board"><img src="../assets/LIVE-001.svg" alt="White has two separate eyes"><figcaption>Two eyes</figcaption></figure>
+</div>
+
+[Benson (1976), *Life in the Game of Go*](https://webdocs.cs.ualberta.ca/~games/go/seminar/2002/020717/benson.pdf) gives an earlier treatment of unconditional life. Here the test depends on the specified playable region.

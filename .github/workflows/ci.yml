@@ -36,8 +36,9 @@ jobs:
       - name: Build
         run: |
           mdbook --version
-          mdbook build book
+          python3 -m book.scripts.build
           test -f book/book/index.html
+          test -f book/book/ja/index.html
       - name: Upload book preview
         uses: actions/upload-artifact@v4
         with:

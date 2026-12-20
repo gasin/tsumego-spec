@@ -1,22 +1,23 @@
-# 4. 資源評価
+# 4. Resource valuation
 
-## 評価値の順序
+## Order of values
 
-コウ同士の比較では、パスとコウ材について、長期平均（μ）と一次補正（β）を使う。
+The order is **Dead < Ko < Alive**. The defender maximizes the value and the attacker minimizes it. Two Ko values are compared lexicographically in the following order.
 
-守りにとっては **死に ＜ コウ ＜ 生き** の順に有利で、攻めは低いほうの値を選ぶ。コウ同士は、次の順に値を比べ、最初に差が出たところで優劣を決める。
+1. Long-run mean of the pass balance (μₚ)
+2. Long-run mean of the ko threat balance (μₖ)
+3. First-order pass correction (βₚ)
+4. First-order ko threat correction (βₖ)
 
-**パスの μ → コウ材の μ → パスの β → コウ材の β**
+The first unequal component determines the order. Equality of all four components gives equal values.
 
-例えば「複雑な例」では、黒パス・黒 `da`・黒 `db` の μ は、パスもコウ材も同じになる。黒パスの変化では黒が先に盤外で一手打ち、白が後からパスするので、パスの β が 1 になる。黒 `da` と黒 `db` の変化では、パスがなく β は 0。パスの β で初めて差がつき、守りの黒にはパスが最善となる。 [複雑な例の初手の比較](../examples/mannen-beta.md#初手の比較)
+In [KO-008](../examples/mannen-beta.md#first-moves), a Black pass, `da` and `db` have identical means for both resources. After a Black pass, White passes later, giving βₚ = 1. Neither of the other lines contains a pass, so βₚ = 0. Black defends and therefore prefers the pass.
 
-4成分がすべて同じなら、コウの評価も同じとする。
+## Mean and correction
 
-## μ と β が表すもの
+Each resource has its own event index. A move that leaves its balance unchanged contributes no event.
 
-- **μ（長期平均）**。資源差が変わるたび、その時点での累積差を記録し、長期の平均を取る。有限列では最後に残った差に等しい。
-- **β（一次補正）**。累積差が平均を上回る、または下回る経過を表し、両資源の μ が同じ場合の比較に使う。例えば守りが先にパスし、攻めが後からパスする有限列では、差の合計は 0、β は 1 になる。
+- **Long-run mean μ.** The mean of the cumulative balance after each event, in the limit. For a finite trace, the balance remains constant after the last event, so the mean equals the final balance.
+- **First-order correction β.** The long-run mean of the running sum of deviations from μ. A finite trace in which the defender passes and the attacker passes later has final balance 0 and correction 1.
 
-パスとコウ材は、それぞれの資源で何回増減があったかを時間軸とする。
-
-[資源評価の計算例](../examples/valuation.md) · [割引評価との関係](../rationale/model.md#割引評価による意味付け) · [定義と計算式](formal-model.md#7-valuation)
+[Calculations](../examples/valuation.md) · [Discounted valuation](../rationale/model.md#discounted-valuation) · [Definitions and closed forms](formal-model.md#7-valuation)

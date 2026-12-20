@@ -1,50 +1,50 @@
-# 用語一覧
+# Terminology
 
-これから仕様で使う用語を、盤面・着手・評価の順に挙げる。数式で使う記号は「形式的な定義」の該当箇所で説明する。 [形式的な定義](formal-model.md)
+The [formal definitions](formal-model.md) specify the corresponding notation.
 
-## 盤面と問題
+## Board and problem
 
-| 用語 | 意味 |
+| Term | Definition |
 |---|---|
-| 碁盤 | 縦横に並ぶ交点。上下左右に隣り合う点をつながりの判定に使う。 |
-| 石の配置 | 各交点に黒石・白石のどちらがあるか、または空点かを示す。 |
-| 連 | 同じ色で上下左右につながった一まとまりの石。 |
-| 呼吸点 | 連に上下左右で隣り合う空点。 |
-| 着手範囲 | 盤上で打てるように指定した交点。離れた場所も一緒に指定できる。 |
-| 外部呼吸点 | 着手範囲の外にある呼吸点。 |
-| 生存対象 | 初期の盤面で、生きるかどうかを調べる守り側の連。 |
-| 残存対象 | 生存対象のうち、まだ取られていない連。 |
-| 無条件生 | 守りが打たず、攻めだけが盤上着手の規則に従って何手打っても取れないこと。 |
-| 盤面終端 | 盤面だけで生き・死にが確定した状態。全対象が取られれば死に、残った対象の一つでも無条件生なら生き。 |
+| Board | A rectangular grid of intersections with orthogonal adjacency. |
+| Stone arrangement | The assignment of black, white or empty to each intersection. |
+| String | A maximal set of orthogonally connected stones of one color. |
+| Liberty | An empty point adjacent to a stone in a string. |
+| Playable region | The set of points where placement is permitted. It may be disconnected. |
+| External liberty | A liberty outside the playable region. |
+| Target | An initial defending string selected for the life-and-death test. |
+| Surviving target | A target whose representative stone has not been captured. |
+| Unconditional life | A target is unconditionally alive if no sequence of consecutive attacking placements captures it. |
+| Board termination | Death when all targets have been captured, or life when any surviving target is unconditionally alive. |
 
-## 着手と繰り返し
+## Moves and repetition
 
-| 用語 | 意味 |
+| Term | Definition |
 |---|---|
-| 攻め・守り | 攻めは生存対象を取る側、守りは生かす側。問題ごとに黒白を割り当てる。 |
-| 着手 | 盤上の一点に打つ手、またはパス。盤上着手には捕獲と自殺手禁止の規則を適用する。 |
-| コウ禁 | 相手が打つと、直前の盤上着手の前の石配置に戻る点。パスで解除される。 |
-| コウ材付き着手 | コウ資源が有効な間に、コウ材を一つ使ってコウ禁の点に打つ手。 |
-| 局面 | 石の配置、手番、コウ禁、資源の有効・無効、残存対象を合わせたもの。 |
-| ゲームの状態 | 局面に、再訪の判定と資源の評価に使う記録を加えたもの。 |
-| 履歴 | 現在と同じ資源の有効・無効の組合せになってからの局面、着手、資源差の増減の記録。 |
-| 再訪 | 今の履歴にある局面に戻ること。 |
-| 周期 | 同じ局面が前に現れたときから、今戻るまでの一周。 |
+| Attacker and defender | The attacker seeks to capture all targets. The defender seeks to preserve at least one. Each problem assigns these roles to the two colors. |
+| Move | A placement subject to capture and suicide rules, or a pass. |
+| Ko ban | The set of points at which a reply would restore the arrangement before the last placement. A pass clears the ban. |
+| Move using a threat | A placement on a banned point while the ko resource is enabled. It costs one ko threat. |
+| Configuration | The stone arrangement, player to move, ko ban, resource flags and surviving targets. |
+| Game state | A configuration together with the records used for repetition and valuation. |
+| History | The configurations, moves and resource changes recorded since the start of the current resource phase. |
+| Revisit | A return to a configuration in the current history. |
+| Cycle | The moves from the previous occurrence of a configuration through the move that restores it. |
 
-## 資源と評価
+## Resources and values
 
-| 用語 | 意味 |
+| Term | Definition |
 |---|---|
-| パス資源 | 局所でパスし、盤外に一手打てる利益。 |
-| コウ資源 | コウ禁の点に打つために使う、盤外のコウ材。 |
-| 資源の有効・無効 | パスで利益を得られるか、コウ材を使って取り返せるかを示す。攻めと守りで共通。 |
-| 資源イベント | 一手による資源差の増減。守りに有利な向きを正とする。 |
-| 資源差 | パスとコウ材で別々に、着手による差の増減を合計した値。一周だけの合計を周期資源差と呼ぶ。 |
-| 資源列 | パスとコウ材のそれぞれについて、差の増減を着手順に並べた列。 |
-| 資源無効化 | 再訪の裁定で資源を使えなくすること。一度無効になった資源は無効のまま進める。 |
-| 累積資源差 | 資源列の初めから、ある位置までの増減を合計した値。 |
-| 長期平均 | 資源の増減ごとに記録した累積資源差の、長期にわたる平均。 |
-| 一次補正 | 累積資源差が平均を上回る、または下回る経過を表す値。コウ同士で両資源の長期平均が同じ場合に比べる。 |
-| 帰結 | 一つの手順を最後まで進めたときの評価。生き・死に・コウのいずれかとなる。 |
-| 最善値 | 攻めと守りが互いに最善を尽くしたときの評価。 |
-| 正解手 | 最善値を得られる合法手。 |
+| Pass resource | The benefit of playing elsewhere while passing locally. |
+| Ko resource | External threats available for moves at banned points. |
+| Resource flag | A shared flag indicating whether passes earn credit or ko threats can be spent. |
+| Resource event | A signed unit change in one balance. Positive changes favor the defender. |
+| Resource balance | The sum of changes for one resource. The cycle balance restricts this sum to one cycle. |
+| Resource trace | The ordered sequence of nonzero changes for one resource. |
+| Deactivation | An irreversible transition that disables a resource on a revisit. |
+| Cumulative balance | The sum of events through a given index in a trace. |
+| Long-run mean | The limiting average of the cumulative balances. |
+| First-order correction | The limiting average of accumulated deviations from the mean. Corrections break ties when both means agree. |
+| Outcome | The value at the end of a line of play, either Dead, Ko or Alive. |
+| Game value | The outcome under optimal play by both sides. |
+| Optimal move | Any legal move attaining the game value. |

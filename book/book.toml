@@ -1,9 +1,10 @@
 [book]
 title = "Tsumego Specification"
-language = "ja"
+language = "en"
 src = "src"
 
 [output.html]
+no-section-label = true
 mathjax-support = true
 additional-css = ["style.css"]
 git-repository-url = "https://github.com/gasin/tsumego-spec"

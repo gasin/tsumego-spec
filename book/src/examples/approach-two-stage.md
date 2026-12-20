@@ -1,70 +1,70 @@
-# KO-004 — 一手ヨセ二段コウ
+# KO-004 — Two-stage ko with one approach move
 
 <div class="problem-layout">
-  <section aria-labelledby="問題">
+  <section aria-labelledby="problem">
     <div class="problem-heading">
-      <h2 id="問題"><a class="header" href="#問題">問題</a></h2>
-      <span>手番 白（守り）</span>
+      <h2 id="problem"><a class="header" href="#problem">Problem</a></h2>
+      <span>White to move (defender)</span>
     </div>
-    <figure class="board"><img src="../assets/KO-004.svg" alt="初期盤面"></figure>
+    <figure class="board"><img src="../assets/KO-004.svg" alt="Initial board"></figure>
   </section>
-  <section aria-labelledby="解">
-    <h2 id="解"><a class="header" href="#解">解</a></h2>
+  <section aria-labelledby="solution">
+    <h2 id="solution"><a class="header" href="#solution">Solution</a></h2>
 
-**最善値** コウ (3/2, 3/2, −1/4, −1/4)\
-**最善初手** 白 `ab`
+**Game value** Ko (3/2, 3/2, −1/4, −1/4)\
+**Optimal first move** White `ab`
 
   </section>
 </div>
 
-## 初手の比較
+## First moves
 
-| 白の初手 | 双方が最善を尽くした場合の値 |
+| White’s first move | Value under optimal play |
 |---|---|
-| `ab`（最善） | コウ (3/2, 3/2, −1/4, −1/4) |
-| `bc` | コウ (1, 1/2, 0, 1/4) |
-| パス | コウ (1/2, 3/2, 1/4, −1/4) |
-| `ad`、`ae` | コウ (0, −1/2, 0, −1/4) |
-| `ca` | 死に |
+| `ab` (optimal) | Ko (3/2, 3/2, −1/4, −1/4) |
+| `bc` | Ko (1, 1/2, 0, 1/4) |
+| pass | Ko (1/2, 3/2, 1/4, −1/4) |
+| `ad`, `ae` | Ko (0, −1/2, 0, −1/4) |
+| `ca` | Dead |
 
-## 説明
+## Analysis
 
-守りの白の初手 `ab` は、次点の `bc` よりパス資源の長期平均が大きい（3/2 と 1）。
+White defends. The pass mean for `ab` is 3/2, compared with 1 for the next best move, `bc`.
 
-## 最適手順
+## Optimal line
 
-11手目に白がパスし、12手目に黒が `ca` に打つ。13手目で7手目直後の局面に戻る。一周の資源差は (0, 0) で、コウ材付き着手が2回ある。パス列は `++` の後に `−+`、コウ材列は `+` の後に `+−` を繰り返す。
+White passes on move 11 and Black plays `ca` on move 12. Move 13 restores the configuration after move 7. The cycle balances are (0, 0) and the cycle contains two moves using threats. The pass trace is `++(−+)∞` and the ko trace is `+(+−)∞`.
 
 <ol class="move-sequence" role="list" data-line="KO-004">
-  <li data-ply="0"><figure class="board"><img src="../assets/KO-004.svg" alt="0. 初期局面"><figcaption>0. 初期局面</figcaption></figure></li>
-  <li data-ply="1"><figure class="board"><img src="../assets/KO-004-optimal-1.svg" alt="1. 白 ab"><figcaption>1. 白 ab</figcaption></figure></li>
-  <li data-ply="2"><figure class="board"><img src="../assets/KO-004-optimal-2.svg" alt="2. 黒 aa（コウ材付き）"><figcaption>2. 黒 aa（コウ材付き）</figcaption></figure></li>
-  <li data-ply="3"><figure class="board"><img src="../assets/KO-004-optimal-3.svg" alt="3. 白 パス"><figcaption>3. 白 パス</figcaption></figure></li>
-  <li data-ply="4"><figure class="board"><img src="../assets/KO-004-optimal-4.svg" alt="4. 黒 ca"><figcaption>4. 黒 ca</figcaption></figure></li>
-  <li data-ply="5"><figure class="board"><img src="../assets/KO-004-optimal-5.svg" alt="5. 白 パス"><figcaption>5. 白 パス</figcaption></figure></li>
-  <li data-ply="6"><figure class="board"><img src="../assets/KO-004-optimal-6.svg" alt="6. 黒 bc"><figcaption>6. 黒 bc</figcaption></figure></li>
-  <li data-ply="7"><figure class="board"><img src="../assets/KO-004-optimal-7.svg" alt="7. 白 ba"><figcaption>7. 白 ba</figcaption></figure></li>
-  <li data-ply="8"><figure class="board"><img src="../assets/KO-004-optimal-8.svg" alt="8. 黒 パス"><figcaption>8. 黒 パス</figcaption></figure></li>
-  <li data-ply="9"><figure class="board"><img src="../assets/KO-004-optimal-9.svg" alt="9. 白 ab"><figcaption>9. 白 ab</figcaption></figure></li>
-  <li data-ply="10"><figure class="board"><img src="../assets/KO-004-optimal-10.svg" alt="10. 黒 aa（コウ材付き）"><figcaption>10. 黒 aa（コウ材付き）</figcaption></figure></li>
-  <li data-ply="11"><figure class="board"><img src="../assets/KO-004-optimal-11.svg" alt="11. 白 パス"><figcaption>11. 白 パス</figcaption></figure></li>
-  <li data-ply="12"><figure class="board"><img src="../assets/KO-004-optimal-12.svg" alt="12. 黒 ca"><figcaption>12. 黒 ca</figcaption></figure></li>
-  <li data-ply="13"><figure class="board"><img src="../assets/KO-004-optimal-13.svg" alt="13. 白 ba（コウ材付き）"><figcaption>13. 白 ba（コウ材付き）<span>コウ</span></figcaption></figure></li>
+  <li data-ply="0"><figure class="board"><img src="../assets/KO-004.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>
+  <li data-ply="1"><figure class="board"><img src="../assets/KO-004-optimal-1.svg" alt="1. White ab"><figcaption>1. White ab</figcaption></figure></li>
+  <li data-ply="2"><figure class="board"><img src="../assets/KO-004-optimal-2.svg" alt="2. Black aa (threat used)"><figcaption>2. Black aa (threat used)</figcaption></figure></li>
+  <li data-ply="3"><figure class="board"><img src="../assets/KO-004-optimal-3.svg" alt="3. White pass"><figcaption>3. White pass</figcaption></figure></li>
+  <li data-ply="4"><figure class="board"><img src="../assets/KO-004-optimal-4.svg" alt="4. Black ca"><figcaption>4. Black ca</figcaption></figure></li>
+  <li data-ply="5"><figure class="board"><img src="../assets/KO-004-optimal-5.svg" alt="5. White pass"><figcaption>5. White pass</figcaption></figure></li>
+  <li data-ply="6"><figure class="board"><img src="../assets/KO-004-optimal-6.svg" alt="6. Black bc"><figcaption>6. Black bc</figcaption></figure></li>
+  <li data-ply="7"><figure class="board"><img src="../assets/KO-004-optimal-7.svg" alt="7. White ba"><figcaption>7. White ba</figcaption></figure></li>
+  <li data-ply="8"><figure class="board"><img src="../assets/KO-004-optimal-8.svg" alt="8. Black pass"><figcaption>8. Black pass</figcaption></figure></li>
+  <li data-ply="9"><figure class="board"><img src="../assets/KO-004-optimal-9.svg" alt="9. White ab"><figcaption>9. White ab</figcaption></figure></li>
+  <li data-ply="10"><figure class="board"><img src="../assets/KO-004-optimal-10.svg" alt="10. Black aa (threat used)"><figcaption>10. Black aa (threat used)</figcaption></figure></li>
+  <li data-ply="11"><figure class="board"><img src="../assets/KO-004-optimal-11.svg" alt="11. White pass"><figcaption>11. White pass</figcaption></figure></li>
+  <li data-ply="12"><figure class="board"><img src="../assets/KO-004-optimal-12.svg" alt="12. Black ca"><figcaption>12. Black ca</figcaption></figure></li>
+  <li data-ply="13"><figure class="board"><img src="../assets/KO-004-optimal-13.svg" alt="13. White ba (threat used)"><figcaption>13. White ba (threat used)<span>Ko</span></figcaption></figure></li>
 </ol>
 
-## その他の手順
+## Other lines
 
-### 先にパスしてヨセ手を許す（APP2-B）
+### Pass before the approach move (APP2-B)
 
-**手順の帰結** コウ (1, 1/2, 0, 1/4)
+**Outcome** Ko (1, 1/2, 0, 1/4)
 
-白が先にパスし、黒が `ae` と応じる場合。5手目で3手目直後の局面に戻る。一周にパスはなく、双方がコウ材を一つずつ使う。
+White passes first and Black replies at `ae`. Move 5 restores the configuration after move 3. Neither player passes during the cycle and each spends one threat.
 
 <ol class="move-sequence" role="list" data-line="APP2-B">
-  <li data-ply="0"><figure class="board"><img src="../assets/KO-004.svg" alt="0. 初期局面"><figcaption>0. 初期局面</figcaption></figure></li>
-  <li data-ply="1"><figure class="board"><img src="../assets/APP2-B-1.svg" alt="1. 白 パス"><figcaption>1. 白 パス</figcaption></figure></li>
-  <li data-ply="2"><figure class="board"><img src="../assets/APP2-B-2.svg" alt="2. 黒 ae"><figcaption>2. 黒 ae</figcaption></figure></li>
-  <li data-ply="3"><figure class="board"><img src="../assets/APP2-B-3.svg" alt="3. 白 ab"><figcaption>3. 白 ab</figcaption></figure></li>
-  <li data-ply="4"><figure class="board"><img src="../assets/APP2-B-4.svg" alt="4. 黒 aa（コウ材付き）"><figcaption>4. 黒 aa（コウ材付き）</figcaption></figure></li>
-  <li data-ply="5"><figure class="board"><img src="../assets/APP2-B-5.svg" alt="5. 白 ab（コウ材付き）"><figcaption>5. 白 ab（コウ材付き）<span>コウ</span></figcaption></figure></li>
+  <li data-ply="0"><figure class="board"><img src="../assets/KO-004.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>
+  <li data-ply="1"><figure class="board"><img src="../assets/APP2-B-1.svg" alt="1. White pass"><figcaption>1. White pass</figcaption></figure></li>
+  <li data-ply="2"><figure class="board"><img src="../assets/APP2-B-2.svg" alt="2. Black ae"><figcaption>2. Black ae</figcaption></figure></li>
+  <li data-ply="3"><figure class="board"><img src="../assets/APP2-B-3.svg" alt="3. White ab"><figcaption>3. White ab</figcaption></figure></li>
+  <li data-ply="4"><figure class="board"><img src="../assets/APP2-B-4.svg" alt="4. Black aa (threat used)"><figcaption>4. Black aa (threat used)</figcaption></figure></li>
+  <li data-ply="5"><figure class="board"><img src="../assets/APP2-B-5.svg" alt="5. White ab (threat used)"><figcaption>5. White ab (threat used)<span>Ko</span></figcaption></figure></li>
 </ol>

@@ -4,13 +4,13 @@ This specification defines a game model for Go life-and-death problems
 (*tsumego*). It covers legal moves, repetition, and the valuation of ko
 positions in terms of passes and ko threats.
 
-[Specification (Japanese)](https://gasin.github.io/tsumego-spec/) · [Browser demo](https://golver.pages.dev/)
+[Specification (English)](https://gasin.github.io/tsumego-spec/) · [Guide to game values](https://gasin.github.io/tsumego-spec/reading-results.html) · [日本語](https://gasin.github.io/tsumego-spec/ja/) · [Browser demo](https://golver.pages.dev/)
 
 ## Repository contents
 
 | Component | Scope |
 |---|---|
-| [Formal specification](book/src/spec/formal-model.md) | Normative definitions in Japanese |
+| [Formal specification](book/src/spec/formal-model.md) | Normative definitions in English |
 | [Python reference implementation](reference/) | Board rules, move sequences and exact resource values |
 | [JSON fixtures](fixtures/README.md) | Test positions, expected results and verification coverage |
 | [Lean definitions and proofs](proofs/README.md) | Termination, optimal strategies and resource valuation |
@@ -50,14 +50,20 @@ python3 -m unittest discover -v
 
 ## Book
 
-[mdBook 0.5.4](https://github.com/rust-lang/mdBook/releases/tag/v0.5.4)
-generates the site in `book/book/`. The command for regenerating the board
-diagrams is `python3 -m book.scripts.render_boards`.
+The [English edition](book/src/) is the source of the specification.
+The [Japanese translation](book/ja/) follows the same chapter structure.
+In case of a discrepancy, the English formal definitions take precedence.
+
+The build requires [mdBook 0.5.4](https://github.com/rust-lang/mdBook/releases/tag/v0.5.4).
+It publishes English at the site root and Japanese under `/ja/`.
 
 ```sh
-mdbook build book
-mdbook serve book --open
+python3 -m book.scripts.build
+python3 -m http.server --directory book/book
 ```
+
+The command for regenerating shared board diagrams is
+`python3 -m book.scripts.render_boards`.
 
 ## License
 

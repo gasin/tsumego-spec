@@ -1,40 +1,40 @@
-# CHOSEI-001 — 長生
+# CHOSEI-001 — Eternal life (chōsei)
 
 <div class="problem-layout">
-  <section aria-labelledby="問題">
+  <section aria-labelledby="problem">
     <div class="problem-heading">
-      <h2 id="問題"><a class="header" href="#問題">問題</a></h2>
-      <span>手番 白（攻め）</span>
+      <h2 id="problem"><a class="header" href="#problem">Problem</a></h2>
+      <span>White to move (attacker)</span>
     </div>
-    <figure class="board"><img src="../assets/CHOSEI-001.svg" alt="初期盤面"></figure>
+    <figure class="board"><img src="../assets/CHOSEI-001.svg" alt="Initial board"></figure>
   </section>
-  <section aria-labelledby="解">
-    <h2 id="解"><a class="header" href="#解">解</a></h2>
+  <section aria-labelledby="solution">
+    <h2 id="solution"><a class="header" href="#solution">Solution</a></h2>
 
-**最善値** 生き\
-**最善初手** 白 `ea`、パス
+**Game value** Alive\
+**Optimal first moves** White `ea`, pass
 
   </section>
 </div>
 
-## 初手の比較
+## First moves
 
-| 白の初手 | 双方が最善を尽くした場合の値 |
+| White’s first move | Value under optimal play |
 |---|---|
-| `ea`、パス（最善） | 生き |
+| `ea`, pass (optimal) | Alive |
 
-## 説明
+## Analysis
 
-攻めの白が `ea` に打ってもパスしても、守りの黒は生きる。`ea` からは盤上着手だけで繰り返す手順がある。
+Black lives whether White attacks at `ea` or passes. The line starting at `ea` repeats through placements alone.
 
-## 最適手順
+## Optimal line
 
-白の3手目は `fa`。黒が4手目に `ca` と打つと初期局面に戻る。周期にパスもコウ材付き着手もないため、生きと裁定する。
+White plays `fa` on move 3. Black `ca` on move 4 restores the initial configuration. The cycle contains neither a pass nor a move using a threat, so the ruling is Alive.
 
 <ol class="move-sequence" role="list" data-line="CHOSEI-001">
-  <li data-ply="0"><figure class="board"><img src="../assets/CHOSEI-001.svg" alt="0. 初期局面"><figcaption>0. 初期局面</figcaption></figure></li>
-  <li data-ply="1"><figure class="board"><img src="../assets/CHOSEI-001-optimal-1.svg" alt="1. 白 ea"><figcaption>1. 白 ea</figcaption></figure></li>
-  <li data-ply="2"><figure class="board"><img src="../assets/CHOSEI-001-optimal-2.svg" alt="2. 黒 da"><figcaption>2. 黒 da</figcaption></figure></li>
-  <li data-ply="3"><figure class="board"><img src="../assets/CHOSEI-001-optimal-3.svg" alt="3. 白 fa"><figcaption>3. 白 fa</figcaption></figure></li>
-  <li data-ply="4"><figure class="board"><img src="../assets/CHOSEI-001-optimal-4.svg" alt="4. 黒 ca"><figcaption>4. 黒 ca<span>生き</span></figcaption></figure></li>
+  <li data-ply="0"><figure class="board"><img src="../assets/CHOSEI-001.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>
+  <li data-ply="1"><figure class="board"><img src="../assets/CHOSEI-001-optimal-1.svg" alt="1. White ea"><figcaption>1. White ea</figcaption></figure></li>
+  <li data-ply="2"><figure class="board"><img src="../assets/CHOSEI-001-optimal-2.svg" alt="2. Black da"><figcaption>2. Black da</figcaption></figure></li>
+  <li data-ply="3"><figure class="board"><img src="../assets/CHOSEI-001-optimal-3.svg" alt="3. White fa"><figcaption>3. White fa</figcaption></figure></li>
+  <li data-ply="4"><figure class="board"><img src="../assets/CHOSEI-001-optimal-4.svg" alt="4. Black ca"><figcaption>4. Black ca<span>Alive</span></figcaption></figure></li>
 </ol>

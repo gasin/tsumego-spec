@@ -1,13 +1,13 @@
-# 5. ゲームの値と解
+# 5. Game value and optimal moves
 
-**最善値**は、攻めも守りも最善を尽くしたときの結果をいう。生き・死に・コウを裁定できたら、その結果が値となる。再訪で資源を無効にしたときは、手番を渡さず、資源を無効にした後の状態から読み直す。 [着手と繰り返しの裁定](state.md)
+The game value is the outcome under optimal play by both sides. A terminal ruling assigns Dead, Alive or a specific Ko value. If a revisit disables a resource, the value is that of the resulting state with the same player to move.
 
-手を選ぶ場面では、合法手ごとに、その先で双方が最善を尽くしたときの値を求める。守りは最も高い値に至る手を選び、攻めは最も低い値に至る手を選ぶ。 [評価値の順序](valuation.md#評価値の順序)
+At a choice, each legal move has the value of its successor under optimal play. The defender selects the maximum and the attacker selects the minimum in the [order of values](valuation.md#order-of-values).
 
-盤面と手番が同じでも、そこまでの手順によって再訪の判定やコウの値が変わる。最善値や正解手を求めるには、再訪を調べるための履歴と、パス列とコウ材列を含めて評価する。
+States with the same arrangement and player to move can have different values. The [repetition history and resource traces](state.md#game-state) affect the ruling and the value of a ko.
 
-## 正解手集合
+## Optimal moves
 
-その場面の最善値を得られる合法手を、すべて正解手とする。同じ最善値を得られる手が複数あれば、いずれも正解である。すでに裁定が終わっていれば、正解手はない。
+The set of optimal moves contains every legal move attaining the game value. A terminal state has no optimal moves. Neither the length of the line nor the number of nodes searched affects the value.
 
-解答手順の長さや、答えを求めるために調べた手の数は評価に含めない。 [仕様が保証すること](../verification/termination.md) · [形式的な定義](formal-model.md#9-solution)
+[Mathematical properties](../verification/termination.md) · [Formal definition of a solution](formal-model.md#9-solution)
