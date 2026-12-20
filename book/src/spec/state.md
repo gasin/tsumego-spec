@@ -3,7 +3,7 @@
 The following tests apply in order to the initial configuration and after every transition.
 
 1. **Board termination.** If the [board test](board.md#board-termination) determines life or death, play ends.
-2. **Revisit.** If the current configuration occurs in the history of this resource phase, the moves since its previous occurrence form a cycle. The cycle determines the ruling.
+2. **Revisit.** If the current configuration occurs in the phase history, the moves since its previous occurrence form a cycle. The cycle determines the ruling.
 3. **Choice.** Otherwise, the player to move chooses a legal placement or a pass.
 
 ## Configuration equality
@@ -37,7 +37,7 @@ The cycle starts at the previous occurrence of the repeated configuration. The t
 | Ko resource enabled | Disable the ko resource and continue. See move 4 in [seki](../examples/seki.md). |
 | Both resources disabled | Alive. See move 6 in [seki](../examples/seki.md). |
 
-Deactivation preserves the arrangement, turn, ko ban and surviving targets. It clears the configuration history and restarts the tests at board termination. It consumes no move.
+Deactivation preserves the arrangement, turn, ko ban and surviving targets. It clears the phase history and restarts the tests at board termination. It consumes no move.
 
 ## Independent resource traces
 
@@ -47,4 +47,4 @@ At a Ko outcome, the same construction applies to each resource still enabled. A
 
 ## Game state
 
-Repetition depends on the configurations recorded in the current phase. [Valuation](valuation.md) also depends on the resource traces across phases. The configuration, history and two traces constitute the [game state](formal-model.md#5-resources-and-history).
+Repetition depends on the configurations recorded in the current phase. [Valuation](valuation.md) also depends on the resource traces across phases. The configuration, phase history and two traces constitute the [game state](formal-model.md#5-resources-and-history).

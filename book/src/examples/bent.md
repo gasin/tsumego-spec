@@ -27,7 +27,7 @@
 
 ## Analysis
 
-If Black attacks immediately at `ab`, White can obtain ko. Once consecutive passes disable both resources, Black can force capture against every reply.
+If Black opens at `ab`, optimal play thereafter leads to ko. Once consecutive passes disable both resources, Black can force capture against every reply.
 
 ## Optimal line
 
@@ -54,7 +54,7 @@ Two pairs of passes disable the pass resource and then the ko resource. White an
 
 **Outcome** Ko (0, −1/2, 0, −1/4)
 
-Black `ab` on move 1 leads to ko with both resources enabled. Move 7 restores the configuration after move 5. The pass trace is empty and the ko trace is `(−+)∞`.
+Black `ab` on move 1 leads to ko with both resources enabled. Move 7 restores the configuration after move 5. The pass trace is empty and the ko trace is `(-+)∞`.
 
 <ol class="move-sequence" role="list" data-line="BENT-DIRECT">
   <li data-ply="0"><figure class="board"><img src="../assets/BENT-001.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>

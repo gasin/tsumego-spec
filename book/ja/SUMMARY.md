@@ -1,7 +1,7 @@
 # Summary
 
 - [はじめに](introduction.md)
-- [具体例でのラフなイメージ](reading-results.md)
+- [評価値の読み方](reading-results.md)
 - [サンプルソルバ](sample-solver.md)
 
 # 仕様
@@ -26,7 +26,7 @@
 - [駄目付き万年コウ](examples/mannen-3.md)
 - [曲がり四目](examples/bent.md)
 - [長生](examples/chosei.md)
-- [複雑な例](examples/mannen-beta.md)
+- [一次補正による最善手の決定](examples/mannen-beta.md)
 - [資源評価の計算例](examples/valuation.md)
 
 ---

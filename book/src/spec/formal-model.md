@@ -211,7 +211,7 @@ w(c,m)&amp;=\begin{cases}
 </div>
 
 
-The history <span class="math-inline">&#92;(H&#92;)</span> records configurations, moves and changes in balance during the current resource phase. The traces <span class="math-inline">&#92;(&#92;rho&#95;p,&#92;rho&#95;k&#92;)</span> record pass and ko events, respectively. The projection <span class="math-inline">&#92;(&#92;pi&#95;r&#92;)</span> retains only changes to resource <span class="math-inline">&#92;(r&#92;)</span> and omits zero entries. The set of game states is <span class="math-inline">&#92;(S&#92;)</span>.
+The phase history <span class="math-inline">&#92;(H&#92;)</span> records configurations, moves and changes in balance during the current resource phase. The traces <span class="math-inline">&#92;(&#92;rho&#95;p,&#92;rho&#95;k&#92;)</span> record pass and ko events, respectively. The projection <span class="math-inline">&#92;(&#92;pi&#95;r&#92;)</span> retains only changes to resource <span class="math-inline">&#92;(r&#92;)</span> and omits zero entries. The set of game states is <span class="math-inline">&#92;(S&#92;)</span>.
 
 <div class="math-display">
 \[
@@ -239,7 +239,7 @@ e_r=1&amp;\implies\rho_r\in\Gamma^*
 
 ## 6. First Revisit and Deactivation
 
-Let the history <span class="math-inline">&#92;(H&#92;)</span> have length <span class="math-inline">&#92;(n&#92;)</span>. The entries <span class="math-inline">&#92;(c&#95;i,m&#95;i,z&#95;i&#92;)</span> are the configuration, move and change in balances at index <span class="math-inline">&#92;(i&#92;)</span>. The set <span class="math-inline">&#92;(K&#95;i&#92;)</span> is the ko ban in <span class="math-inline">&#92;(c&#95;i&#92;)</span>. The index <span class="math-inline">&#92;(j&#92;)</span> is the previous occurrence of the current configuration. The pair <span class="math-inline">&#92;(&#92;Delta&#92;)</span> gives the net changes over the cycle. The counts <span class="math-inline">&#92;(N&#95;p,N&#95;k&#92;)</span> give the numbers of passes and moves using threats, respectively. A bracketed condition contributes 1 if true and 0 otherwise.
+Let the phase history <span class="math-inline">&#92;(H&#92;)</span> have length <span class="math-inline">&#92;(n&#92;)</span>. The entries <span class="math-inline">&#92;(c&#95;i,m&#95;i,z&#95;i&#92;)</span> are the configuration, move and change in balances at index <span class="math-inline">&#92;(i&#92;)</span>. The set <span class="math-inline">&#92;(K&#95;i&#92;)</span> is the ko ban in <span class="math-inline">&#92;(c&#95;i&#92;)</span>. The index <span class="math-inline">&#92;(j&#92;)</span> is the previous occurrence of the current configuration. The pair <span class="math-inline">&#92;(&#92;Delta&#92;)</span> gives the net changes over the cycle. The counts <span class="math-inline">&#92;(N&#95;p,N&#95;k&#92;)</span> give the numbers of passes and moves using threats, respectively. A bracketed condition contributes 1 if true and 0 otherwise.
 
 
 <div class="math-display">
@@ -328,7 +328,7 @@ W&amp;=\{\mathrm{Dead}\}\sqcup\{\mathrm{Ko}(a)\mid a\in\mathbb Q^4\}\sqcup\{\mat
 
 ### Closed forms
 
-The coefficients admit finite expressions. Write <span class="math-inline">&#92;(S&#95;i&#92;)</span> for <span class="math-inline">&#92;(S&#95;x(i)&#92;)</span>. The sum <span class="math-inline">&#92;(A&#95;n&#92;)</span> comprises the first <span class="math-inline">&#92;(n&#92;)</span> cumulative balances. The sum <span class="math-inline">&#92;(B&#95;n&#92;)</span> comprises the first <span class="math-inline">&#92;(n&#92;)</span> terms <span class="math-inline">&#92;(A&#95;i&#92;)</span>. Set <span class="math-inline">&#92;(S&#95;0=A&#95;0=B&#95;0=0&#92;)</span>. For a finite trace, <span class="math-inline">&#92;(n&#92;)</span> is its length. For an eventually periodic trace, <span class="math-inline">&#92;(m&#92;)</span> is the prefix length, <span class="math-inline">&#92;(&#92;ell&gt;0&#92;)</span> is the period length and <span class="math-inline">&#92;(n=m+&#92;ell&#92;)</span> is the combined length of the prefix and one period. The sum over one period is zero, so <span class="math-inline">&#92;(S&#95;n=S&#95;m&#92;)</span>.
+The coefficients admit finite expressions. Write <span class="math-inline">&#92;(S&#95;i&#92;)</span> for <span class="math-inline">&#92;(S&#95;x(i)&#92;)</span>. Let <span class="math-inline">&#92;(A&#95;n&#92;)</span> be the sum of the first <span class="math-inline">&#92;(n&#92;)</span> cumulative balances and <span class="math-inline">&#92;(B&#95;n&#92;)</span> the sum of the first <span class="math-inline">&#92;(n&#92;)</span> terms <span class="math-inline">&#92;(A&#95;i&#92;)</span>. Set <span class="math-inline">&#92;(S&#95;0=A&#95;0=B&#95;0=0&#92;)</span>. For a finite trace, <span class="math-inline">&#92;(n&#92;)</span> is its length. For an eventually periodic trace, <span class="math-inline">&#92;(m&#92;)</span> is the prefix length, <span class="math-inline">&#92;(&#92;ell&gt;0&#92;)</span> is the period length and <span class="math-inline">&#92;(n=m+&#92;ell&#92;)</span> is the combined length of the prefix and one period. The sum over one period is zero, so <span class="math-inline">&#92;(S&#95;n=S&#95;m&#92;)</span>.
 
 <div class="math-display">
 \[
@@ -422,7 +422,7 @@ M^*(s')&amp;\operatorname{Inspect}(s)=\mathrm{Continue}(s')\\
 </div>
 
 
-The set <span class="math-inline">&#92;(&#92;mathcal H&#95;t&#92;)</span> contains all histories of automatic transitions and legal moves from the initial state to a state where inspection returns <span class="math-inline">&#92;(&#92;mathrm{Choose}&#92;)</span> and the player to move is <span class="math-inline">&#92;(t&#92;)</span>. For a history <span class="math-inline">&#92;(h&#92;)</span>, its final state is <span class="math-inline">&#92;(s&#95;h&#92;)</span> and the corresponding configuration is <span class="math-inline">&#92;(c&#95;h&#92;)</span>.
+The set <span class="math-inline">&#92;(&#92;mathcal H&#95;t&#92;)</span> consists of all play histories ending in a state where inspection returns <span class="math-inline">&#92;(&#92;mathrm{Choose}&#92;)</span> and the player to move is <span class="math-inline">&#92;(t&#92;)</span>. For a play history <span class="math-inline">&#92;(h&#92;)</span>, its final state is <span class="math-inline">&#92;(s&#95;h&#92;)</span> and the corresponding configuration is <span class="math-inline">&#92;(c&#95;h&#92;)</span>.
 
 
 <div class="math-display">

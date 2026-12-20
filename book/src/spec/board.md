@@ -2,7 +2,7 @@
 
 ## Placement
 
-A placement adds a stone to an empty point in the playable region. It removes all opposing strings with no liberties. If the string containing the new stone then has no liberty, the move is illegal by suicide. Connectivity and liberties are computed on the entire board, including points outside the playable region.
+A placement adds a stone to an empty point in the playable region. It removes all opposing strings with no liberties. If the string containing the new stone then has no liberty, the move is suicide and is therefore illegal. Connectivity and liberties are computed on the entire board, including points outside the playable region.
 
 <div class="boards">
 <figure class="board"><img src="../assets/CAP-001.svg" alt="White at aa before capture"><figcaption>Before placement</figcaption></figure>

@@ -33,7 +33,7 @@ White defends. The pass mean for `ab` is 3/2, compared with 1 for the next best 
 
 ## Optimal line
 
-White passes on move 11 and Black plays `ca` on move 12. Move 13 restores the configuration after move 7. The cycle balances are (0, 0) and the cycle contains two moves using threats. The pass trace is `++(−+)∞` and the ko trace is `+(+−)∞`.
+White passes on move 11 and Black plays `ca` on move 12. Move 13 restores the configuration after move 7. The cycle balances are (0, 0) and the cycle contains two moves using threats. The pass trace is `++(-+)∞` and the ko trace is `+(+-)∞`.
 
 <ol class="move-sequence" role="list" data-line="KO-004">
   <li data-ply="0"><figure class="board"><img src="../assets/KO-004.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>
@@ -58,7 +58,7 @@ White passes on move 11 and Black plays `ca` on move 12. Move 13 restores the co
 
 **Outcome** Ko (1, 1/2, 0, 1/4)
 
-White passes first and Black replies at `ae`. Move 5 restores the configuration after move 3. Neither player passes during the cycle and each spends one threat.
+White passes and Black replies at `ae`. This continuation departs from optimal play, so its outcome differs from the [value of the initial pass](#first-moves). Move 5 restores the configuration after move 3. Neither player passes during the cycle and each spends one threat.
 
 <ol class="move-sequence" role="list" data-line="APP2-B">
   <li data-ply="0"><figure class="board"><img src="../assets/KO-004.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>

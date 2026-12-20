@@ -211,7 +211,7 @@ w(c,m)&amp;=\begin{cases}
 </div>
 
 
-<span class="math-inline">&#92;(H&#92;)</span> は現在の資源区間の局面・着手・資源差の増減の記録、<span class="math-inline">&#92;(&#92;rho&#95;p,&#92;rho&#95;k&#92;)</span> はパスとコウ材それぞれの資源列とする。<span class="math-inline">&#92;(&#92;pi&#95;r&#92;)</span> は資源 <span class="math-inline">&#92;(r&#92;)</span> の増減だけを取り出し、増減が 0 の位置を除く。ゲーム状態の集合を <span class="math-inline">&#92;(S&#92;)</span> と書く。
+<span class="math-inline">&#92;(H&#92;)</span> は現在の資源区間の局面・着手・資源差の増減を記録した区間履歴、<span class="math-inline">&#92;(&#92;rho&#95;p,&#92;rho&#95;k&#92;)</span> はパスとコウ材それぞれの資源列とする。<span class="math-inline">&#92;(&#92;pi&#95;r&#92;)</span> は資源 <span class="math-inline">&#92;(r&#92;)</span> の増減だけを取り出し、増減が 0 の位置を除く。ゲーム状態の集合を <span class="math-inline">&#92;(S&#92;)</span> と書く。
 
 <div class="math-display">
 \[
@@ -239,7 +239,7 @@ e_r=1&amp;\implies\rho_r\in\Gamma^*
 
 ## 6. First Revisit and Deactivation
 
-履歴 <span class="math-inline">&#92;(H&#92;)</span> の長さを <span class="math-inline">&#92;(n&#92;)</span> とする。<span class="math-inline">&#92;(c&#95;i,m&#95;i,z&#95;i&#92;)</span> はそれぞれ履歴の位置 <span class="math-inline">&#92;(i&#92;)</span> の局面、着手、資源差の増減で、<span class="math-inline">&#92;(K&#95;i&#92;)</span> は <span class="math-inline">&#92;(c&#95;i&#92;)</span> のコウ禁である。<span class="math-inline">&#92;(j&#92;)</span> は再訪した局面が前に出現した位置、<span class="math-inline">&#92;(&#92;Delta&#92;)</span> は周期内の資源差の合計、<span class="math-inline">&#92;(N&#95;p,N&#95;k&#92;)</span> は周期内のパスとコウ材付き着手の数である。角括弧で囲んだ条件が成り立つときは 1、そうでなければ 0 と数える。
+区間履歴 <span class="math-inline">&#92;(H&#92;)</span> の長さを <span class="math-inline">&#92;(n&#92;)</span> とする。<span class="math-inline">&#92;(c&#95;i,m&#95;i,z&#95;i&#92;)</span> はそれぞれ区間履歴の位置 <span class="math-inline">&#92;(i&#92;)</span> の局面、着手、資源差の増減で、<span class="math-inline">&#92;(K&#95;i&#92;)</span> は <span class="math-inline">&#92;(c&#95;i&#92;)</span> のコウ禁である。<span class="math-inline">&#92;(j&#92;)</span> は再訪した局面が前に出現した位置、<span class="math-inline">&#92;(&#92;Delta&#92;)</span> は周期内の資源差の合計、<span class="math-inline">&#92;(N&#95;p,N&#95;k&#92;)</span> は周期内のパスとコウ材付き着手の数である。角括弧で囲んだ条件が成り立つときは 1、そうでなければ 0 と数える。
 
 
 <div class="math-display">
@@ -328,7 +328,7 @@ W&amp;=\{\mathrm{Dead}\}\sqcup\{\mathrm{Ko}(a)\mid a\in\mathbb Q^4\}\sqcup\{\mat
 
 ### 閉形式
 
-累積資源差の和と、その累積和を使えば、極限をそのまま計算せずに評価値を求められる。<span class="math-inline">&#92;(S&#95;i&#92;)</span> は <span class="math-inline">&#92;(S&#95;x(i)&#92;)</span> の略とする。<span class="math-inline">&#92;(A&#95;n&#92;)</span> は最初の <span class="math-inline">&#92;(n&#92;)</span> 項までの累積資源差の和、<span class="math-inline">&#92;(B&#95;n&#92;)</span> は最初の <span class="math-inline">&#92;(n&#92;)</span> 項までの <span class="math-inline">&#92;(A&#95;i&#92;)</span> の和である。<span class="math-inline">&#92;(S&#95;0=A&#95;0=B&#95;0=0&#92;)</span> と置く。有限列では <span class="math-inline">&#92;(n&#92;)</span> は列の長さである。周期列では <span class="math-inline">&#92;(m&#92;)</span> は前置列の長さ、<span class="math-inline">&#92;(&#92;ell&gt;0&#92;)</span> は周期の長さ、<span class="math-inline">&#92;(n=m+&#92;ell&#92;)</span> は前置列と一周を合わせた長さである。周期の和は 0 なので <span class="math-inline">&#92;(S&#95;n=S&#95;m&#92;)</span> が成り立つ。
+累積資源差の和と、その累積和を使えば、極限をそのまま計算せずに評価値を求められる。<span class="math-inline">&#92;(S&#95;i&#92;)</span> は <span class="math-inline">&#92;(S&#95;x(i)&#92;)</span> の略とする。<span class="math-inline">&#92;(A&#95;n&#92;)</span> は最初の <span class="math-inline">&#92;(n&#92;)</span> 項の累積資源差の和、<span class="math-inline">&#92;(B&#95;n&#92;)</span> は最初の <span class="math-inline">&#92;(n&#92;)</span> 項の <span class="math-inline">&#92;(A&#95;i&#92;)</span> の和である。<span class="math-inline">&#92;(S&#95;0=A&#95;0=B&#95;0=0&#92;)</span> と置く。有限列では <span class="math-inline">&#92;(n&#92;)</span> は列の長さである。周期列では <span class="math-inline">&#92;(m&#92;)</span> は前置列の長さ、<span class="math-inline">&#92;(&#92;ell&gt;0&#92;)</span> は周期の長さ、<span class="math-inline">&#92;(n=m+&#92;ell&#92;)</span> は前置列と一周を合わせた長さである。周期の和は 0 なので <span class="math-inline">&#92;(S&#95;n=S&#95;m&#92;)</span> が成り立つ。
 
 <div class="math-display">
 \[
@@ -422,7 +422,7 @@ M^*(s')&amp;\operatorname{Inspect}(s)=\mathrm{Continue}(s')\\
 </div>
 
 
-<span class="math-inline">&#92;(&#92;mathcal H&#95;t&#92;)</span> は、初期状態から資源無効化と合法着手を辿り、<span class="math-inline">&#92;(&#92;mathrm{Choose}&#92;)</span> で手番が <span class="math-inline">&#92;(t&#92;)</span> の状態に至る履歴の集合とする。履歴 <span class="math-inline">&#92;(h&#92;)</span> の終点を <span class="math-inline">&#92;(s&#95;h&#92;)</span>、その局面を <span class="math-inline">&#92;(c&#95;h&#92;)</span> と書く。
+<span class="math-inline">&#92;(&#92;mathcal H&#95;t&#92;)</span> は、初期状態から合法着手と自動遷移を経て、<span class="math-inline">&#92;(&#92;mathrm{Choose}&#92;)</span> で手番が <span class="math-inline">&#92;(t&#92;)</span> の状態に至る全履歴の集合とする。全履歴 <span class="math-inline">&#92;(h&#92;)</span> の終点を <span class="math-inline">&#92;(s&#95;h&#92;)</span>、その局面を <span class="math-inline">&#92;(c&#95;h&#92;)</span> と書く。
 
 
 <div class="math-display">

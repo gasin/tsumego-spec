@@ -29,7 +29,7 @@
 
 ## Analysis
 
-A Black pass, `da` and `db` give the same means for both resources and the same ko trace `(−+)∞`. After a Black pass, White passes later. The finite pass trace `+−` has balance 0 and correction 1. The other two lines contain no passes and have correction 0. **Passing is the unique optimal move for Black.** See [discounted valuation](../rationale/model.md#discounted-valuation).
+A Black pass, `da` and `db` give the same means for both resources and the same ko trace `(-+)∞`. After a Black pass, White passes later. The finite pass trace `+-` has balance 0 and correction 1. The other two lines contain no passes and have correction 0. **Passing is the unique optimal move for Black.** See [discounted valuation](../rationale/model.md#discounted-valuation).
 
 ## Optimal line
 

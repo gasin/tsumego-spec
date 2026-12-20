@@ -31,7 +31,7 @@ White attacks and prefers the smaller pass mean. It is 0 for `da` and `db`, and 
 
 ## Optimal line
 
-Move 2 disables the pass resource and fixes the trace `(−+)∞`. Move 6 restores the configuration after move 4 and fixes the ko trace `(+−)∞`.
+Move 2 disables the pass resource and fixes the trace `(-+)∞`. Move 6 restores the configuration after move 4 and fixes the ko trace `(+-)∞`.
 
 <ol class="move-sequence" role="list" data-line="KO-005">
   <li data-ply="0"><figure class="board"><img src="../assets/KO-005.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>

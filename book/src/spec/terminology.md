@@ -27,8 +27,9 @@ The [formal definitions](formal-model.md) specify the corresponding notation.
 | Move using a threat | A placement on a banned point while the ko resource is enabled. It costs one ko threat. |
 | Configuration | The stone arrangement, player to move, ko ban, resource flags and surviving targets. |
 | Game state | A configuration together with the records used for repetition and valuation. |
-| History | The configurations, moves and resource changes recorded since the start of the current resource phase. |
-| Revisit | A return to a configuration in the current history. |
+| Phase history | The configurations, moves and resource changes recorded since the start of the current resource phase. |
+| Play history | The sequence of legal moves and automatic transitions from the initial state to the current state. |
+| Revisit | A return to a configuration recorded in the phase history. |
 | Cycle | The moves from the previous occurrence of a configuration through the move that restores it. |
 
 ## Resources and values

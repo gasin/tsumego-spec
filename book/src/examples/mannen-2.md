@@ -29,7 +29,7 @@
 
 The white stone at `aa` in the [original position](mannen.md) is absent and there is a black stone at `ba`. Although White can now play `aa`, the game value remains Ko (−1/2, 1/2, −1/4, 1/4).
 
-White attacks and prefers the pass mean of −1/2 for a pass to the mean of 1/2 for `aa`.
+As the attacker, White minimizes the pass mean μₚ. Passing gives −1/2, compared with 1/2 for `aa`.
 
 ## Optimal line
 

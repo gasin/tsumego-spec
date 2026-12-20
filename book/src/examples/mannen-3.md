@@ -30,7 +30,7 @@
 
 The white stone at `ad` in the [original position](mannen.md) moves to `ae`, and the playable region now includes the vacant point `ad`. The extra playable point leaves the value at Ko (−1/2, 1/2, −1/4, 1/4).
 
-White attacks and prefers the pass mean of −1/2 for a pass to the mean of 1/2 for `ad`.
+As the attacker, White minimizes the pass mean μₚ. Passing gives −1/2, compared with 1/2 for `ad`.
 
 ## Optimal line
 

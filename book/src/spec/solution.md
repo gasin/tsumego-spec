@@ -4,7 +4,7 @@ The game value is the outcome under optimal play by both sides. A terminal rulin
 
 At a choice, each legal move has the value of its successor under optimal play. The defender selects the maximum and the attacker selects the minimum in the [order of values](valuation.md#order-of-values).
 
-States with the same arrangement and player to move can have different values. The [repetition history and resource traces](state.md#game-state) affect the ruling and the value of a ko.
+States with the same arrangement and player to move can have different values. The [phase history and resource traces](state.md#game-state) affect the ruling and the value of a ko.
 
 ## Optimal moves
 

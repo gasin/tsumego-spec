@@ -26,11 +26,11 @@
 
 ## Analysis
 
-White can force ko at `ab`. Every other first move allows Black to live.
+Under optimal play, White’s opening move at `ab` leads to ko. Every other first move allows Black to live.
 
 ## Optimal line
 
-Black passes on move 2. White plays the approach move at `ca`. Move 6 restores the configuration after move 4 with cycle balances (0, 0). Black’s single pass gives the finite trace `+`. The ko trace is `(+−)∞`.
+Black passes on move 2. White plays the approach move at `ca`. Move 6 restores the configuration after move 4 with cycle balances (0, 0). Black’s single pass gives the finite trace `+`. The ko trace is `(+-)∞`.
 
 <ol class="move-sequence" role="list" data-line="KO-003">
   <li data-ply="0"><figure class="board"><img src="../assets/KO-003.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>

@@ -31,7 +31,7 @@
 
 ## 最適手順
 
-2手目でパス資源が無効になり、パス列 `(−+)∞` が確定する。6手目で4手目直後の局面に戻り、コウ材列 `(+−)∞` が確定する。
+2手目でパス資源が無効になり、パス列 `(-+)∞` が確定する。6手目で4手目直後の局面に戻り、コウ材列 `(+-)∞` が確定する。
 
 <ol class="move-sequence" role="list" data-line="KO-005">
   <li data-ply="0"><figure class="board"><img src="../../src/assets/KO-005.svg" alt="0. 初期局面"><figcaption>0. 初期局面</figcaption></figure></li>

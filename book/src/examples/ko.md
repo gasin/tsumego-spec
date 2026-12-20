@@ -26,11 +26,11 @@
 
 ## Analysis
 
-White attacks. Playing `ba` forces ko. After a pass or `ca`, Black lives by playing `ba`.
+Under optimal play, White’s opening move at `ba` leads to ko. After a pass or `ca`, Black lives by playing `ba`.
 
 ## Optimal line
 
-Black answers White `ba` with `ca`. The ko bans after moves 1 and 3 differ. Move 4 restores the configuration after move 2. The cycle contains no passes. White spends a threat first and Black second. The pass trace is empty and the ko trace is `(+−)∞`.
+Black answers White `ba` with `ca`. The ko bans after moves 1 and 3 differ. Move 4 restores the configuration after move 2. The cycle contains no passes. White spends a threat first and Black second. The pass trace is empty and the ko trace is `(+-)∞`.
 
 <ol class="move-sequence" role="list" data-line="KO-001">
   <li data-ply="0"><figure class="board"><img src="../assets/KO-001.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>

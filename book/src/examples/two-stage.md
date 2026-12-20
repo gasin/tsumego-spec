@@ -27,11 +27,11 @@
 
 ## Analysis
 
-A direct ko repeats through recaptures at the same site. Here Black can force ko by opening at `aa`. Black’s pass allows play to switch to a second ko. White’s pass restores the initial configuration. The complete cycle covers both ko fights and both passes.
+A direct ko repeats through recaptures at the same site. Under optimal play, Black’s opening move at `aa` leads to ko. Black’s pass allows play to switch to a second ko. White’s pass restores the initial configuration. The complete cycle covers both ko fights and both passes.
 
 ## Optimal line
 
-Black passes on move 3. White starts the second ko at `cb`. Black spends a threat to retake at `bb`. White’s pass on move 6 restores the initial configuration. Both cycle balances are zero and both traces are `(+−)∞`.
+Black passes on move 3. White starts the second ko at `cb`. Black spends a threat to retake at `bb`. White’s pass on move 6 restores the initial configuration. Both cycle balances are zero and both traces are `(+-)∞`.
 
 <ol class="move-sequence" role="list" data-line="KO-002">
   <li data-ply="0"><figure class="board"><img src="../assets/KO-002.svg" alt="0. Initial configuration"><figcaption>0. Initial configuration</figcaption></figure></li>
