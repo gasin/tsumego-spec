@@ -12,7 +12,7 @@ From the repository root, run the following with Python 3.9 or newer.
 The examples use only the standard library.
 
 ```sh
-python3 scripts/check_example_minimax.py CAP-001 KO-001
+python3 -m reference CAP-001 KO-001
 ```
 
 In [CAP-001](fixtures/board/CAP-001.json), Black can capture White at once by
@@ -35,20 +35,21 @@ derives the four numbers above.
 
 - Read the [rules](GUIDE.md) alongside the [normative Japanese definitions](book/src/spec/formal-model.md).
 - Use the [JSON fixtures](fixtures/README.md) to compare legal moves, intermediate states and exact results with your implementation.
-- Inspect [the Python model](scripts/tsumego.py) for local rules, replay and rational arithmetic.
+- Inspect [the Python model](reference/) for local rules, replay and rational arithmetic.
 - Follow the [Lean proof index](proofs/README.md) for the formal definitions, termination bounds and optimal strategies.
 
-Run the same three Python checks as CI. Keep assertions enabled (omit `-O`).
+Run the [test suite](tests/) from the repository root with assertions enabled.
 
 ```sh
-python3 scripts/check_fixtures.py
-python3 scripts/check_walkthroughs.py
-python3 scripts/check_example_minimax.py
+python3 -m unittest discover -v
 ```
 
-The first two commands validate records and replay lines across all 14 boards.
-The last one searches four small positions by default. Replaying a line checks
-its outcome. Establishing optimality also requires comparing alternatives.
+The suite validates and replays all 14 boards. It also runs a fresh minimax
+search on five of them. Replaying a line checks its outcome. Establishing
+optimality also requires comparing alternatives.
+
+See [Contributing](CONTRIBUTING.md) for focused tests, diagram generation
+and the checks that run before publication.
 
 ## Build the book
 
