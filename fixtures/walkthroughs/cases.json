@@ -2,7 +2,7 @@
   {
     "id": "TWO-A",
     "board": "KO-002",
-    "title": "黒が一段目を取り返す",
+    "title": "Black retakes the first ko",
     "moves": [
       "aa",
       "ba",
@@ -196,7 +196,7 @@
   {
     "id": "TWO-B",
     "board": "KO-002",
-    "title": "パスを挟み別のコウへ",
+    "title": "Switch to the other ko after a pass",
     "moves": [
       "aa",
       "ba",
@@ -503,7 +503,7 @@
   {
     "id": "TWO-C",
     "board": "KO-002",
-    "title": "白が二段目を取り返す",
+    "title": "White retakes the second ko",
     "moves": [
       "aa",
       "ba",
@@ -812,7 +812,7 @@
   {
     "id": "APP-A",
     "board": "KO-003",
-    "title": "直ちに仕掛ける",
+    "title": "Start the fight immediately",
     "moves": [
       "ab",
       "aa",
@@ -1014,7 +1014,7 @@
   {
     "id": "APP-B",
     "board": "KO-003",
-    "title": "ヨセ手と相手のパス",
+    "title": "Approach move followed by an opposing pass",
     "moves": [
       "da",
       "pass",
@@ -1299,7 +1299,7 @@
   {
     "id": "APP2-A",
     "board": "KO-004",
-    "title": "取り返しから別のコウへ",
+    "title": "Recapture and switch to the other ko",
     "moves": [
       "ab",
       "aa",
@@ -1802,7 +1802,7 @@
   {
     "id": "APP2-B",
     "board": "KO-004",
-    "title": "先にパスしてヨセ手を許す",
+    "title": "Pass first and allow an approach move",
     "moves": [
       "pass",
       "ae",
@@ -2116,7 +2116,7 @@
   {
     "id": "MAN-A",
     "board": "KO-005",
-    "title": "直ちに仕掛ける",
+    "title": "Start the fight immediately",
     "moves": [
       "da",
       "ba",
@@ -2376,7 +2376,7 @@
   {
     "id": "MAN-B",
     "board": "KO-005",
-    "title": "相互パス後に仕掛ける",
+    "title": "Start the fight after both sides pass",
     "moves": [
       "pass",
       "pass",
@@ -2731,7 +2731,7 @@
   {
     "id": "BENT-A",
     "board": "BENT-001",
-    "title": "両資源無効化後、白がパス",
+    "title": "White passes after both resources are disabled",
     "moves": [
       "pass",
       "pass",
@@ -3081,7 +3081,7 @@
   {
     "id": "BENT-B",
     "board": "BENT-001",
-    "title": "両資源無効化後、最長抵抗例",
+    "title": "Longest resistance after both resources are disabled",
     "moves": [
       "pass",
       "pass",
@@ -3906,7 +3906,7 @@
   {
     "id": "TWO-D",
     "board": "KO-002",
-    "title": "守りだけが二回パスする周期",
+    "title": "Only the defender passes, twice per cycle",
     "moves": [
       "pass",
       "aa",
@@ -4187,7 +4187,7 @@
   {
     "id": "APP2-C",
     "board": "KO-004",
-    "title": "攻めだけがパスする周期",
+    "title": "Only the attacker passes",
     "moves": [
       "ab",
       "pass",
@@ -6280,7 +6280,7 @@
   {
     "id": "KO-008-DA",
     "board": "KO-008",
-    "title": "初手に黒 da を打つ変化",
+    "title": "Black opens at da",
     "moves": [
       "da",
       "aa",
@@ -6540,7 +6540,7 @@
   {
     "id": "TWO-PASS",
     "board": "KO-002",
-    "title": "黒が初手にパスする",
+    "title": "Black passes first",
     "moves": [
       "pass",
       "cb",

@@ -1,68 +1,66 @@
-# 資源評価に関する性質
+# Resource valuation
 
-**参考 · 証明草稿**
+*Proof sketch*
 
-## 存在と閉形式
+## Existence and closed forms
 
-有限列では n ≥ m 以降の S(n) は Sₘ に等しい。従って μ=Sₘ、偏差の累積和も最終的に定数 Aₘ−mSₘ となり β が得られる。
+For a sequence of signed events, let S be its running sum, A the running
+sum of S and B the running sum of A. All three start at zero. The mean μ
+is the Cesàro limit of S, and β is the Cesàro limit of the cumulative
+deviation $C(j)=A_j-j\mu$.
 
-周期列では周期和がゼロなので S(m+j) は周期 ℓ を持つ。μ はその一周期の平均 (Aₙ−Aₘ)/ℓ。偏差 S−μ の周期和はゼロなので、その累積和 Aⱼ−jμ も m 以降は周期 ℓ を持つ。よって β はその一周期の平均。
+For a finite sequence of length m, append zeros. From m onward the balance
+is constant, so $\mu=S_m$ and $\beta=A_m-mS_m$.
 
-<div class="math-display">
-\[
-\beta=\frac1\ell\sum_{j=m+1}^{m+\ell}(A_j-j\mu)=\frac{B_n-B_m}{\ell}-\mu\left(m+\frac{\ell+1}{2}\right)
-\]
-</div>
+For a prefix of length m and a balanced period of length $\ell$, write
+$n=m+\ell$. The balance repeats after the prefix, so its mean is
+$\mu=(A_n-A_m)/\ell$. The deviations from the mean sum to zero over a
+period. Their running sum therefore repeats as well. Averaging it gives
 
+$$
+\beta=\frac1\ell\sum_{j=m+1}^{m+\ell}(A_j-j\mu)
+=\frac{B_n-B_m}{\ell}-\mu\left(m+\frac{\ell+1}{2}\right).
+$$
 
-## 表現不変性
+## Independence of representation
 
-μ,β は無限に展開された符号列 x の関数。同じ列を表す二つの前置列・周期の組では各 S(n) が一致するため、定義の極限も一致する。閉形式の定理により閉形式も一致する。
+Two prefix-period pairs that expand to the same stream have identical
+balances at every index. Both limits agree, so the closed forms agree too.
 
-## 共通接頭辞不変性
+## Adding a common prefix
 
-有限列 w の長さ h、総和 S_w、累積差の和 A_w とする。wx の時点 h+j における累積差は S_w+S_x(j)。有限の先頭区間の平均への寄与は消えるので、
+Let w have length h, total balance $S_w$ and sum of balances $A_w$.
+At time h + j the balance of wx is $S_w+S_x(j)$. The finite initial segment
+contributes nothing to the limiting average, giving
 
-<div class="math-display">
-\[
-\mu(wx)=S_w+\mu(x)
-\]
-</div>
+$$\mu(wx)=S_w+\mu(x).$$
 
-偏差の累積和は時点 h+j で、前置区間からの定数項 A_w−h(S_w+μ(x)) に、x の偏差累積和を加えた値である。平均を取れば、
+The cumulative deviation at that time equals the cumulative deviation of x
+at j plus the contribution from the prefix. Averaging gives
 
-<div class="math-display">
-\[
-\beta(wx)=\beta(x)+A_w-h(S_w+\mu(x))
-\]
-</div>
+$$\beta(wx)=\beta(x)+A_w-h(S_w+\mu(x)).$$
 
-μ の比較が保存され、μ が等しい候補では β に同じ定数が加わる。二資源それぞれに適用すれば、(μₚ,μₖ,βₚ,βₖ) の辞書式順序も保存される。これは再訪履歴を無視したキャッシュを正当化しない。
+The ordering by μ is preserved. When means tie, both corrections shift by
+the same constant. Applied separately to passes and ko threats, this preserves
+the lexicographic order of $(\mu_p,\mu_k,\beta_p,\beta_k)$. A solver still
+needs the repetition history to decide which sequences to evaluate.
 
-## 割引評価との一致
+## Discounted valuation
 
-0<γ<1 に対し Dγ=Σ γⁿ⁻¹xₙ とする。S を累積和とすると、絶対収束と総和変換により、
+For $0<\gamma<1$, let $D_\gamma=\sum_{n\ge1}\gamma^{n-1}x_n$.
+Absolute convergence permits summation by parts.
 
-<div class="math-display">
-\[
-D_\gamma=(1-\gamma)\sum_{n\ge1}\gamma^{n-1}S(n)
-\]
-</div>
+$$D_\gamma=(1-\gamma)\sum_{n\ge1}\gamma^{n-1}S(n).$$
 
-S=μ+(S−μ) と分解し、C(n)=Σ_{j≤n}(S(j)−μ) と置く。もう一度総和変換を適用する。
+Split S into its mean and deviation, then sum by parts again.
 
-<div class="math-display">
-\[
-D_\gamma=\mu+(1-\gamma)^2\sum_{n\ge1}\gamma^{n-1}C(n)
-\]
-</div>
+$$D_\gamma=\mu+(1-\gamma)^2\sum_{n\ge1}\gamma^{n-1}C(n).$$
 
-C は最終周期列で有界、その周期平均は β。C−β はゼロ和の最終周期列なので、その母関数は γ→1 で有界（周期母関数の分子が γ=1 でゼロとなり、分母 1−γ^ℓ と相殺）。従って、
+C is bounded and eventually periodic with period mean β. The generating
+function of $C-\beta$ stays bounded as $\gamma$ approaches 1 because the
+period numerator vanishes at 1, canceling the zero of $1-\gamma^\ell$.
+It follows that
 
-<div class="math-display">
-\[
-\boxed{D_\gamma=\mu+(1-\gamma)\beta+O((1-\gamma)^2)}
-\]
-</div>
+$$D_\gamma=\mu+(1-\gamma)\beta+O((1-\gamma)^2).$$
 
-有限列も末尾0補完により同じ証明が適用できる。
+The same argument applies to finite sequences padded with zeros.

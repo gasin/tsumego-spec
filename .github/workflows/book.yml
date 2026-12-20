@@ -22,6 +22,7 @@ jobs:
           echo "$RUNNER_TEMP/mdbook" >> "$GITHUB_PATH"
       - name: Check example fixtures
         run: |
+          python3 scripts/check_fixtures.py
           python3 scripts/check_walkthroughs.py
           python3 scripts/check_example_minimax.py
       - name: Build

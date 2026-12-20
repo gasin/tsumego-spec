@@ -48,7 +48,7 @@
   ],
   "turn": "black",
   "defender": "black",
-  "title": "複雑な例",
+  "title": "Ko decided by the pass correction",
   "status": "minimax-checked",
   "expected": "Ko",
   "expected_value": [
