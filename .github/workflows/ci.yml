@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # setup-python provides Python 3.9 on this image.
     strategy:
       matrix:
         python: ["3.9", "3.14"]
