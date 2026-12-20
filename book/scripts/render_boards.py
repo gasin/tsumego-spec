@@ -1,18 +1,18 @@
+"""Generate the Japanese book's SVGs with python3 -m book.scripts.render_boards."""
+
 import html
 import json
+from pathlib import Path
 
-from tsumego import allowed, allpts, load_boards, root, state, trace, xy
+from reference import load_boards, trace
+from reference.board import allowed, allpts, state, xy
+from reference.fixtures import read_json
 
-src = root / "book/src"
-# Keep the book's SVG titles independent of the solver fixture labels.
-titles = json.loads((src.parent / "diagram-titles.json").read_text(encoding="utf-8"))
-fixtures = {
-    key: {**board, "title": titles.get(key, board["title"])}
-    for key, board in load_boards().items()
-}
+BOOK = Path(__file__).resolve().parents[1]
+ASSETS = BOOK / "src/assets"
 
 
-def svg_board(f, name, b=None, R=None, K=(), last=None):
+def svg_board(f, b=None, R=None, K=(), last=None):
     b = state(f) if b is None else b
     R = set(f["targets"] if R is None else R)
     n = f["size"]
@@ -67,49 +67,7 @@ def svg_board(f, name, b=None, R=None, K=(), last=None):
             f'<circle cx="{x}" cy="{y}" r="5" fill="none" stroke="#b85a36" stroke-width="2.4"/>'
         )
     s.append("</svg>")
-    (src / f"assets/{name}.svg").write_text("".join(s), encoding="utf-8")
-
-
-for id, f in fixtures.items():
-    svg_board(f, id)
-    for st in f.get("trace", {}).get("states", [])[1:]:
-        svg_board(
-            f,
-            id + "-" + str(st["i"]),
-            st["board"],
-            st["R"],
-            st["K"],
-            f["trace"]["moves"][st["i"] - 1],
-        )
-
-# Additional annotated walkthroughs.
-p = root / "fixtures/walkthroughs/cases.json"
-walkthroughs = json.loads(p.read_text(encoding="utf-8")) if p.exists() else []
-if walkthroughs:
-    for case in walkthroughs:
-        for row in case["analysis"]["rows"][1:]:
-            s = row["state"]
-            svg_board(
-                fixtures[case["board"]],
-                f"{case['id']}-{row['i']}",
-                s["board"],
-                s["R"],
-                s["K"],
-                row["move"],
-            )
-
-
-# Generate diagrams for optimal lines without an existing complete walkthrough.
-
-
-for id, f in fixtures.items():
-    line = f.get("optimal_line", [])
-    if not line or line == f.get("trace", {}).get("moves"):
-        continue
-    if any(case["board"] == id and case["moves"] == line for case in walkthroughs):
-        continue
-    for i, s in enumerate(trace(f, line)[1:], start=1):
-        svg_board(f, f"{id}-optimal-{i}", s["board"], s["R"], s["K"], line[i - 1])
+    return "".join(s)
 
 
 def guide_position(fixture):
@@ -125,14 +83,59 @@ def guide_position(fixture):
     }
 
 
-guide_ko = guide_position(fixtures["KO-001"])
-svg_board(guide_ko, "guide-ko")
-assert "ca" not in guide_ko["black"] + guide_ko["white"]
-guide_reverse_ko = {
-    **guide_ko,
-    "title": titles["guide-ko-other-turn"],
-    "white": [*guide_ko["white"], "ca"],
-}
-svg_board(guide_reverse_ko, "guide-ko-other-turn")
-svg_board(guide_position(fixtures["KO-003"]), "guide-approach")
-svg_board(guide_position(fixtures["KO-005"]), "guide-mannen")
+def optimal_prefix(name, board, variations):
+    """Prefer a matching recorded trace, then an annotated variation."""
+    line = board["optimal_line"]
+    if line == board.get("trace", {}).get("moves"):
+        return name
+    for case in variations:
+        if case["board"] == name and case["moves"] == line:
+            return case["id"]
+    return f"{name}-optimal"
+
+
+def render():
+    titles = json.loads((BOOK / "diagram-titles.json").read_text(encoding="utf-8"))
+    fixtures = {
+        key: {**f, "title": titles.get(key, f["title"])}
+        for key, f in load_boards().items()
+    }
+    variations = read_json("walkthroughs/cases.json")
+    images = {}
+
+    def add(f, name, *args):
+        if not name or Path(name).name != name or name in images:
+            raise ValueError(f"Invalid or duplicate diagram name {name}")
+        images[name] = svg_board(f, *args)
+
+    def sequence(f, prefix, moves):
+        for i, s in enumerate(trace(f, moves)[1:], start=1):
+            add(f, f"{prefix}-{i}", s["board"], s["R"], s["K"], moves[i - 1])
+
+    for name, f in fixtures.items():
+        add(f, name)
+        if "trace" in f:
+            sequence(f, name, f["trace"]["moves"])
+        prefix = optimal_prefix(name, f, variations)
+        if prefix == f"{name}-optimal":
+            sequence(f, prefix, f["optimal_line"])
+    for case in variations:
+        sequence(fixtures[case["board"]], case["id"], case["moves"])
+    guide_ko = guide_position(fixtures["KO-001"])
+    add(guide_ko, "guide-ko")
+    assert "ca" not in guide_ko["black"] + guide_ko["white"]
+    guide_reverse_ko = {
+        **guide_ko,
+        "title": titles["guide-ko-other-turn"],
+        "white": [*guide_ko["white"], "ca"],
+    }
+    add(guide_reverse_ko, "guide-ko-other-turn")
+    add(guide_position(fixtures["KO-003"]), "guide-approach")
+    add(guide_position(fixtures["KO-005"]), "guide-mannen")
+
+    return images
+
+
+if __name__ == "__main__":
+    for name, svg in render().items():
+        (ASSETS / f"{name}.svg").write_bytes(svg.encode("utf-8"))

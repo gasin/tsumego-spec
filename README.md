@@ -11,7 +11,7 @@ positions in terms of passes and ko threats.
 | Component | Scope |
 |---|---|
 | [Formal specification](book/src/spec/formal-model.md) | Normative definitions in Japanese |
-| [Python reference implementation](scripts/tsumego.py) | Board rules, move sequences and exact resource values |
+| [Python reference implementation](reference/) | Board rules, move sequences and exact resource values |
 | [JSON fixtures](fixtures/README.md) | Test positions, expected results and verification coverage |
 | [Lean definitions and proofs](proofs/README.md) | Termination, optimal strategies and resource valuation |
 
@@ -23,7 +23,7 @@ All commands assume the repository root as the working directory.
 ### Example
 
 ```sh
-python3 scripts/check_example_minimax.py KO-001
+python3 -m reference KO-001
 ```
 
 ```text
@@ -45,16 +45,14 @@ Only `ba` forces a ko.
 The Python checks require assertions to be enabled.
 
 ```sh
-python3 scripts/check_fixtures.py
-python3 scripts/check_walkthroughs.py
-python3 scripts/check_example_minimax.py
+python3 -m unittest discover -v
 ```
 
 ## Book
 
 [mdBook 0.5.4](https://github.com/rust-lang/mdBook/releases/tag/v0.5.4)
 generates the site in `book/book/`. The command for regenerating the board
-diagrams is `python3 scripts/render_boards.py`.
+diagrams is `python3 -m book.scripts.render_boards`.
 
 ```sh
 mdbook build book

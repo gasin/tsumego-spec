@@ -1,4 +1,4 @@
-name: mdBook
+name: CI
 
 on:
   push:
@@ -10,6 +10,19 @@ permissions:
   contents: read
 
 jobs:
+  test:
+    runs-on: ubuntu-24.04  # setup-python provides Python 3.9 on this image.
+    strategy:
+      matrix:
+        python: ["3.9", "3.14"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test the model, fixtures and diagrams
+        run: python -m unittest discover -v
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -20,17 +33,12 @@ jobs:
           mkdir -p "$RUNNER_TEMP/mdbook"
           tar -xzf /tmp/mdbook.tar.gz -C "$RUNNER_TEMP/mdbook"
           echo "$RUNNER_TEMP/mdbook" >> "$GITHUB_PATH"
-      - name: Check example fixtures
-        run: |
-          python3 scripts/check_fixtures.py
-          python3 scripts/check_walkthroughs.py
-          python3 scripts/check_example_minimax.py
       - name: Build
         run: |
           mdbook --version
           mdbook build book
           test -f book/book/index.html
-      - name: Upload private preview
+      - name: Upload book preview
         uses: actions/upload-artifact@v4
         with:
           name: mdbook
@@ -59,19 +67,8 @@ jobs:
 
   deploy:
     if: github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: [build, verify-lean]
-    runs-on: ubuntu-latest
+    needs: [test, build, verify-lean]
     permissions:
-      contents: read
       pages: write
       id-token: write
-    concurrency:
-      group: github-pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+    uses: ./.github/workflows/deploy.yml
