@@ -2,7 +2,7 @@
 
 *Proof sketch*
 
-Work backwards through the [finite game tree](termination.md).
+The proof proceeds by backward induction on the [finite game tree](termination.md).
 Each leaf has a unique outcome. An automatic transition inherits the value
 of its only child. At a choice node, take the minimum child value for attack
 and the maximum for defense. The children form a finite nonempty set and the

@@ -20,7 +20,7 @@ With g initial targets, the surviving set takes at most g + 1 distinct values
 along any play because it only shrinks. Each resource can be disabled once,
 so there are at most three resource phases. Hence the move count satisfies
 
-$$|h|_{\\mathrm{moves}} \\le 3(g+1)N.$$
+$$|h|_{\mathrm{moves}} \le 3(g+1)N.$$
 
 The two possible automatic transitions consume no moves. This upper bound
 need not be tight. Since branching is also finite, the game tree is finite.
