@@ -1,6 +1,6 @@
 # Test a solver against the fixtures
 
-[Rules and worked ko example](../GUIDE.md)
+[Formal specification in Japanese](../book/src/spec/formal-model.md)
 
 Start with [CAP-001](board/CAP-001.json). Feed only the input fields to
 your solver. Compare the result with the recorded outcome and check every
