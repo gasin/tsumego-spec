@@ -1,31 +1,92 @@
-# Example fixtures
+# Test a solver against the fixtures
 
-- `board/` には盤面例題14件を収録。座標は左上が `aa` で、列・行の順。`q: "all"` は全交点。`targets` は異なる初期連の代表点。`defender` と `turn` は守り側と初手番を表す。
-- `valuation/cases.json` は12件の有限・周期消費列と厳密な有理数の期待値。
-- `game/cycles.json` は7件の裁定表の単体例。
-- `walkthroughs/cases.json` は20件の参考手順と、各時点の状態・イベント・周期・評価値。
-- `walkthroughs/bent-certificate.json` は曲がり四目で両資源が無効になった局面の捕獲ランク。
+[日本語](README.ja.md) · [Rules and worked ko example](../book/src/english.md)
 
-## 盤面例題の解
+Start with [CAP-001](board/CAP-001.json). Feed only the input fields to
+your solver. Compare the result with the recorded outcome and check every
+legal first move, including a pass. Then try [KO-001](board/KO-001.json)
+to exercise repetition and rational arithmetic.
 
-`expected` は最善値の区分。`expected_value` はコウの場合の `(μₚ, μₖ, βₚ, βₖ)`。`root_values` は全合法初手をキーとし、値は `Alive`、`Dead`、またはコウの有理数4成分。`optimal_moves` は同率を含む最善初手の集合。`optimal_line` は着手だけを順に並べた最適手順の一例で、再訪による資源無効化は再生時に適用する。初期終端では、これらの初手・手順を記録する3項目は空。旧 SGF の `legacy_fixed` と `legacy_fixed_without_external_liberty` は出典の情報であり、探索の入力から除外する。
+## Board input
 
-一部の `trace.states` は、特定の変化について盤面、次の手番、コウ禁、残存対象、資源フラグ、裁定を記録している。
+Each file in [board/](board/) represents one square board. The file stem
+is the case ID. The input for CAP-001 is small enough to copy directly.
 
-## 手順の再生と小規模例の再探索
-
-```sh
-python3 scripts/check_walkthroughs.py
-python3 scripts/check_example_minimax.py
+```json
+{
+  "size": 3,
+  "black": ["ba"],
+  "white": ["aa"],
+  "q": ["ab"],
+  "targets": ["aa"],
+  "defender": "white",
+  "turn": "black"
+}
 ```
 
-`check_walkthroughs.py` は全14例の記録手順を終端まで再生し、合法初手の網羅、記録された初手の値と最善初手集合の整合性、コウの有理数4成分、手順図の連番を確認する。
+| Field | Meaning |
+|---|---|
+| `size` | Number of intersections along each side |
+| `black`, `white` | Occupied points, column first and row second, starting at `aa` in the upper left |
+| `q` | Playable points, including any occupied points that may be played on later, or `"all"` |
+| `targets` | One representative stone per selected defending string |
+| `defender`, `turn` | Defending color and first player, each either `black` or `white` |
 
-`check_example_minimax.py` は初期終端の2例、一手捕獲、本コウを独立した探索で解き、全合法初手の値と最善初手集合を照合する。例題 ID を渡すと対象を指定できる。評価上限に達した場合は検証失敗として終了する。CI はこの二つのチェックを実行する。
+Treat `title`, `source`, `status`, `legacy_fixed` and
+`legacy_fixed_without_external_liberty` as metadata. Japanese titles label
+the book diagrams. Use the ID to identify a test.
 
-## Rust の参照ソルバでの全例再探索
+## Compare the output
 
-記録の作成には golver のコミット `354fae9aeff25ab689f65f513dbb79949079db5b`（作業ブランチ `codex/tsumego-spec-model`）を使用した。以下の手順にはそのコミットを持つ golver のチェックアウトが必要。出力の初手ごとの値を `root_values` と照合する。 [golver](https://github.com/gasin/golver)
+- `expected` is `Dead`, `Ko` or `Alive`. For ko, `expected_value` holds four rational strings in (μ pass, μ ko, β pass, β ko) order. Compare exact fractions.
+- `root_values` maps every legal first move to `Dead`, `Alive` or a four-component ko array. CAP-001 gives `{"ab": "Dead", "pass": "Alive"}`.
+- `optimal_moves` contains all tied best moves. Compare as a set. The only best move in CAP-001 is `ab`.
+- `optimal_line` is one optimal continuation. Other lines can tie. Apply automatic resource changes during replay without consuming a move.
+- Initially terminal boards have an empty move map, best-move set and line. An optional `trace` records a particular variation, which can differ from the optimal line.
+
+## Replay a line in Python
+
+Run this from the repository root. Importing the module performs no checks.
+
+```python
+from scripts.tsumego import load_boards, trace, value
+
+board = load_boards()["KO-001"]
+states = trace(board, board["optimal_line"])
+assert states[2]["K"] == ["ba"]
+assert states[-1]["outcome"] == "Ko"
+mu, beta = value("", "+-")
+print(mu, beta)  # 1/2 1/4
+```
+
+State zero is the initial position. Each later state records the board,
+next player, ko ban (`K`), remaining targets (`R`), pass and ko flags
+(`ep`, `ek`), any automatic action and the outcome so far.
+
+## What the checks cover
+
+Run these from the repository root with Python 3.9+ and assertions enabled.
+
+| Command | Coverage |
+|---|---|
+| `python3 scripts/check_fixtures.py` | Board validity, recorded traces, consistency of first-move records, [12 resource valuations](valuation/cases.json) and [7 cycle rulings](game/cycles.json) |
+| `python3 scripts/check_walkthroughs.py` | Final values of all 14 recorded lines, [22 annotated variations](walkthroughs/cases.json), diagram sequences and the [bent-four capture certificate](walkthroughs/bent-certificate.json) after both resources are disabled |
+| `python3 scripts/check_example_minimax.py` | Fresh search of CAP-001, EXT-001, LIVE-001 and KO-001, comparing values, every first move and the full set of best moves |
+
+To search a specific board, pass its ID, for example
+`python3 scripts/check_example_minimax.py KO-001`. The search shares the
+board rules with replay. It stops with a nonzero exit status on a mismatch
+or a search limit (50,000 nodes or a time check every 128 nodes against a
+30-second budget per board). A limit leaves the result unverified.
+
+## Origin of the recorded solutions
+
+The full set was generated with the Rust solver in
+[golver](https://github.com/gasin/golver) at commit
+`354fae9aeff25ab689f65f513dbb79949079db5b` on `codex/tsumego-spec-model`.
+If you have that revision, run the following from the **golver** checkout,
+substituting the path to this repository. Compare the per-move results
+against `root_values`.
 
 ```sh
 rustc --edition=2021 -O crates/tsumego_core/examples/tsumego_spec.rs -o /tmp/tsumego-spec-solver

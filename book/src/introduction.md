@@ -1,5 +1,7 @@
 # Introduction — 詰碁の形式的な評価
 
+[English guide for developers](english.md)
+
 <p class="lead">詰碁の死活を、盤外資源と循環を含む一つのゲームとして定義する。</p>
 
 ## 従来の課題
