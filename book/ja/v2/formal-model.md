@@ -40,7 +40,7 @@ L(c)=\{\mathrm{Pass}\}\cup
 \]
 </div>
 
-<span class="math-inline">&#92;(m&#92;in L(c)&#92;)</span> が <span class="math-inline">&#92;(q&#92;in K&#92;)</span> への着手 <span class="math-inline">&#92;(&#92;mathrm{Play}(q)&#92;)</span> であるときに限り <span class="math-inline">&#92;(&#92;operatorname{pay}(c,m)&#92;)</span> を真とする。この手は外部コウ材を一つ使う。主ゲームでは両者とも使用回数に上限はない。補助ゲームでコウ材を使える側は第8節で定める。以下の遷移は合法手に対してのみ定義する。
+<span class="math-inline">&#92;(m&#92;in L(c)&#92;)</span> が <span class="math-inline">&#92;(q&#92;in K&#92;)</span> への着手 <span class="math-inline">&#92;(&#92;mathrm{Play}(q)&#92;)</span> であるときに限り <span class="math-inline">&#92;(&#92;operatorname{pay}(c,m)&#92;)</span> を真とする。この手は外部コウ材を一つ使う。主ゲームでは両者とも使用回数に上限はない。補助ゲームでコウ材を使える側は第9節で定める。以下の遷移は合法手に対してのみ定義する。
 
 <div class="math-display">
 \[

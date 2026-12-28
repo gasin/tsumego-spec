@@ -33,7 +33,7 @@
   "turn": "white",
   "status": "minimax-checked",
   "expected": "Ko",
-  "source": "https://github.com/gasin/golver/blob/main/fixtures/benchmarks/4x4_ko.sgf",
+  "source": "https://github.com/gasin/golver/blob/v1.0.0/fixtures/benchmarks/spec-v1/ko-001.sgf",
   "trace": {
     "moves": [
       "ba",

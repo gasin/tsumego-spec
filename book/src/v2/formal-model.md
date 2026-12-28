@@ -30,7 +30,7 @@ L(c)=\{\mathrm{Pass}\}\cup
 \]
 </div>
 
-For <span class="math-inline">&#92;(m&#92;in L(c)&#92;)</span>, <span class="math-inline">&#92;(&#92;operatorname{pay}(c,m)&#92;)</span> holds exactly when <span class="math-inline">&#92;(m=&#92;mathrm{Play}(q)&#92;)</span> and <span class="math-inline">&#92;(q&#92;in K&#92;)</span>. This move uses one external ko threat. In the main game either side may pay any number of times. Section 8 restricts who may pay in the auxiliary games. The following transitions apply only to legal moves.
+For <span class="math-inline">&#92;(m&#92;in L(c)&#92;)</span>, <span class="math-inline">&#92;(&#92;operatorname{pay}(c,m)&#92;)</span> holds exactly when <span class="math-inline">&#92;(m=&#92;mathrm{Play}(q)&#92;)</span> and <span class="math-inline">&#92;(q&#92;in K&#92;)</span>. This move uses one external ko threat. In the main game either side may pay any number of times. Section 9 restricts who may pay in the auxiliary games. The following transitions apply only to legal moves.
 
 <div class="math-display">
 \[
