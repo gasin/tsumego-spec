@@ -29,23 +29,18 @@ Black can capture without paying. Here is one line. After move 5, White needs a 
 <figure class="board"><img src="../../assets/aux-BENT-001-7.svg" alt="7. Black ca · capture"><figcaption>7. Black ca · capture</figcaption></figure>
 </div>
 
-Both starts have δ = 0. Now **only White** may pay during the first N plies. Can Black force capture for every finite N?
+Both starts have δ = 0. Now suppose **only White** has ko threats. Can Black wait for them to run out?
 
 <div class="boards">
-<figure class="board"><img src="../../assets/BENT-001.svg" alt="Initial position · Kill holds → Dead"><figcaption>Initial position · Kill holds → Dead</figcaption></figure>
-<figure class="board"><img src="../../assets/BENT-DIRECT-1.svg" alt="After Black ab, White pass · Kill fails → Ko"><figcaption>After Black ab, White pass · Kill fails → Ko</figcaption></figure>
+<figure class="board"><img src="../../assets/BENT-001.svg" alt="Initial position · Black can wait → Dead"><figcaption>Initial position · Black can wait → Dead</figcaption></figure>
+<figure class="board"><img src="../../assets/BENT-DIRECT-1.svg" alt="After Black ab, White pass · Black cannot wait → Ko"><figcaption>After Black ab, White pass · Black cannot wait → Ko</figcaption></figure>
 </div>
 
-In the initial shape Black can wait while White passes and initiate after expiry. If White plays first, Black can force capture even with unlimited access for White. The result is **Dead**.
+**If Black waits, White is dead.** As long as White passes, Black can pass too, then play `ab` once White’s threats run out. If White starts the fight, Black can capture even while White still has threats.
 
-After Black `ab`, White plays `da`. Black `ba`, White `aa` and Black `ab` follow. In place of the pass on move 6 above, White spends a threat to recapture at `aa`, reaching δ = 1. Any other Black reply along the way leaves the zero-delay region sooner.
+**If Black plays `ab` first, the result is ko.** Follow the line above to move 5. If White still has a threat, White can use it to recapture at `aa` instead of passing on move 6. If Black deviates earlier, Black loses the ability to capture without threats even sooner.
 
-Starting with White to play, five plies suffice to force [escape](../calculation.md#escape) to nonzero delay. Thus Kill(d) fails even though both delays are zero. A pair of passes returning to that position gives **Ko with ρ = 0**.
-
-| White to move at d | N = 0–4 | N ≥ 5 |
-| --- | --- | --- |
-| After Black passes initially | Black forces capture | Black forces capture |
-| After Black `ab` | Black forces capture | Black cannot force capture |
+Both delays are still zero just after Black `ab`, but Black cannot guarantee capture if White’s threats last long enough. A pair of passes returning to that position gives **Ko with ρ = 0**.
 
 ## First moves
 

@@ -14,7 +14,7 @@
 <figure class="board"><img src="../assets/BENT-001.svg" alt="Bent four · Black attacks"></figure>
 <div>
 <h3><a href="examples/bent.md">Bent four · Dead</a></h3>
-<p>Black can capture without threats. Even if only White has threats, White cannot force an exit from this condition.</p>
+<p>Black can wait for White’s ko threats to run out. If White starts the fight, Black can still capture.</p>
 </div>
 </div>
 

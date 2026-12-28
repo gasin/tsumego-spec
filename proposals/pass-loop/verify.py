@@ -176,7 +176,7 @@ def verify_bent_four():
     assert root[a][2][-1][0] == d
     assert all(delay[i] == 0 for i in (0, waiting, a, d))
     assert waiting in dead and d not in dead
-    # The bent-four table compares announced deadlines, starting with White.
+    # After Black ab, White can prevent capture with five plies of access, but not four.
     window = {i for i, v in enumerate(delay) if v == 0}
     for n in range(6):
         assert waiting in window and (d in window) == (n < 5)

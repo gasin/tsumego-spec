@@ -16,7 +16,7 @@
 | <a id="mannen"></a>[万年コウ](examples/mannen.md) | コウ | 最初のコウ材をいつ使わせるか |
 | [万年コウ2](examples/mannen-2.md) | コウ | 黒がもう一度パスできる形 |
 | [駄目付き万年コウ](examples/mannen-3.md) | コウ | 外ダメとコウ禁の違い |
-| <a id="bent"></a>[隅の曲がり四目](examples/bent.md) | 死に | 遅延評価が 0 のときの脱出判定 |
+| <a id="bent"></a>[隅の曲がり四目](examples/bent.md) | 死に | 白のコウ材が尽きるまで待つ理由 |
 | [長生](examples/chosei.md) | 生き | パスもコウ材も使わない循環 |
 | [一次補正で決まる最善手](examples/mannen-beta.md) | コウ | 同じ平均でも先にパスした方が有利 |
 | <a id="carpenter"></a>[複雑な例](examples/carpenter.md) | コウ | 抵抗力と一次補正の優先順位 |

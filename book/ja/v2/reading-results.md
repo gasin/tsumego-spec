@@ -14,7 +14,7 @@
 <figure class="board"><img src="../../src/assets/BENT-001.svg" alt="隅の曲がり四目 · 黒が攻め"></figure>
 <div>
 <h3><a href="examples/bent.md">隅の曲がり四目　死に</a></h3>
-<p>黒はコウ材なしで白を取れる。白にだけコウ材を与えても、白はこの条件を崩せない。</p>
+<p>黒は白のコウ材が尽きるまで待てる。白が先に仕掛けても黒は取れる。</p>
 </div>
 </div>
 

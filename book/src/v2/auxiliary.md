@@ -17,15 +17,15 @@ Clear the ban only on the pass successor. Start both histories empty. The pairin
 
 ## Delay δ
 
-**Only A** may pay. A first payment before D has passed k times permits all later payments. Capture without payment also counts. Play continues through revisits.
+**Only the attacker** may use ko threats. Play continues through revisits.
 
-The delay δ is the smallest k for which A can force capture against every reply.
-
-| δ | Meaning |
+| Outcome of a line | Value |
 | --- | --- |
-| 0 | A can capture without paying |
-| 1 | When payment is needed, A can pay before D’s first pass |
-| +∞ | No k suffices |
+| Capture without a threat | 0 |
+| Capture using threats | 1 + the number of times the defender passed before the first threat |
+| The defender lives or play continues forever | +∞ |
+
+The attacker minimizes this value and the defender maximizes it. The resulting value under optimal play is δ.
 
 <a id="mannen"></a>
 
@@ -51,9 +51,9 @@ Pass ④ comes too late to count. [Compare the other replies](examples/mannen.md
 
 ## Guaranteed capture (Kill) {#kill}
 
-Now **only D** may pay during the first N plies. Count both players’ moves, including passes. Kill holds if A can force capture for every finite N. Capture can occur after expiry.
+Now **only the defender** has ko threats. They eventually run out even if the defender waits. Kill holds if the attacker can force capture no matter when the threats run out.
 
-In [bent four](examples/bent.md), A can wait to initiate until access expires.
+In [bent four](examples/bent.md), Black can wait for White’s threats to run out before starting the fight.
 
 ## Ruling at the defender start d
 

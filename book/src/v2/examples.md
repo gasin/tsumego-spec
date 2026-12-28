@@ -16,7 +16,7 @@ Coordinates start at `aa` in the upper left, column first. When several lines ar
 | <a id="mannen"></a>[Ten-thousand-year ko](examples/mannen.md) | Ko | When must the attacker first pay? |
 | [Ten-thousand-year ko 2](examples/mannen-2.md) | Ko | One more pass for Black |
 | [Ten-thousand-year ko with an extra liberty](examples/mannen-3.md) | Ko | An extra liberty changes the legal replies |
-| <a id="bent"></a>[Bent four in the corner](examples/bent.md) | Dead | Why zero delay needs an escape test |
+| <a id="bent"></a>[Bent four in the corner](examples/bent.md) | Dead | Why Black waits for White’s threats to run out |
 | [Eternal life](examples/chosei.md) | Alive | A cycle with no passes or payments |
 | [A decision by first-order correction](examples/mannen-beta.md) | Ko | The advantage of passing first |
 | <a id="carpenter"></a>[A complex example](examples/carpenter.md) | Ko | Resistance takes priority over timing |
