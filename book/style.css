@@ -69,3 +69,62 @@ main h1, main h2, main h3, main h4 { line-height: 1.3; }
   .menu-bar .menu-title { visibility: hidden; }
   .menu-bar .right-buttons a.edition { display: inline-block; line-height: 4.4rem; }
 }
+
+/* The draft and the published book share a build. In the draft, show
+   one version of each chapter and keep the v1 link in the header. */
+@media screen {
+  .draft #mdbook-sidebar .chapter > li:not(:has(a[href^="../v2/"])) {
+    display: none;
+  }
+  .draft #mdbook-sidebar .chapter > .part-title:has(+ li a[href$="/v2/model.html"]) {
+    display: block;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--sidebar-fg);
+    margin: .6rem 0 1.1rem;
+  }
+  .draft #mdbook-sidebar .chapter a.active { font-weight: 650; }
+  .draft #mdbook-sidebar .chapter > li { margin-block: .65rem; }
+  .draft .content main { line-height: 1.75; }
+  .draft:lang(ja) .content main { line-height: 1.9; }
+  .draft .content main p { line-height: inherit; }
+  .draft main h2, .draft main h3 { margin-block: 1.65em .55em; }
+  .draft main h2 { font-size: 1.38em; }
+  .draft main h3 { font-size: 1.13em; }
+  .draft main a[id] { scroll-margin-top: 6rem; }
+  .draft main table { margin: 1.35em 0; line-height: 1.65; }
+  .draft main :is(td, th) { padding: .55em .75em; vertical-align: top; }
+  .draft main th { text-align: start; }
+  .draft main :is(th, td):first-child { min-width: 3em; }
+  .draft main td[style*="right"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .draft main li + li { margin-top: .4em; }
+  .draft main .boards { margin-block: 1.4em; }
+  .draft main .boards figure.board { flex-shrink: 1; }
+  .draft .math-display { margin-block: .5em; }
+  .draft .math-display .MathJax_Display { margin: .6em 0; }
+  .draft .case { display: grid; grid-template-columns: 200px 1fr; gap: 2.4rem; align-items: center; margin-block: 1.5em; }
+  .draft .case figure, .draft .case p { margin: 0; }
+  .draft .case h3 { margin: 0 0 .55em; }
+  .draft .case img { display: block; }
+  .draft .case + .case { padding-top: 1.5em; border-top: 1px solid var(--table-border-color); }
+}
+@media screen and (max-width: 620px) {
+  .draft main h1 { font-size: 1.52em; }
+  .draft main h2 { font-size: 1.23em; }
+  .draft main :is(td, th) { padding: .45em .4em; }
+  .draft main .case { display: block; }
+  .draft .case figure { margin: 0 auto 1em; width: min(200px, 100%); }
+  .draft main .boards figure.board { flex-basis: 200px; }
+  .draft .math-display { font-size: 90%; }
+}
+main .line-diagrams {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+main .line-diagrams figure.board { margin: 0; }
+main .line-diagrams figcaption { margin-top: .3rem; }
+@media (max-width: 620px) {
+  main .line-diagrams { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+  main .line-diagrams figcaption { font-size: .82em; }
+}

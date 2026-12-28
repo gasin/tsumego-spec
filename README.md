@@ -6,6 +6,11 @@ positions in terms of passes and ko threats.
 
 [Specification (English)](https://gasin.github.io/tsumego-spec/) · [Guide to game values](https://gasin.github.io/tsumego-spec/reading-results.html) · [日本語](https://gasin.github.io/tsumego-spec/ja/) · [Browser demo](https://golver.pages.dev/)
 
+The [1.0.0 baseline](book/src/spec/formal-model.md) remains the default.
+The [2.0.0-draft.2 model](book/src/v2/model.md) changes repetition
+and Ko scores. See [versioning and migration](VERSIONING.md) before
+comparing results.
+
 ## Repository contents
 
 | Component | Scope |

@@ -12,7 +12,7 @@ BOOK = Path(__file__).resolve().parents[1]
 ASSETS = BOOK / "src/assets"
 
 
-def svg_board(f, b=None, R=None, K=(), last=None):
+def svg_board(f, b=None, R=None, K=(), last=None, *, corner=None):
     b = state(f) if b is None else b
     R = set(f["targets"] if R is None else R)
     n = f["size"]
@@ -22,12 +22,18 @@ def svg_board(f, b=None, R=None, K=(), last=None):
     w = 2 * pad + (n - 1) * step
     h = w + 10
 
+    # A close-up changes only the viewport. Captures still use the full board.
+    width, height = w, h
+    if corner:
+        cols, rows = corner
+        width, height = pad + cols * step - step // 2, pad + rows * step - step // 2
+
     def pos(p):
         x, y = xy(p)
         return pad + x * step, pad + y * step
 
     s = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" role="img"><title>{html.escape(f["title"])}</title><rect width="100%" height="100%" rx="4" fill="#f6e5c5"/>'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img"><title>{html.escape(f["title"])}</title><rect width="100%" height="100%" rx="4" fill="#f6e5c5"/>'
     ]
     for i in range(n):
         k = pad + i * step
@@ -135,6 +141,15 @@ def render(*, english=False):
     add(guide_reverse_ko, "guide-ko-other-turn")
     add(guide_position(fixtures["KO-003"]), "guide-approach")
     add(guide_position(fixtures["KO-005"]), "guide-mannen")
+
+    # KO-005, from the attacker start to the first payment and capture.
+    f = fixtures["KO-005"]
+    moves = ["da", "ba", "aa", "pass", "db"]
+    for i, pos in enumerate(trace(f, moves)):
+        images[f"v2-mannen-{i}"] = svg_board(
+            f, pos["board"], pos["R"], pos["K"], moves[i - 1] if i else None,
+            corner=(6, 4),
+        )
 
     return images
 

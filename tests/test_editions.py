@@ -45,7 +45,8 @@ class EditionTests(unittest.TestCase):
                     for root in (ENGLISH, TRANSLATION)
                 ]
                 self.assertEqual(formulas(en), formulas(ja))
-                if path.startswith("examples/"):
+                if path.startswith(("examples/", "v2/")):
                     self.assertEqual(diagrams(en), diagrams(ja))
+                if path.startswith("examples/"):
                     tuples = r"\([−0-9/]+(?:, [−0-9/]+){3}\)"
                     self.assertEqual(re.findall(tuples, en), re.findall(tuples, ja))

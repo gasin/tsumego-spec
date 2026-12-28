@@ -34,6 +34,9 @@ def link_editions(page, other, lang, label):
     link = f'<a class="edition" href="{href}" lang="{lang}" hreflang="{lang}" rel="alternate">{label}</a>'
     menu = '<div class="right-buttons">'
     html = page.read_text(encoding="utf-8")
+    if page.parent.name == "v2":
+        html = html.replace("<body>", '<body class="draft">')
+        link = '<a class="edition" href="../introduction.html">v1.0</a>' + link
     if html.count(menu) != 1:
         raise ValueError(f"Missing or ambiguous mdBook menu in {page}")
     page.write_text(html.replace(menu, menu + link), encoding="utf-8")
