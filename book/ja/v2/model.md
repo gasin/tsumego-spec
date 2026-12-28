@@ -11,10 +11,10 @@
 日本囲碁規約第7条は終局時の死活を定める。詰碁では、コウのような中間状態にも局所的な評価値を与える必要がある。
 
 <div class="boards overview">
-<figure class="board"><img src="../../src/assets/KO-002.svg" alt="二段コウ"><figcaption>二段コウ</figcaption></figure>
-<figure class="board"><img src="../../src/assets/KO-005.svg" alt="万年コウ"><figcaption>万年コウ</figcaption></figure>
-<figure class="board"><img src="../../src/assets/BENT-001.svg" alt="隅の曲がり四目"><figcaption>隅の曲がり四目</figcaption></figure>
-<figure class="board"><img src="../../src/assets/CHOSEI-001.svg" alt="長生"><figcaption>長生</figcaption></figure>
+<figure class="board"><img src="../../src/assets/KO-002.svg" alt="二段コウ"><figcaption><a href="examples/two-stage.md">二段コウ</a></figcaption></figure>
+<figure class="board"><img src="../../src/assets/KO-005.svg" alt="万年コウ"><figcaption><a href="examples/mannen.md">万年コウ</a></figcaption></figure>
+<figure class="board"><img src="../../src/assets/BENT-001.svg" alt="隅の曲がり四目"><figcaption><a href="examples/bent.md">隅の曲がり四目</a></figcaption></figure>
+<figure class="board"><img src="../../src/assets/CHOSEI-001.svg" alt="長生"><figcaption><a href="examples/chosei.md">長生</a></figcaption></figure>
 </div>
 
 [Wolf（2009）](https://library.slmath.org/books/Book56/files/26wolf.pdf)は、隅の曲がり四目などの死活を、勝つのに必要な盤外のコウ材の数で評価した。パスで盤外に一手打てることの価値も評価に含めることは、課題として挙げている。

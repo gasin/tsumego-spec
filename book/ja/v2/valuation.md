@@ -61,4 +61,4 @@ x は資源の増減、S は累積差、avg は長期平均。万年コウのパ
 <figure class="board"><img src="../../src/assets/KO-006.svg" alt="ρ = (2 + 3) / 2 = 5/2"><figcaption>ρ = (2 + 3) / 2 = 5/2</figcaption></figure>
 </div>
 
-**3/2 ＜ 5/2** なので黒には後者が有利。 [ρ も同じ場合の比較](examples.md#carpenter)
+**3/2 ＜ 5/2** なので黒には後者が有利。 [ρ も同じ場合の比較](examples/carpenter.md)

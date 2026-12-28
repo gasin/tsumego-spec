@@ -119,3 +119,12 @@ main .line-diagrams figcaption { margin-top: .3rem; }
   main .line-diagrams { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
   main .line-diagrams figcaption { font-size: .82em; }
 }
+
+/* Keep short outcomes on one line in the example index. */
+.example-index :is(th, td):nth-child(2) { white-space: nowrap; }
+@media screen and (min-width: 621px) {
+  main .line-diagrams[data-game]:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 240px));
+    justify-content: center;
+  }
+}

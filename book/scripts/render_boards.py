@@ -142,9 +142,23 @@ def render(*, english=False):
     add(guide_position(fixtures["KO-003"]), "guide-approach")
     add(guide_position(fixtures["KO-005"]), "guide-mannen")
 
+    # Main-game variations that need additional board diagrams in the second edition.
+    square = read_json("walkthroughs/carpenter.json")
+    board = dict(square["board"], title="Carpenter’s square" if english else "大工の曲尺")
+    add(board, "CARPENTER")
+    sequence(board, "CARPENTER", square["solution"]["line"][:4])
+    sequence(fixtures["KO-004"], "v2-KO-004", read_json("v2.json")["KO-004"]["line"])
+
+    # An auxiliary line starts with empty history. Stop at the first payment
+    # for the two variants, whose remaining capture is shown in KO-005.
+    auxiliary = read_json("walkthroughs/v2.json")["auxiliary"]
+    for name in ("KO-006", "KO-007", "BENT-001"):
+        line = auxiliary[name]
+        sequence(fixtures[name], f"aux-{name}", line if name == "BENT-001" else line[:5])
+
     # KO-005, from the attacker start to the first payment and capture.
     f = fixtures["KO-005"]
-    moves = ["da", "ba", "aa", "pass", "db"]
+    moves = auxiliary["KO-005"]
     for i, pos in enumerate(trace(f, moves)):
         images[f"v2-mannen-{i}"] = svg_board(
             f, pos["board"], pos["R"], pos["K"], moves[i - 1] if i else None,

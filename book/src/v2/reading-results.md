@@ -5,7 +5,7 @@
 <div class="case">
 <figure class="board"><img src="../assets/SEKI-001.svg" alt="Seki · Black attacks"></figure>
 <div>
-<h3>Seki · Alive</h3>
+<h3><a href="examples/seki.md">Seki · Alive</a></h3>
 <p>Even with exclusive access to threats, Black cannot force capture.</p>
 </div>
 </div>
@@ -13,7 +13,7 @@
 <div class="case">
 <figure class="board"><img src="../assets/BENT-001.svg" alt="Bent four · Black attacks"></figure>
 <div>
-<h3>Bent four · Dead</h3>
+<h3><a href="examples/bent.md">Bent four · Dead</a></h3>
 <p>Black can capture without threats. Even if only White has threats, White cannot force an exit from this condition.</p>
 </div>
 </div>
@@ -21,7 +21,7 @@
 <div class="case">
 <figure class="board"><img src="../assets/KO-005.svg" alt="Ten-thousand-year ko · White attacks"></figure>
 <div>
-<h3>Ten-thousand-year ko · Ko</h3>
+<h3><a href="examples/mannen.md">Ten-thousand-year ko · Ko</a></h3>
 <p>White can force capture. Black can force White to pay.</p>
 </div>
 </div>

@@ -59,6 +59,20 @@ assert analyze(board, ["pass", "pass"])["value"] == "Dead"
 Replay stops at the first terminal. Further moves raise `ValueError`.
 Run `python3 proposals/pass-loop/validate.py` to recompute all v2 records.
 
+### Worked examples
+
+The [example chapter](../book/src/v2/examples.md) uses the recorded lines
+except for two alternative optimal variations in [v2.json under walkthroughs](walkthroughs/v2.json).
+These show mutual passes in seki and a full cycle in eternal life. The same
+file contains four illustrative capture lines in the auxiliary game. Their
+moves never enter the main-game score.
+
+[Carpenter’s square](walkthroughs/carpenter.json) is an additional 9×9
+example checked with Golver. Its coordinates are stored in SGF notation.
+The [chapter](../book/src/v2/examples/carpenter.md) includes the SGF and
+compares H1, J5 and pass. This example is separate from the 14-board
+reference suite.
+
 ## Version 1.0.0
 
 ### Expected results

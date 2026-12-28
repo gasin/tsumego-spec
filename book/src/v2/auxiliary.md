@@ -53,7 +53,7 @@ Ring for the last move, K for the ko ban. White pays at ③.
 | White to play, a | 0 | 1 + 0 = 1 |
 | Black d → pass | 1 | 1 + 1 = 2 |
 
-Pass ④ comes too late to count. [Compare the other replies](examples.md#mannen).
+Pass ④ comes too late to count. [Compare the other replies](examples/mannen.md).
 
 ## Ruling at the defender start d
 

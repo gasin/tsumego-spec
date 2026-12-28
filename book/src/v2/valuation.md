@@ -61,4 +61,4 @@ White plays first and Black defends in both diagrams. The best move is pass and 
 <figure class="board"><img src="../assets/KO-006.svg" alt="ρ = (2 + 3) / 2 = 5/2"><figcaption>ρ = (2 + 3) / 2 = 5/2</figcaption></figure>
 </div>
 
-**3/2 < 5/2**, so Black prefers the second. [When resistance also ties](examples.md#carpenter)
+**3/2 < 5/2**, so Black prefers the second. [When resistance also ties](examples/carpenter.md)

@@ -308,4 +308,4 @@ M^*(s)&amp;=\begin{cases}
 <a id="12-finite-evaluation"></a>
 <a id="appendix-a"></a>
 
-[裁定例と計算例](examples.md) · [仕様が保証すること](properties.md) · [有限回での計算](calculation.md)
+[例題一覧](examples.md) · [仕様が保証すること](properties.md) · [有限回での計算](calculation.md)

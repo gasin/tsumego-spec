@@ -11,10 +11,10 @@ Two lines of play may both lead to ko while imposing different demands on the pl
 Article 7 of the Japanese Rules of Go addresses life and death at the end of a game. A local problem also requires a value for intermediate outcomes such as ko.
 
 <div class="boards overview">
-<figure class="board"><img src="../assets/KO-002.svg" alt="Two-stage ko"><figcaption>Two-stage ko</figcaption></figure>
-<figure class="board"><img src="../assets/KO-005.svg" alt="Ten-thousand-year ko"><figcaption>Ten-thousand-year ko</figcaption></figure>
-<figure class="board"><img src="../assets/BENT-001.svg" alt="Bent four in the corner"><figcaption>Bent four in the corner</figcaption></figure>
-<figure class="board"><img src="../assets/CHOSEI-001.svg" alt="Eternal life"><figcaption>Eternal life</figcaption></figure>
+<figure class="board"><img src="../assets/KO-002.svg" alt="Two-stage ko"><figcaption><a href="examples/two-stage.md">Two-stage ko</a></figcaption></figure>
+<figure class="board"><img src="../assets/KO-005.svg" alt="Ten-thousand-year ko"><figcaption><a href="examples/mannen.md">Ten-thousand-year ko</a></figcaption></figure>
+<figure class="board"><img src="../assets/BENT-001.svg" alt="Bent four in the corner"><figcaption><a href="examples/bent.md">Bent four in the corner</a></figcaption></figure>
+<figure class="board"><img src="../assets/CHOSEI-001.svg" alt="Eternal life"><figcaption><a href="examples/chosei.md">Eternal life</a></figcaption></figure>
 </div>
 
 [Wolf (2009)](https://library.slmath.org/books/Book56/files/26wolf.pdf) evaluated positions including bent four by the number of external ko threats needed to win. The paper also identified the value of playing elsewhere during a local pass as an open issue.

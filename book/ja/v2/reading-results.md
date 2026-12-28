@@ -5,7 +5,7 @@
 <div class="case">
 <figure class="board"><img src="../../src/assets/SEKI-001.svg" alt="セキ · 黒が攻め"></figure>
 <div>
-<h3>セキ　生き</h3>
+<h3><a href="examples/seki.md">セキ　生き</a></h3>
 <p>黒にだけコウ材があっても、黒は白を取り切れない。</p>
 </div>
 </div>
@@ -13,7 +13,7 @@
 <div class="case">
 <figure class="board"><img src="../../src/assets/BENT-001.svg" alt="隅の曲がり四目 · 黒が攻め"></figure>
 <div>
-<h3>隅の曲がり四目　死に</h3>
+<h3><a href="examples/bent.md">隅の曲がり四目　死に</a></h3>
 <p>黒はコウ材なしで白を取れる。白にだけコウ材を与えても、白はこの条件を崩せない。</p>
 </div>
 </div>
@@ -21,7 +21,7 @@
 <div class="case">
 <figure class="board"><img src="../../src/assets/KO-005.svg" alt="万年コウ · 白が攻め"></figure>
 <div>
-<h3>万年コウ　コウ</h3>
+<h3><a href="examples/mannen.md">万年コウ　コウ</a></h3>
 <p>白は黒を取れる。ただし黒が最善を尽くすと、白にコウ材が要る。</p>
 </div>
 </div>
