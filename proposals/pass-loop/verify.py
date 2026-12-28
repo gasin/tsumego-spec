@@ -113,7 +113,7 @@ def verify_small():
 
 
 def verify_order():
-    # Carpenter’s square. J5 loses on timing but beats Pass on resistance.
+    # A complex example. J5 loses on timing but beats Pass on resistance.
     threats = (0, 0)
     h1 = ko_key((Fraction(1, 2), Fraction(1, 4)), threats, Fraction(5, 2))
     j5 = ko_key((Fraction(1, 2), Fraction(-7, 4)), threats, Fraction(5, 2))

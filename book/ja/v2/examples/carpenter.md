@@ -1,11 +1,11 @@
-# 大工の曲尺
+# 複雑な例
 
-<div class="case">
+<div class="case" id="大工の曲尺">
 <figure class="board"><img src="../../../src/assets/CARPENTER.svg" alt="黒番（守り）"><figcaption>黒番（守り）</figcaption></figure>
 <div>
 <p><strong>コウ (1/2, 0, 5/2, 1/4, 0)</strong></p>
 <p>最善初手　H1</p>
-<p><a href="https://golver.pages.dev/solver/?lang=ja#v1=eJxNzj0KwkAQBeC7bKWQRrARq6SIjYJ_oDhMtX8zx8g5bBU7ERvB68h6Dt-ASoqP7IZ9j0duMJ0taMRtS2PeHGjCyzk1XDeUElMGgZSZFJLgC1FxVq53JB5_IAW8BoEYcQeBiLRCRNojGSwNGQQ8mrLydm3d-xWp9SCn1tFboN8VGaS35tdjq4L-l1knCajy0FWunC7lcX511_fxXm5PVxHzBx2KYQw">Golver で開く</a></p>
+<p><a href="https://golver.pages.dev/solver/?lang=ja#v1=eJxNzj0KwkAUBOC7bKWQRrARq6SIjYJ_oDi8av_eO0YqCytrWysP4WW00Fs4CyopPrIbdoaBG0xnC4ykbTGWzQETWc7RSN0gJUEmpZQFRkn5pWg8m9Q7qOcfSoGvSSlG3kkpMm0UmfZMhpKmTEqeTdlkuy7d-xWs9DBnpaO3wL4rMmlvza-nrAr2X1Y6oWQmQ1e51_X4vpwf3e15P7kKIh_xEF5q">Golver で開く</a></p>
 </div>
 </div>
 

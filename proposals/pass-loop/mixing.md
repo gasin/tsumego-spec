@@ -63,7 +63,7 @@ The rules of Go alone do not imply this criterion. No random choice of
 the next player occurs. The midpoint discards the spread, so two pairs
 with the same sum can differ in how much the next player matters.
 
-## Carpenter's square
+## A complex example
 
 In [Golver #14](https://github.com/gasin/golver/issues/14), Black defends.
 For the two candidate first moves the stream coefficients (μp, μk, βp, βk) are
@@ -132,7 +132,7 @@ Run `python3 proposals/pass-loop/mixing.py` from the repository root.
 It repeats minimax for all 46 first moves on the 14 public boards.
 Using the raw mean changed no scores. Using only A, only D, or the
 equal-weight pass count with c = 0 changed seven scores each. None
-changed the ordering of moves on those boards. The carpenter's square
+changed the ordering of moves on those boards. The complex example
 is outside that set.
 
 For the nine public graphs with at most 2,000 states, the script also

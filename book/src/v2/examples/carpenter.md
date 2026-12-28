@@ -1,11 +1,11 @@
-# Carpenter’s square
+# A complex example
 
-<div class="case">
+<div class="case" id="carpenters-square">
 <figure class="board"><img src="../../assets/CARPENTER.svg" alt="Black to defend"><figcaption>Black to defend</figcaption></figure>
 <div>
 <p><strong>Ko (1/2, 0, 5/2, 1/4, 0)</strong></p>
 <p>Optimal first move · H1</p>
-<p><a href="https://golver.pages.dev/solver/?lang=en#v1=eJxNzk0KwjAQBeCrSFYK3QhuxFUr1I0F_0BxmEVJJ5nZiKa69xpez5P4AipdfDQpeY9HbrxYNTTluqYZ7880582aKi4rCoEpgkKITAZB8QUxnI3LI6nHHwgdXoOCCO6gIEgbCNIeyS6nIYKCR1M0Puxy92lLlnuQs9wxWGDfFRF0sObXk1d19l-WO0nBjCeucMs2XeVyl_R-vvpRf3u0SVxBzB-8BV7K">Open in Golver</a></p>
+<p><a href="https://golver.pages.dev/solver/?lang=en#v1=eJxNzj8LwjAQBfCvUjIpdBFcilM61EXBf6B43CDJJXeg1LEf33eg0uFH0pL3eBQWm-2eVjwMtObznTo-7Kjn2FMpTBUUSmUyKIoTxHA3jlfShD9QMl6Dggi-QUGQNhCkE5LZ01BBIaGpGl9O3n07knkPcuYdswX2XVFBZ2t-Pb4q23-Zd5KCGS9DG2KTxtf7KVMj08MvoSXmD42IXGw">Open in Golver</a></p>
 </div>
 </div>
 

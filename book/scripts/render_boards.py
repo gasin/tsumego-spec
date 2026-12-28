@@ -144,7 +144,7 @@ def render(*, english=False):
 
     # Main-game variations that need additional board diagrams in the second edition.
     square = read_json("walkthroughs/carpenter.json")
-    board = dict(square["board"], title="Carpenter’s square" if english else "大工の曲尺")
+    board = dict(square["board"], title="A complex example" if english else "複雑な例")
     add(board, "CARPENTER")
     sequence(board, "CARPENTER", square["solution"]["line"][:4])
     sequence(fixtures["KO-004"], "v2-KO-004", read_json("v2.json")["KO-004"]["line"])

@@ -25,6 +25,6 @@
   - [Bent four in the corner](v2/examples/bent.md)
   - [Eternal life](v2/examples/chosei.md)
   - [A decision by first-order correction](v2/examples/mannen-beta.md)
-  - [Carpenter’s square](v2/examples/carpenter.md)
+  - [A complex example](v2/examples/carpenter.md)
 - [Mathematical properties](v2/properties.md)
 - [Finite evaluation](v2/calculation.md)

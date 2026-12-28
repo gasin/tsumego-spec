@@ -165,4 +165,4 @@ information about voluntary initiation can be recovered from that pair.
 
 See [the interpretation of ρ](mixing.md) for an equivalent threshold
 formulation, the information lost by clipping and the sensitivity of
-the carpenter’s square to each modeling choice.
+the complex example to each modeling choice.

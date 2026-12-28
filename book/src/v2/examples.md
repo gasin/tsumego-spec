@@ -19,6 +19,6 @@ Coordinates start at `aa` in the upper left, column first. When several lines ar
 | <a id="bent"></a>[Bent four in the corner](examples/bent.md) | Dead | Why zero delay needs an escape test |
 | [Eternal life](examples/chosei.md) | Alive | A cycle with no passes or payments |
 | [A decision by first-order correction](examples/mannen-beta.md) | Ko | The advantage of passing first |
-| <a id="carpenter"></a>[Carpenter’s square](examples/carpenter.md) | Ko | Resistance takes priority over timing |
+| <a id="carpenter"></a>[A complex example](examples/carpenter.md) | Ko | Resistance takes priority over timing |
 
 </div>

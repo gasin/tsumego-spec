@@ -22,7 +22,7 @@ both the version and the commit when sharing a result.
   Only the pass successor clears the ban. The defender start determines
   the outcome. If the result is Ko, the two delays determine ρ.
 * **Ko scores** compare and serialize as (μp, μk, ρ, βp, βk). A balanced
-  loop with a payment has ρ = 0. In the [carpenter’s square](book/src/v2/examples.md#carpenter),
+  loop with a payment has ρ = 0. In the [complex example](book/src/v2/examples/carpenter.md),
   H1 beats J5 on timing and J5 beats pass on resistance.
 * **Scope** includes optimal play. KO-006 and KO-007 still tie at ρ = 5/2
   despite different options when initiating voluntarily. A losing lap
@@ -59,7 +59,7 @@ uses **(μp, μk, ρ, βp, βk)** in both comparisons and the draft JSON
 fixtures. The escape test preserves each individual lap outcome. For a
 fixed terminal history the field permutation suffices. Recompute minimax
 values and optimal moves, since a different move can now win a comparison.
-The [carpenter’s square](book/src/v2/examples.md#carpenter)
+The [complex example](book/src/v2/examples/carpenter.md)
 shows J5 overtaking Pass. Historical Golver experiments may serialize ρ
 last even when comparing it third. Read fields by name and check the
 comparison rule independently.

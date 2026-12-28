@@ -25,6 +25,6 @@
   - [隅の曲がり四目](v2/examples/bent.md)
   - [長生](v2/examples/chosei.md)
   - [一次補正で決まる最善手](v2/examples/mannen-beta.md)
-  - [大工の曲尺](v2/examples/carpenter.md)
+  - [複雑な例](v2/examples/carpenter.md)
 - [仕様が保証すること](v2/properties.md)
 - [有限回での計算](v2/calculation.md)

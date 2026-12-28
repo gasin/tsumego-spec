@@ -19,6 +19,6 @@
 | <a id="bent"></a>[隅の曲がり四目](examples/bent.md) | 死に | 遅延評価が 0 のときの脱出判定 |
 | [長生](examples/chosei.md) | 生き | パスもコウ材も使わない循環 |
 | [一次補正で決まる最善手](examples/mannen-beta.md) | コウ | 同じ平均でも先にパスした方が有利 |
-| <a id="carpenter"></a>[大工の曲尺](examples/carpenter.md) | コウ | 抵抗力と一次補正の優先順位 |
+| <a id="carpenter"></a>[複雑な例](examples/carpenter.md) | コウ | 抵抗力と一次補正の優先順位 |
 
 </div>

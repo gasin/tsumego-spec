@@ -1,6 +1,6 @@
 {
   "board": {
-    "title": "Carpenter’s square",
+    "title": "A complex example",
     "size": 9,
     "turn": "black",
     "defender": "black",

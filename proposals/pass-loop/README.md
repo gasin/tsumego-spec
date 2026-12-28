@@ -69,7 +69,7 @@ reference board rules. It also verifies the outer-white line
 under rule 1, without invoking ρ. The control's delay matching plain
 mannen-ko does not imply that all its first moves have identical values.
 
-In the native experiment, the carpenter's square gives H1 and pass the
+In the native experiment, the complex example gives H1 and pass the
 same μ and β coefficients, but H1 scores 5/2 against 2 for pass.
 BENT-001 remains Dead and SEKI-001 remains Alive. KO-005 scores 3/2.
 KO-006 and KO-007 both score 5/2. The model still misses differences
@@ -108,7 +108,7 @@ Golver's graph construction, DFPN estimates and interruption policy.
 
 All 14 optimal move sets stay the same. Seven first moves change in μ or β. These are also the seven moves with nonzero ρ.
 Compared with draft.1, none of the 46 first moves changes value after
-accounting for the field permutation. The carpenter’s square is a separate
+accounting for the field permutation. The complex example is a separate
 case where the ordering changes. See [the comparison](mixing.md).
 
 | Board | Move | v1 (μp, μk, βp, βk) | v2 (μp, μk, ρ, βp, βk) |
