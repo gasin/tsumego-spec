@@ -1,8 +1,8 @@
 # Formal definitions and proofs
 
-The Lean modules formalize both editions
-in the namespace `Golver.TsumegoSpec`. They use Lean 4.36.0 and its standard
-library.
+The Lean modules formalize both editions using Lean 4.36.0 and its standard library.
+The Go definitions live in `Golver.TsumegoSpec`. The abstract deadline game
+lives in `Tsumego.Deadline`.
 
 ## Verification
 
@@ -32,10 +32,17 @@ rank. Names below are relative to the module namespace.
 | ModelV2 | `history_nodup` and `history_bound` bound generated histories by a list covering the configurations. `auxiliary_cases` characterizes the three outcomes at a paired start. |
 | ModelV2 | `fixed_flags`, `terminates` and `root_value` give resource preservation, absence of infinite main play and a unique minimax key attained by a legal move at each choice. |
 | [Ruling](../proposals/pass-loop/Ruling.lean) | `pass_loop_forcing` gives the actual terminal score at a balanced pass revisit from the capture and escape guarantees at the defender start. |
+| [Deadline](../proposals/pass-loop/Deadline.lean) | `region_iff` identifies each announced horizon. `A_iff_B`, `A_iff_stationary` and `uniform_policy` prove equivalence and a common policy. `W_greatest`, `W_fixed` and `stabilizes` give the finite test. |
+| [DeadlineV2](../proposals/pass-loop/DeadlineV2.lean) | In `V2.Expiry`, `edge_iff`, `F_iff`, `region_step_eq` and `W_iff` identify the Go moves, zero delay, deadline iteration and S. `dead_iff` and `pass_loop_dead_iff` connect the two games. `uniform`, `bounded`, `refutation` and `test_at_bound` specialize the policy and decision results. |
+| [DeadlineAudit](../proposals/pass-loop/DeadlineAudit.lean) | Prints theorem signatures and axiom dependencies during verification. |
 | [Strategy](../proposals/pass-loop/Strategy.lean) | `paired_exists` and `paired_unique` determine play outcomes. `best_legal`, `saddle` and `root_saddle` give pure optimal policies against arbitrary history-dependent legal play. |
 | [Legacy](../proposals/pass-loop/Legacy.lean) | Checked separately for comparison. `status_equivalent`, `equivalent` and `same_outcome` prove agreement with the historical tests at each leaf. Ordering between leaves changed. |
 
-The auxiliary proofs use pure policies over full vertex histories.
+The [deadline theorem](../book/src/v2/properties.md#expiry) works directly
+with Go moves and observable histories. The uniform policy uses only
+the configuration and whether defender access has expired.
+
+The general forcing proofs use pure policies over full vertex histories.
 For the delay threshold the vertices also record the number of defender
 passes before the first payment and whether payment has occurred.
 The [semantics note](../proposals/pass-loop/semantics.md) describes how
@@ -45,8 +52,8 @@ successor-closed reachable graph. The main-game saddle theorem takes
 the auxiliary ruling as a terminal score.
 
 The legacy comparison concerns the earlier signed-rank draft of v2.
-The proofs do not verify the Python or Rust implementations, the concrete
-Go move encoding of the projection, or the tighter
+The proofs do not verify the Python or Rust implementations, the projection
+from concrete Go histories to the delay-budget monitor, or the tighter
 main-game move bound.
 
 ## 1.0.0 baseline modules

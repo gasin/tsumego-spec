@@ -28,6 +28,43 @@ Thus one finite height suffices for every response to that strategy. Conversely,
 
 When identifying moves with the same successor, retain all information relevant to the objective. For example, until the first payment the threshold test also tracks the number of defender passes. Merging only moves with the same resulting state preserves the set of successor choices at each step. Induction on the height of the tree then preserves the ability to force capture or escape.
 
+## Expiry and a single stationary strategy {#expiry}
+
+Only D may use ko threats, and only for the first N plies. Count both players’ moves, including passes. N is a nonnegative integer. At N = 0 neither side may pay from the start. Capture may occur after expiry.
+
+Write Win(x, N, σ) if A’s strategy σ forces capture in finitely many moves from x against every defense. Both players may use the history. D knows the exact time remaining.
+
+<div class="math-display">
+\[
+\begin{aligned}
+x\in S
+&amp;\iff \forall N\ \exists\sigma:\ \operatorname{Win}(x,N,\sigma)\\
+&amp;\iff \exists\sigma\ \forall N:\ \operatorname{Win}(x,N,\sigma)
+\end{aligned}
+\]
+</div>
+
+In the first line A can choose a strategy after learning N. In the second A observes only whether access has expired. The winning configurations coincide.
+
+In fact **one stationary strategy** works for all winning configurations and all finite deadlines.
+
+<div class="math-display">
+\[
+\exists\pi\ \forall x\in S\ \forall N:\ \operatorname{Win}(x,N,\pi)
+\]
+</div>
+
+The policy π uses only the current configuration and the expiry flag.
+
+| Phase | A’s choice |
+| --- | --- |
+| Before expiry | Keep play in S |
+| After expiry | Decrease the minimum number of plies needed to guarantee capture without payments |
+
+In [bent four in the corner](examples/bent.md), Black can wait as long as White keeps passing, then initiate once access expires. This guarantee fails if White retains access forever.
+
+[Fixed-point proof and termination](calculation.md#expiry-test)
+
 ## Ordering the two delays
 
 If <span class="math-inline">&#92;(c=a&#92;)</span>, A can pass to <span class="math-inline">&#92;(d&#92;)</span> without adding a D pass. If <span class="math-inline">&#92;(c=d&#92;)</span>, a successful strategy must cover a D pass to <span class="math-inline">&#92;(a&#92;)</span>. Either way <span class="math-inline">&#92;(&#92;delta(a)&#92;le&#92;delta(d)&#92;)</span>. [Finite evaluation](calculation.md) gives finiteness on <span class="math-inline">&#92;(C&#92;)</span>.

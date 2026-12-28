@@ -28,6 +28,43 @@ U_s(\sigma_A^*,\sigma_D)\le U_s(\sigma_A^*,\sigma_D^*)=V(s)\le U_s(\sigma_A,\sig
 
 同じ局面に至る手を一つにまとめるときは、成功条件に関わる情報をすべて残す。例えば、初回のコウ材使用を判定するまでは、それまでの守りのパス数も区別する。こうして同じ状態に至る手だけをまとめれば、各段で選べる遷移先の集合は変わらない。証明木の高さについての帰納法により、捕獲や脱出を保証できるかどうかも変わらない。
 
+## 守りのコウ材の期限と定常戦略 {#expiry}
+
+守りだけが最初の N 手の間、コウ材を使えるとする。攻めと守りの着手を通算し、パスも 1 手と数える。N は 0 以上の整数で、0 なら初めから双方とも使えない。捕獲は期限後でもよい。
+
+Win(x, N, σ) は、局面 x から攻めが戦略 σ で、守りのどの応手に対しても有限手で捕獲できることを表す。双方とも履歴を参照でき、守りは残り手数を知っている。
+
+<div class="math-display">
+\[
+\begin{aligned}
+x\in S
+&amp;\iff \forall N\ \exists\sigma:\ \operatorname{Win}(x,N,\sigma)\\
+&amp;\iff \exists\sigma\ \forall N:\ \operatorname{Win}(x,N,\sigma)
+\end{aligned}
+\]
+</div>
+
+上段では攻めが N を聞いてから戦略を選ぶ。下段では残り手数は分からず、期限が切れたかどうかだけを知らされる。勝てる局面は同じである。
+
+さらに、S の全局面と全期限に共通する**一つの定常戦略**がある。
+
+<div class="math-display">
+\[
+\exists\pi\ \forall x\in S\ \forall N:\ \operatorname{Win}(x,N,\pi)
+\]
+</div>
+
+戦略 π は現在の局面と期限切れの有無だけで手を選ぶ。
+
+| 時点 | 攻めの選び方 |
+| --- | --- |
+| 期限前 | S にとどまる手を選ぶ |
+| 期限後 | コウ材なしで捕獲を保証できる最短手数を減らす |
+
+[隅の曲がり四目](examples/bent.md)では、白がパスを続ける間、黒も待てる。期限が切れたら黒から仕掛ければよい。白がいつまでもコウ材を使える場合には、この保証はない。
+
+[不動点による証明と停止性](calculation.md#expiry-test)
+
 ## 二つの遅延評価の順序
 
 <span class="math-inline">&#92;(c=a&#92;)</span> なら攻めは守りのパス数を増やさずに <span class="math-inline">&#92;(d&#92;)</span> へ移れる。<span class="math-inline">&#92;(c=d&#92;)</span> なら守りのパスで <span class="math-inline">&#92;(a&#92;)</span> に移る変化にも攻めは対応する必要がある。いずれの場合も <span class="math-inline">&#92;(&#92;delta(a)&#92;le&#92;delta(d)&#92;)</span> となる。<span class="math-inline">&#92;(C&#92;)</span> 上での有限性は[有限回での計算](calculation.md)で示す。

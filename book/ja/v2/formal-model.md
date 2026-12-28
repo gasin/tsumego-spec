@@ -234,6 +234,8 @@ S&amp;=\{x\mid\neg\operatorname{Esc}(x)\}\subseteq F\subseteq C
 \]
 </div>
 
+S は、守りのコウ材にどんな有限の期限を設けても、攻めがコウ材なしで捕獲を保証できる局面の集合に等しい。[期限と定常戦略](properties.md#expiry)を参照。
+
 ### 抵抗力
 
 第8節の組で <span class="math-inline">&#92;(d&#92;in C&#92;setminus S&#92;)</span> の場合に限り、次の抵抗力を定める。

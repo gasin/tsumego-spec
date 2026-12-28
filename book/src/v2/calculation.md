@@ -84,3 +84,21 @@ To prove infinite delay when only A may pay, exhibit a set containing the query 
 At zero delay, only D may pay in the escape test. One move into S at an A position or all replies into S at a D position suffice to prove membership in S. A solver can reuse this fact during a free capture proof if it also covers all paid defensive replies.
 
 To certify a cycle in S, independently check that every position of the proposed invariant belongs to F. Neither a revisit nor exhaustion of a search budget establishes either conclusion.
+
+## Appendix C. Expiry and the fixed point {#expiry-test}
+
+Let <span class="math-inline">&#92;(W&#95;N&#92;)</span> be the winning region for A when the deadline N is announced. Once access expires neither side may pay. With at least one ply left, take one step allowing only D to pay.
+
+<div class="math-display">
+\[
+\begin{aligned}
+W_0 &amp;= F\\
+W_{N+1} &amp;= \operatorname{Pre}(U_D,E_{W_N})\\
+S &amp;= \bigcap_{N\ge 0} W_N = W_{|F|}
+\end{aligned}
+\]
+</div>
+
+The extra defensive replies give W₁ ⊆ F. By monotonicity of Pre the sequence is decreasing. At most |F| steps strictly shrink the set. Equality of two successive sets persists. The limit is the largest subset of F in which A can keep play, namely S.
+
+In S, A has a move staying in S and every D reply stays in S. At expiry play is therefore in F. From then on, decreasing the entry rank in F forces capture. This gives [one strategy for all deadlines](properties.md#expiry). Conversely, outside S even announcing a deadline of |F| plies cannot give A a forced win.

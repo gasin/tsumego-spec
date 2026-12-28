@@ -1,8 +1,9 @@
 # Historical comparison with the signed-rank and deadline formulations
 
-This is a compatibility argument for the earlier rules. Only this
-comparison uses a deadline. The [current definition](../../book/src/v2/formal-model.md)
-uses δ and finite escape. Agreement here is pointwise at a fixed
+This is a compatibility argument for the earlier signed ranks.
+The [current definition](../../book/src/v2/formal-model.md) uses δ and
+finite escape. Its [deadline characterization](semantics.md#a-single-strategy-for-every-finite-deadline)
+concerns only the test for −1, where A must capture without paying. Agreement here is pointwise at a fixed
 revisit. It does not imply identical minimax choices after reordering.
 For the old calculation both players know the deadline and may use
 the full history. [Legacy.lean](Legacy.lean) proves the correspondence.
@@ -113,8 +114,9 @@ against D with no deadline. Finite branching gives a finite capture
 tree whenever A forces eventual capture. Equivalently D can avoid
 capture against free attacks outside U. We have U ⊆ S ⊆ F.
 
-* In S, for each finite N there exists an attack strategy that wins
-  without paying against all defenses with that deadline.
+* In S, [one stationary attack strategy](DeadlineV2.lean) wins without
+  paying from every such position for every finite N. It observes the
+  configuration and whether D’s access has expired.
 * In U, one strategy wins without paying against every defense,
   including a defense that saves its first payment arbitrarily long.
 

@@ -10,6 +10,9 @@ for module in TsumegoSpecBoard TsumegoSpec TsumegoSpecValuation TsumegoSpecCesar
 done
 
 # The second edition reuses the finite-arena results in Continuation.
-for module in Continuation Delta Forcing ModelV2 Strategy Ruling Legacy; do
+for module in Continuation Delta Forcing ModelV2 Strategy Ruling Legacy Deadline DeadlineV2; do
   lean -DwarningAsError=true --root=proposals/pass-loop -o "$build/$module.olean" "proposals/pass-loop/$module.lean"
 done
+
+# Check the imported abstract results and their concrete Go specialization.
+lean -DwarningAsError=true --root=proposals/pass-loop proposals/pass-loop/DeadlineAudit.lean

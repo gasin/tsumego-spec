@@ -39,6 +39,8 @@ when the lap contains no payments.
 
 * [Semantics](semantics.md) gives the fixed-point construction and
   explains the equivalent simultaneous threshold system.
+* [Deadline.lean](Deadline.lean) proves the uniform strategy theorem.
+  [DeadlineV2.lean](DeadlineV2.lean) connects it to the Dead ruling on Go boards.
 * [Legacy comparison](legacy.md) records the previous presentation.
 * [Mixing](mixing.md) explains the midpoint and checks different weights.
 * [Delta.lean](Delta.lean) proves the finite threshold algorithm.

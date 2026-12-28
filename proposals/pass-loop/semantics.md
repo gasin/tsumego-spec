@@ -85,8 +85,8 @@ covers every successor. Theorems `project_reach` and `project_forced` prove the 
 invariance at every depth and for full histories. They require both
 arenas to agree on terminal outcomes, turn and successor choices
 under projection. The same argument applies to the inclusion of a
-successor-closed graph. Matching the concrete Go moves to the edge
-labels is a paper argument.
+successor-closed graph. For the delay-budget monitor, matching the concrete
+Go moves to the edge labels remains a paper argument.
 
 ## Why zero needs a separate test
 
@@ -97,6 +97,30 @@ finite proof reaches the complement of F. A cycle wholly within F
 cannot supply that proof. The complement of escape is precisely the
 largest subset of F in which A can keep the play against every D reply.
 This is the invariant proved by `no_escape`.
+
+### A single strategy for every finite deadline
+
+[Deadline.lean](Deadline.lean) characterizes S by a second game. A never
+pays. D may pay during the first N plies, counting both players’ passes
+and placements. Only the permission expires. Capture can come later.
+Even if D knows the exact remaining time, A needs only the configuration
+and whether access has expired. Before expiry keep play in S. Afterwards
+decrease the free capture rank in F. The same policy works from every
+member of S for all finite N. Without expiry this argument need not give
+capture, as [bent four](legacy.md#why-unlimited-payments-give-a-different-result) illustrates.
+
+[DeadlineV2.lean](DeadlineV2.lean) instantiates the abstract game with
+`advance` and the actual ban. At a terminal a dummy pass loops in place.
+`pre_iff` accounts for this padding, and `pre_in_F` removes it on subsets
+of F. Thus `region 0` is exactly δ = 0 and every subsequent step uses
+the defender-only predecessor. The intersection W equals S. On a
+balanced pass lap without payments, apply this test at d. The deadline
+does not enter δ, ρ or the main-game strategy.
+
+The [finite test](../../book/src/v2/calculation.md#expiry-test) stabilizes
+after at most |F| strict removals. In `bounded` the bound counts entries
+of a covering list that belong to F, so duplicates only loosen the bound.
+The proof uses classical choice and gives no implementation cost estimate.
 
 ### Reusing a partial proof
 

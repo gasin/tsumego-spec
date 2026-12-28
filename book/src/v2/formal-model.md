@@ -224,6 +224,8 @@ S&amp;=\{x\mid\neg\operatorname{Esc}(x)\}\subseteq F\subseteq C
 \]
 </div>
 
+Equivalently, x belongs to S if A can force capture from x without paying, however long D retains access to ko threats, provided that access eventually expires. See [Expiry and a single stationary strategy](properties.md#expiry).
+
 ### Resistance
 
 For the pair in section 8 define resistance only if <span class="math-inline">&#92;(d&#92;in C&#92;setminus S&#92;)</span>.
