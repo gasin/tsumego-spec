@@ -9,7 +9,7 @@
 - [1. 問題の入力](v2/problem.md)
 - [2. 盤面規則と終端](v2/board.md)
 - [3. 着手と繰り返しの裁定](v2/state.md)
-  - [補助ゲームと遅延評価](v2/auxiliary.md)
+  - [万年判定](v2/auxiliary.md)
 - [4. 資源評価](v2/valuation.md)
 - [5. ゲームの値と解](v2/solution.md)
 - [形式的な定義](v2/formal-model.md)
