@@ -23,6 +23,12 @@ jobs:
       - name: Test the model, fixtures and diagrams
         run: python -m unittest discover -v
 
+      - name: Recompute v2 solutions and check auxiliary games
+        if: matrix.python == '3.14'
+        run: |
+          python -u proposals/pass-loop/validate.py
+          python proposals/pass-loop/verify.py
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -37,8 +43,7 @@ jobs:
         run: |
           mdbook --version
           python3 -m book.scripts.build
-          test -f book/book/index.html
-          test -f book/book/ja/index.html
+          python3 -m book.scripts.check_links
       - name: Upload book preview
         uses: actions/upload-artifact@v4
         with:

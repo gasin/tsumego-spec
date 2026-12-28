@@ -1,4 +1,4 @@
-"""Reference model for small tsumego positions."""
+"""Small tsumego positions. Import reference.v2 for v2. Top-level replay uses v1."""
 
 from .fixtures import load_boards
 from .game import analyze, trace

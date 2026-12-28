@@ -1,6 +1,6 @@
 # Formal definitions and proofs
 
-The Lean modules formalize the [game model](../book/src/spec/formal-model.md)
+The Lean modules formalize both editions
 in the namespace `Golver.TsumegoSpec`. They use Lean 4.36.0 and its standard
 library.
 
@@ -14,7 +14,7 @@ as errors.
 bash scripts/check-lean.sh
 ```
 
-## 2.0.0-draft.2
+## 2.0.0
 
 The same verification command checks the following modules after the
 baseline. The [v2 formal model](../book/src/v2/formal-model.md) defines
@@ -31,6 +31,7 @@ rank. Names below are relative to the module namespace.
 | [ModelV2](../proposals/pass-loop/ModelV2.lean) | `pass_exact` and `paired` handle the actual ban. `resistance_priority`, `timing_tiebreak` and `common_prefix_preserves_order` cover the new lexicographic key. |
 | ModelV2 | `history_nodup` and `history_bound` bound generated histories by a list covering the configurations. `auxiliary_cases` characterizes the three outcomes at a paired start. |
 | ModelV2 | `fixed_flags`, `terminates` and `root_value` give resource preservation, absence of infinite main play and a unique minimax key attained by a legal move at each choice. |
+| [Ruling](../proposals/pass-loop/Ruling.lean) | `pass_loop_forcing` gives the actual terminal score at a balanced pass revisit from the capture and escape guarantees at the defender start. |
 | [Strategy](../proposals/pass-loop/Strategy.lean) | `paired_exists` and `paired_unique` determine play outcomes. `best_legal`, `saddle` and `root_saddle` give pure optimal policies against arbitrary history-dependent legal play. |
 | [Legacy](../proposals/pass-loop/Legacy.lean) | Checked separately for comparison. `status_equivalent`, `equivalent` and `same_outcome` prove agreement with the historical tests at each leaf. Ordering between leaves changed. |
 

@@ -1,6 +1,6 @@
 # Formal definitions
 
-Published baseline 1.0.0 · [Pass loops and delay (2.0.0-draft.2)](../v2/model.md)
+First edition 1.0.0 · [Pass loops and delay (2.0.0)](../v2/model.md)
 
 **Normative English text** · [Terminology](terminology.md)
 

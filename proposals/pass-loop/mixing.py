@@ -5,8 +5,9 @@ from collections import Counter
 from fractions import Fraction
 from itertools import combinations
 
-from check import Analysis, ROOT, analyze_graph, graph, mix
-from validate import DRAFT, certificates, evaluate
+from check import ROOT
+from reference.arena import Analysis, analyze_graph, graph, mix
+from reference.v2 import RULES, certificates, evaluate
 from verify import legacy_ranks
 
 
@@ -64,7 +65,7 @@ def check_starts(rows, analysis, legacy, proofs):
 
 def main():
     fixtures = ROOT / "fixtures" / "board"
-    expected = json.loads((ROOT / DRAFT["fixtures"]).read_text())
+    expected = json.loads((ROOT / RULES["fixtures"]).read_text())
     variations = {
         "raw": raw,
         "A only": lambda a, d: weighted(a, d, 1, 0),
@@ -86,7 +87,7 @@ def main():
         if len(rows) <= 2000:
             small.update(check_starts(rows, analysis, legacy, proofs))
         base = evaluate(rows, names, analysis, proofs, 5_000_000, combine=mix)
-        assert base == target, case
+        assert base == {k: target[k] for k in ("value", "moves")}, case
         for name, combine in variations.items():
             data = legacy if combine is raw else analysis
             other = evaluate(rows, names, data, proofs, 5_000_000, combine=combine)

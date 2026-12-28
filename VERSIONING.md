@@ -6,12 +6,30 @@ options and file format versions have their own identifiers.
 
 | Rules | Text | Interpretation |
 | --- | --- | --- |
-| 1.0.0 | [Published model](book/src/spec/formal-model.md) | Baseline assigned to [590aa31](https://github.com/gasin/tsumego-spec/tree/590aa31ede37116a146bc103d78b4faf6a997eb3). Four Ko coordinates and resource deactivation. |
-| 2.0.0-draft.2 | [Pass loops](book/src/v2/model.md) | First revisit, delay and escape. Resistance precedes both timing terms. |
+| 1.0.0 | [First edition](book/src/spec/formal-model.md) | Baseline assigned to [590aa31](https://github.com/gasin/tsumego-spec/tree/590aa31ede37116a146bc103d78b4faf6a997eb3). Four Ko coordinates and resource deactivation. |
+| 2.0.0 | [Second edition](book/src/v2/formal-model.md) | First revisit, delay and escape. Resistance precedes both timing terms. |
 
 The baseline commit predates this naming convention. The labels above
 do not imply the existence of Git tags. Until a release is tagged, cite
 both the version and the commit when sharing a result.
+
+## Changes in 2.0.0
+
+* **Repetition** ends the main game at the first revisit. The board,
+  player, ko ban and surviving targets must all match. Board terminals
+  take priority.
+* **Balanced pass loops without a payment** use two auxiliary starts.
+  Only the pass successor clears the ban. The defender start determines
+  the outcome. If the result is Ko, the two delays determine ρ.
+* **Ko scores** compare and serialize as (μp, μk, ρ, βp, βk). A balanced
+  loop with a payment has ρ = 0. In the [carpenter’s square](book/src/v2/examples.md#carpenter),
+  H1 beats J5 on timing and J5 beats pass on resistance.
+* **Scope** includes optimal play. KO-006 and KO-007 still tie at ρ = 5/2
+  despite different options when initiating voluntarily. A losing lap
+  is final even if another move would be available on a later visit.
+
+See the [board comparison](proposals/pass-loop/README.md#changes-to-public-board-examples)
+and [proof coverage](proofs/README.md) for the checked cases and limitations.
 
 ## Compatibility
 
@@ -26,9 +44,17 @@ both the version and the commit when sharing a result.
 * Increment the draft number for a new published revision before a stable
   release. Pin the exact draft when comparing experiments.
 
+## From 2.0.0-draft.2 to 2.0.0
+
+The rules and score order are unchanged. The book and the reference CLI
+now start with v2. The [v2 fixtures](fixtures/v2.json) add a line, the
+optimal set and the reason for termination to each [draft result](proposals/pass-loop/validation/expected.json).
+The manifest names the default entry `current`. Select `baseline` for v1.
+Keep the original version on old results.
+
 ## From 2.0.0-draft.1 to 2.0.0-draft.2
 
-The previous draft at `293473f` used (μp, μk, βp, βk, ρ). Draft.2
+Draft.1 used (μp, μk, βp, βk, ρ). Draft.2
 uses **(μp, μk, ρ, βp, βk)** in both comparisons and the draft JSON
 fixtures. The escape test preserves each individual lap outcome. For a
 fixed terminal history the field permutation suffices. Recompute minimax
@@ -42,7 +68,7 @@ comparison rule independently.
 
 Record `spec_version` alongside the problem, solver revision, options and
 result in new exports. Use the exact rules version as part of a cache key.
-The legacy fixtures and the draft expectation file inherit their versions
+The v1 and v2 fixtures inherit their versions
 from the manifest. An unlabelled external result needs provenance before
 comparison. Reject unknown rules versions when interpreting a score.
 

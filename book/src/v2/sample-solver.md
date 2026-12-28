@@ -1,17 +1,23 @@
 # Sample solver · v2
 
-Run from the draft repository root with Python 3.9 or later.
+Run from the repository root with Python 3.9 or later.
 
 ```sh
-python3 proposals/pass-loop/validate.py BENT-001 KO-001 KO-005
+python3 -m reference KO-005
 ```
 
 ```text
-Tsumego specification 2.0.0-draft.2
-BENT-001 Dead
-KO-001 ['0', '1/2', '0', '0', '1/4']
-KO-005 ['-1/2', '0', '3/2', '-1/4', '0']
-Verified 10 first moves
+Tsumego specification 2.0.0
+KO-005  Ko (-1/2, 0, 3/2, -1/4, 0)
+  line: pass pass
+  ba: Alive
+  da: Ko (0, 1/2, 0, 0, 1/4)
+  db: Ko (0, 1/2, 0, 0, 1/4)
+  pass: Ko (-1/2, 0, 3/2, -1/4, 0)
 ```
 
-Checks ten first moves across bent four, direct ko and ten-thousand-year ko. Scores use **(μp, μk, ρ, βp, βk)**.
+White minimizes the score. Only pass attains the game value. The line ends at the first revisit.
+
+The five entries are **(μp, μk, ρ, βp, βk)**. See [Reading scores](reading-results.md).
+
+For v1, run `python3 -m reference --spec 1.0.0 KO-001`.

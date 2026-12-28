@@ -9,7 +9,7 @@
 
 White passes → Black passes → the initial position recurs.
 
-White can force capture. Black can make White spend a threat.
+In the auxiliary game, only White can use ko threats. White can force capture, but Black can force White to spend a threat.
 
 **Result　Ko. White’s only optimal move is pass.**
 
@@ -22,4 +22,4 @@ White can force capture. Black can make White spend a threat.
 
 [Reading scores](reading-results.md) · [Problem input](problem.md) · [Formal definitions](formal-model.md)
 
-2.0.0-draft.2 · The English text is normative.
+2.0.0 · The English text is normative.

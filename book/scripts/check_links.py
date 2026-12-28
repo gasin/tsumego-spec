@@ -1,0 +1,54 @@
+"""Check local links, fragments and illustrations in the two built editions."""
+
+from html.parser import HTMLParser
+from urllib.parse import unquote, urlsplit
+
+from .build import SITE
+
+
+class Page(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.anchors = set()
+        self.links = []
+        self.article = False
+        self.feed(path.read_text(encoding="utf-8"))
+        self.close()
+
+    def handle_starttag(self, tag, attributes):
+        attrs = dict(attributes)
+        if "id" in attrs:
+            self.anchors.add(attrs["id"])
+        if tag == "main":
+            self.article = True
+        if self.article or "edition" in attrs.get("class", "").split():
+            self.links.extend(attrs[k] for k in ("href", "src") if k in attrs)
+
+    def handle_endtag(self, tag):
+        if tag == "main":
+            self.article = False
+
+
+def main():
+    root = SITE.resolve()
+    pages = {path: Page(path) for path in root.rglob("*.html")}
+    for index in (root / "index.html", root / "ja/index.html"):
+        if index not in pages or "v2/formal-model.html" not in pages[index].links:
+            raise ValueError(f"Missing v2 entry point in {index}")
+    for path, page in pages.items():
+        for ref in page.links:
+            url = urlsplit(ref)
+            if url.scheme or url.netloc:
+                continue
+            target = (path.parent / unquote(url.path)).resolve() if url.path else path
+            if target.is_dir():
+                target = target / "index.html"
+            if not target.is_relative_to(root) or not target.is_file():
+                raise ValueError(f"Broken link in {path}: {ref}")
+            if target in pages and url.fragment and unquote(url.fragment) not in pages[target].anchors:
+                raise ValueError(f"Missing anchor in {path}: {ref}")
+    print(f"Checked local links across {len(pages)} pages")
+
+
+if __name__ == "__main__":
+    main()

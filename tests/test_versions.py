@@ -1,4 +1,4 @@
-"""Keep the default four-field spec and the five-field draft distinguishable."""
+"""Keep the four-field baseline and the five-field default distinguishable."""
 
 import json
 import subprocess
@@ -7,24 +7,26 @@ import unittest
 from fractions import Fraction
 from pathlib import Path
 
+from reference import load_boards, v2
+
 ROOT = Path(__file__).resolve().parents[1]
 VERSIONS = json.loads((ROOT / "versions.json").read_text())
 BASE = VERSIONS["baseline"]
-DRAFT = VERSIONS["draft"]
+CURRENT = VERSIONS["current"]
 
 
 class VersionTests(unittest.TestCase):
     def test_chapters(self):
         for edition in ("src", "ja"):
-            for rules in (BASE, DRAFT):
+            for rules in (BASE, CURRENT):
                 chapter = ROOT / "book" / edition / rules["chapter"]
                 self.assertIn(rules["version"], chapter.read_text(encoding="utf-8"))
-        self.assertNotEqual(BASE["version"].split(".")[0], DRAFT["version"].split(".")[0])
+        self.assertNotEqual(BASE["version"].split(".")[0], CURRENT["version"].split(".")[0])
         self.assertEqual(BASE["ko_fields"], ["mu_p", "mu_k", "beta_p", "beta_k"])
-        self.assertEqual(DRAFT["ko_fields"], ["mu_p", "mu_k", "rho", "beta_p", "beta_k"])
+        self.assertEqual(CURRENT["ko_fields"], ["mu_p", "mu_k", "rho", "beta_p", "beta_k"])
 
-    def test_draft_reading_guide(self):
-        expected = json.loads((ROOT / DRAFT["fixtures"]).read_text())
+    def test_current_reading_guide(self):
+        expected = json.loads((ROOT / CURRENT["fixtures"]).read_text())
         score = ", ".join(expected["KO-005"]["value"]).replace("-", "−")
         for edition in ("src", "ja"):
             with self.subTest(edition=edition):
@@ -32,41 +34,72 @@ class VersionTests(unittest.TestCase):
                 guide = (folder / "reading-results.md").read_text(encoding="utf-8")
                 self.assertIn(f"Ko ({score})", guide)
                 formal = (folder / "formal-model.md").read_text(encoding="utf-8")
-                self.assertIn(DRAFT["version"], formal)
+                self.assertIn(CURRENT["version"], formal)
                 self.assertNotIn(":stream-values", formal)
 
     def test_fixture_versions(self):
-        expected = json.loads((ROOT / DRAFT["fixtures"]).read_text())
+        expected = json.loads((ROOT / CURRENT["fixtures"]).read_text())
         boards = {p.stem: json.loads(p.read_text()) for p in (ROOT / BASE["fixtures"]).glob("*.json")}
         self.assertEqual(boards.keys(), expected.keys())
         for case, f in boards.items():
             with self.subTest(case=case):
-                draft = expected[case]
-                self.assertEqual(draft["moves"].keys(), f["root_values"].keys())
+                current = expected[case]
+                self.assertEqual(current["moves"].keys(), f["root_values"].keys())
                 for v in [f.get("expected_value"), *f["root_values"].values()]:
                     if isinstance(v, list):
                         self.assertEqual(len(v), len(BASE["ko_fields"]))
-                for v in [draft["value"], *draft["moves"].values()]:
+                for v in [current["value"], *current["moves"].values()]:
                     if isinstance(v, list):
-                        self.assertEqual(len(v), len(DRAFT["ko_fields"]))
-                        twice = 2 * Fraction(v[DRAFT["ko_fields"].index("rho")])
+                        self.assertEqual(len(v), len(CURRENT["ko_fields"]))
+                        twice = 2 * Fraction(v[CURRENT["ko_fields"].index("rho")])
                         self.assertGreaterEqual(twice, 0)
                         self.assertEqual(twice.denominator, 1)
                     else:
                         self.assertIn(v, ("Dead", "Alive"))
 
-    def test_draft_order_and_escape(self):
+    def test_current_order_and_escape(self):
         checker = ROOT / "proposals" / "pass-loop" / "verify.py"
         subprocess.run([sys.executable, str(checker), "--smoke"], check=True)
 
-    def test_draft_smoke(self):
-        checker = ROOT / "proposals" / "pass-loop" / "validate.py"
-        output = subprocess.check_output(
-            [sys.executable, str(checker), "BENT-001", "KO-001", "KO-005"], text=True
-        )
+    def test_draft_2_regression(self):
+        snapshot = ROOT / "proposals/pass-loop/validation/expected.json"
+        before = json.loads(snapshot.read_text())
+        after = json.loads((ROOT / CURRENT["fixtures"]).read_text())
+        boards = load_boards()
+        for case, result in before.items():
+            with self.subTest(case=case):
+                self.assertEqual(result, {k: after[case][k] for k in ("value", "moves")})
+                self.assertCountEqual(boards[case]["optimal_moves"], after[case]["optimal_moves"])
+
+    def test_revisit(self):
+        boards = load_boards()
+        bent = boards["BENT-001"]
+        pair = ["pass", "pass"]
+        self.assertEqual(v2.analyze(bent, pair[:1])["reason"], "open")
+        self.assertEqual(v2.analyze(bent, pair)["value"], "Dead")
+        with self.assertRaisesRegex(ValueError, "after terminal"):
+            v2.analyze(bent, pair + ["ab"])
+        escaped = v2.analyze(bent, ["ab"] + pair)
+        self.assertEqual(escaped["first_seen_at"], 1)
+        self.assertEqual(escaped["ruling"], {"kind": "zero", "escaped": True})
+        self.assertEqual(escaped["value"], ["1/2", "0", "0", "1/4", "0"])
+        seki = v2.analyze(boards["SEKI-001"], pair)
+        self.assertEqual(seki["ruling"], {"kind": "infinite"})
+        self.assertEqual(seki["value"], "Alive")
+        ko = v2.analyze(boards["KO-005"], pair)
+        self.assertEqual(ko["ruling"], {"kind": "finite", "attack": 1, "defense": 2})
+        direct = v2.analyze(boards["KO-001"], ["ba", "ca", "ba", "ca"])
+        self.assertEqual(direct["reason"], "repetition")
+        self.assertNotIn("ruling", direct)
+
+    def test_cli(self):
+        cli = [sys.executable, "-m", "reference"]
+        output = subprocess.check_output(cli + ["KO-005"], cwd=ROOT, text=True)
         for edition in ("src", "ja"):
             page = ROOT / "book" / edition / "v2" / "sample-solver.md"
             self.assertIn(output.strip(), page.read_text(encoding="utf-8"))
-        self.assertIn(DRAFT["version"], output)
-        self.assertIn("BENT-001 Dead", output)
-        self.assertIn("KO-005 ['-1/2', '0', '3/2', '-1/4', '0']", output)
+        self.assertIn(CURRENT["version"], output)
+        legacy = subprocess.check_output(
+            cli + ["--spec", BASE["version"], "KO-001"], cwd=ROOT, text=True
+        )
+        self.assertIn("KO-001  Ko (0, 1/2, 0, 1/4)", legacy)

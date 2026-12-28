@@ -1,17 +1,23 @@
 # サンプルソルバ · v2
 
-草案のソース直下で実行する（Python 3.9 以降）。
+リポジトリ直下で実行する（Python 3.9 以降）。
 
 ```sh
-python3 proposals/pass-loop/validate.py BENT-001 KO-001 KO-005
+python3 -m reference KO-005
 ```
 
 ```text
-Tsumego specification 2.0.0-draft.2
-BENT-001 Dead
-KO-001 ['0', '1/2', '0', '0', '1/4']
-KO-005 ['-1/2', '0', '3/2', '-1/4', '0']
-Verified 10 first moves
+Tsumego specification 2.0.0
+KO-005  Ko (-1/2, 0, 3/2, -1/4, 0)
+  line: pass pass
+  ba: Alive
+  da: Ko (0, 1/2, 0, 0, 1/4)
+  db: Ko (0, 1/2, 0, 0, 1/4)
+  pass: Ko (-1/2, 0, 3/2, -1/4, 0)
 ```
 
-曲がり四目・本コウ・万年コウの計 10 手を検算。出力順は **(μp, μk, ρ, βp, βk)**。
+白は評価値を最小にする。最善手はパスのみ。初めて局面を再訪したところで手順が終わる。
+
+数値の順は **(μp, μk, ρ, βp, βk)**。[評価値の読み方](reading-results.md)
+
+初版の例は `python3 -m reference --spec 1.0.0 KO-001` で実行できる。

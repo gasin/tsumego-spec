@@ -1,4 +1,4 @@
-# Semantics of the pass-loop proposal
+# Pass-loop semantics · 2.0.0
 
 The [v2 specification](../../book/src/v2/formal-model.md) defines δ directly.
 The delay is a property of a configuration. The escape test changes
@@ -161,10 +161,11 @@ and a unique root score.
 [Strategy.lean](Strategy.lean) proves that legal main-game policies give a
 unique outcome and both players can guarantee the minimax bound even
 when the opponent uses the entire history.
+[Ruling.lean](Ruling.lean) connects capture and escape to the balanced pass-loop score.
 The [legacy comparison](legacy.md) concerns individual leaf outcomes. See [proof coverage](../../proofs/README.md)
 for the scope of each theorem.
 
-[check.py](check.py) computes F, C, S and the Lₖ sets.
+[The reference graph evaluator](../../reference/arena.py) computes F, C, S and the Lₖ sets.
 [verify.py](verify.py) separately computes U (free capture against
 unrestricted paid defense) and compares the direct
 results to numerical iteration of the old signed ranks. Its short run checks every assignment of
@@ -190,5 +191,5 @@ with fresh counters. Neither column counts changes to main-game solutions.
 
 The numerical ranks agree at all states. [validate.py](validate.py)
 separately checks all 46 legal first moves on the published boards
-against the draft expectations. These checks do not establish that every
+against the v2 fixtures. These checks do not establish that every
 possible interaction of multiple ko matches practical Go judgments.

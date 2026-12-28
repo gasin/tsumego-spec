@@ -2,9 +2,11 @@
 
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
+from urllib.parse import urljoin
 
 from .render_boards import ASSETS, BOOK, render
 
@@ -34,9 +36,25 @@ def link_editions(page, other, lang, label):
     link = f'<a class="edition" href="{href}" lang="{lang}" hreflang="{lang}" rel="alternate">{label}</a>'
     menu = '<div class="right-buttons">'
     html = page.read_text(encoding="utf-8")
-    if page.parent.name == "v2":
-        html = html.replace("<body>", '<body class="draft">')
-        link = '<a class="edition" href="../introduction.html">v1.0</a>' + link
+    root = SITE / "ja" if page.is_relative_to(SITE / "ja") else SITE
+    current = page.parent.name == "v2" or page == root / "index.html"
+    if page == root / "index.html":
+        # mdBook copies the first chapter here, one directory above v2/model.html.
+        before, main = html.split("<main>", 1)
+        article, after = main.split("</main>", 1)
+        article = re.sub(
+            r'((?:src|href)=")(?!#)([^"]+)"',
+            lambda m: m[1] + urljoin("v2/model.html", m[2]) + '"',
+            article,
+        )
+        html = before + "<main>" + article + "</main>" + after
+    if current:
+        html = html.replace("<body>", '<body class="v2">')
+    if page.name != "print.html":
+        target = root / ("introduction.html" if current else "v2/model.html")
+        url = Path(os.path.relpath(target, page.parent)).as_posix()
+        version = "v1" if current else "v2"
+        link = f'<a class="edition" href="{url}">{version}</a>' + link
     if html.count(menu) != 1:
         raise ValueError(f"Missing or ambiguous mdBook menu in {page}")
     page.write_text(html.replace(menu, menu + link), encoding="utf-8")

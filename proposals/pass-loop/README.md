@@ -1,11 +1,12 @@
-# Pass loops and delay · 2.0.0-draft.2
+# Pass loops and delay · 2.0.0
 
 [English specification](../../book/src/v2/model.md) ·
 [日本語](../../book/ja/v2/model.md) ·
 [Versioning](../../VERSIONING.md) · [Lean proofs](../../proofs/README.md)
 
-This directory implements the proposed successor to the four-coordinate
-baseline. The published reference CLI and v1 fixtures retain their rules.
+This directory contains the v2 proofs, design notes and regression checks.
+The [reference implementation](../../reference/v2.py) runs by default
+with `python3 -m reference KO-005`.
 
 ## Rule summary
 
@@ -73,11 +74,11 @@ same μ and β coefficients, but H1 scores 5/2 against 2 for pass.
 BENT-001 remains Dead and SEKI-001 remains Alive. KO-005 scores 3/2.
 KO-006 and KO-007 both score 5/2. The model still misses differences
 that affect a voluntary initiation but do not change optimal waiting.
-It also does not repair the valuation of losing paid loops (golver #13).
-Testing more interacting ko shapes and bounding the cost of auxiliary
-queries are prerequisites for considering adoption.
+A losing paid loop ends at the first revisit. The value of a later
+deviation after replaying that loop lies outside this model
+([Golver #13](https://github.com/gasin/golver/issues/13)).
 
-## Draft validation and migration
+## Validation and migration
 
 Run the independent Python checker from the repository root.
 
@@ -90,9 +91,9 @@ The second command checks all 14 public boards and all 46 legal first
 moves. It enumerates legal positions before evaluating the main game.
 KO-004 alone has 95,006 configurations and may take a few minutes.
 The main search has a limit of five million visits per fixture and raises
-an error on exhaustion. Expected five-coordinate values are isolated in
-[validation/expected.json](validation/expected.json). The published
-fixtures, replay semantics and reference CLI retain the current model.
+an error on exhaustion. The [v2 records](../../fixtures/v2.json) also include an optimal
+line and its terminal ruling. The tests compare values and moves against
+the [draft.2 snapshot](validation/expected.json).
 
 The checker builds the legal graph with the reference board operations,
 computes status and delay by Boolean reachability and runs alpha-beta
@@ -110,7 +111,7 @@ Compared with draft.1, none of the 46 first moves changes value after
 accounting for the field permutation. The carpenter’s square is a separate
 case where the ordering changes. See [the comparison](mixing.md).
 
-| Board | Move | Published (μp, μk, βp, βk) | Draft (μp, μk, ρ, βp, βk) |
+| Board | Move | v1 (μp, μk, βp, βk) | v2 (μp, μk, ρ, βp, βk) |
 | --- | --- | --- | --- |
 | KO-004 | pass | (1/2, 3/2, 1/4, −1/4) | (1/2, 0, 3/2, 1/4, 0) |
 | KO-005 | pass | (−1/2, 1/2, −1/4, 1/4) | (−1/2, 0, 3/2, −1/4, 0) |
@@ -119,20 +120,3 @@ case where the ordering changes. See [the comparison](mixing.md).
 | KO-007 | ad | (1/2, 1/2, 1/4, 1/4) | (1/2, 0, 3/2, 1/4, 0) |
 | KO-007 | pass | (−1/2, 1/2, −1/4, 1/4) | (−1/2, 0, 5/2, −1/4, 0) |
 | KO-008 | ac | (−1/2, 1/2, −1/4, 1/4) | (−1/2, 0, 7/2, −1/4, 0) |
-
-### Before publication
-
-1. Decide whether the remaining tie between KO-006 and KO-007 is acceptable.
-   Keep the separate losing-loop question out of this change.
-2. Check practical search costs separately from the termination proof.
-   Compare complete initial-move results against the reference on small
-   boards. Measure work, time, peak memory and budget failures on harder
-   examples, including costly zero-delay escape tests.
-3. Migrate the reference CLI and replay examples before changing the
-   default version. Regenerate lines ending at a balanced pass lap.
-   BENT-001 is Dead after the first pass pair. Its old line continues.
-4. Coordinate the change to four-field consumers, the new replay reason
-   and the new field order. Measure the web build separately.
-   Golver's opt-in native prototype tracks the measurements in
-   `experiments/rho/README.md`. The original benchmark at `7cdf67e`
-   used the earlier key with ρ last.

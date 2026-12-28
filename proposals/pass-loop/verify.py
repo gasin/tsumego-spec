@@ -1,4 +1,4 @@
-"""Check continuation semantics, zero-delay escape and the draft score order."""
+"""Check continuation semantics, zero-delay escape and the v2 score order."""
 
 import argparse
 import json
@@ -7,9 +7,10 @@ from functools import cache
 from itertools import product
 from math import inf
 
-from check import HERE, analyze_graph, closure, graph
+from check import HERE
+from reference.arena import analyze_graph, closure, graph
 from reference.game import analyze
-from validate import ko_key
+from reference.v2 import ko_key
 
 
 def legacy_ranks(rows):

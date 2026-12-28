@@ -50,3 +50,6 @@ class EditionTests(unittest.TestCase):
                 if path.startswith("examples/"):
                     tuples = r"\([−0-9/]+(?:, [−0-9/]+){3}\)"
                     self.assertEqual(re.findall(tuples, en), re.findall(tuples, ja))
+                if path.startswith("v2/"):
+                    tuples = r"\([−0-9/]+(?:, [−0-9/]+){4}\)"
+                    self.assertEqual(re.findall(tuples, en), re.findall(tuples, ja))
