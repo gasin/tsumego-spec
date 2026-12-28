@@ -147,7 +147,7 @@ D_n&amp;=\sum_{i=1}^n(S_i-\mu), &amp; \beta&amp;=\operatorname{avg}(D)
 
 添字は資源を表す。コウ同士はこの 5 成分を左から辞書式に比較する。
 
-## 8. 補助ゲーム {#8-auxiliary-game}
+## 8. 万年判定に使う補助ゲーム {#8-auxiliary-game}
 
 ### 二つの開始局面
 
@@ -215,7 +215,9 @@ W_N&amp;=\operatorname{Win}(\Pi^D_N) &amp;
 
 ## 10. 裁定と抵抗力 {#10-adjudication}
 
-第8節の組 <span class="math-inline">&#92;(a,d&#92;)</span> に対し、守り番 <span class="math-inline">&#92;(d&#92;)</span> で裁定を決める。補助ゲームの着手は主ゲームの資源列に加えない。
+第8節の組 <span class="math-inline">&#92;(a,d&#92;)</span> に対し、<span class="math-inline">&#92;(&#92;delta(a)&#92;)</span> を**攻め番δ**、<span class="math-inline">&#92;(&#92;delta(d)&#92;)</span> を**守り番δ**と呼ぶ。
+
+**万年判定** <span class="math-inline">&#92;(&#92;mathcal R&#95;s(a,d)&#92;)</span> は守り番 <span class="math-inline">&#92;(d&#92;)</span> で生き・死に・コウを決める。補助ゲームの着手は主ゲームの資源列に加えない。
 
 <div class="math-display">
 \[

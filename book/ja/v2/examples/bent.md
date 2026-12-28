@@ -15,7 +15,9 @@
 
 黒がすぐ `ab` に打つとコウになる。パスで待てば、白もパスしたときの裁定は死に。
 
-## 補助ゲーム
+<a id="補助ゲーム"></a>
+
+## 万年判定
 
 黒はコウ材なしで取れる。下図は捕獲までの一例。⑤の後、白は `aa` をコウ材なしでは取り返せない。
 
@@ -29,7 +31,7 @@
 <figure class="board"><img src="../../../src/assets/aux-BENT-001-7.svg" alt="⑦ 黒 ca・捕獲"><figcaption>⑦ 黒 ca・捕獲</figcaption></figure>
 </div>
 
-両手番とも δ = 0。では、**白だけ**がコウ材を使えるとき、黒は白のコウ材が尽きるまで待てるだろうか。
+**攻め番δ = 守り番δ = 0**。では、**白だけ**がコウ材を使えるとき、黒は白のコウ材が尽きるまで待てるだろうか。
 
 <div class="boards">
 <figure class="board"><img src="../../../src/assets/BENT-001.svg" alt="初期局面　黒は待てる → 死に"><figcaption>初期局面　黒は待てる → 死に</figcaption></figure>

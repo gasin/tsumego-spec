@@ -12,7 +12,7 @@
 
 第5節より、着手直前の局面はすべて異なる。従ってゲーム木は有限で、各選択点には合法手がある。終端からの後退帰納法で評価値が一意に定まる。各選択点でその値を達成する手を選ぶと、次の保証が得られる。
 
-主ゲームの状態 <span class="math-inline">&#92;(s&#92;)</span> から純粋戦略 <span class="math-inline">&#92;(&#92;sigma&#95;A&#92;)</span> と <span class="math-inline">&#92;(&#92;sigma&#95;D&#92;)</span> に従ったときの評価を <span class="math-inline">&#92;(U&#95;s&#92;)</span> とする。各戦略はそれまでの全着手履歴を参照できる。補助ゲームの裁定は主ゲームの終端評価に含める。最適戦略 <span class="math-inline">&#92;(&#92;sigma&#95;A^&#42;&#92;)</span> と <span class="math-inline">&#92;(&#92;sigma&#95;D^&#42;&#92;)</span> が存在し、相手がどの合法な戦略を選んでも、攻めは評価を <span class="math-inline">&#92;(V(s)&#92;)</span> 以下に、守りは <span class="math-inline">&#92;(V(s)&#92;)</span> 以上にできる。
+主ゲームの状態 <span class="math-inline">&#92;(s&#92;)</span> から純粋戦略 <span class="math-inline">&#92;(&#92;sigma&#95;A&#92;)</span> と <span class="math-inline">&#92;(&#92;sigma&#95;D&#92;)</span> に従ったときの評価を <span class="math-inline">&#92;(U&#95;s&#92;)</span> とする。各戦略はそれまでの全着手履歴を参照できる。万年判定の結果は主ゲームの終端評価に含める。最適戦略 <span class="math-inline">&#92;(&#92;sigma&#95;A^&#42;&#92;)</span> と <span class="math-inline">&#92;(&#92;sigma&#95;D^&#42;&#92;)</span> が存在し、相手がどの合法な戦略を選んでも、攻めは評価を <span class="math-inline">&#92;(V(s)&#92;)</span> 以下に、守りは <span class="math-inline">&#92;(V(s)&#92;)</span> 以上にできる。
 
 <div class="math-display">
 \[
@@ -62,7 +62,7 @@ U_s(\sigma_A^*,\sigma_D)\le U_s(\sigma_A^*,\sigma_D^*)=V(s)\le U_s(\sigma_A,\sig
 
 [隅の曲がり四目](examples/bent.md)では、白がパスを続ける間、黒も待てる。期限が切れたら黒から仕掛ければよい。白がいつまでもコウ材を使える場合には、この保証はない。
 
-## 二つの遅延評価の順序 {#delay-order}
+## 攻め番δと守り番δの大小関係 {#delay-order}
 
 <span class="math-inline">&#92;(c=a&#92;)</span> なら攻めは守りのパス数を増やさずに <span class="math-inline">&#92;(d&#92;)</span> へ移れる。<span class="math-inline">&#92;(c=d&#92;)</span> なら守りのパスで <span class="math-inline">&#92;(a&#92;)</span> に移る変化にも攻めは対応する必要がある。従って、
 
