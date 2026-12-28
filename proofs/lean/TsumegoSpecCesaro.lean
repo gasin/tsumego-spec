@@ -256,10 +256,24 @@ private theorem centered_double_sum (x : Nat → Rat) (mu : Rat) (n : Nat) :
 private theorem divOne (a : Rat) : a / 1 = a := by
   rw [Rat.div_def, show (1 : Rat)⁻¹ = 1 by decide +kernel, Rat.mul_one]
 
+-- A finite word has a single zero for its repeating tail.
+def Trace.window : Trace → Nat × Nat
+  | .finite u => (u.length, 1)
+  | .periodic u v _ _ => (u.length, v.length)
+
+def windowMean (x : Nat → Rat) (m p : Nat) : Rat :=
+  (prefixSum x (m+p) - prefixSum x m) / (p : Rat)
+
+/-- Both running sums include the stem. Only their averages use the window. -/
+structure OnePeriod (t : Trace) (m p : Nat) : Prop where
+  positive : 0 < p
+  balance : PeriodicFrom (partialSums t.stream) m p
+  centered : PeriodicFrom (centeredSums t.stream t.coeffs.1) m p
+  mean : windowMean (partialSums t.stream) m p = t.coeffs.1
+  bias : windowMean (centeredSums t.stream t.coeffs.1) m p = t.coeffs.2
+
 private theorem closed_of_finite (u : Word) :
-    Cesaro (partialSums (.finite u : Trace).stream) (.finite u : Trace).coeffs.1 ∧
-    Cesaro (centeredSums (.finite u : Trace).stream (.finite u : Trace).coeffs.1)
-      (.finite u : Trace).coeffs.2 := by
+    OnePeriod (.finite u) u.length 1 := by
   let x := (.finite u : Trace).stream
   let m := u.length
   have zeros : ∀ i ≥ m, x i = 0 := by
@@ -277,8 +291,6 @@ private theorem closed_of_finite (u : Word) :
     change prefixSum (partialSums x) m + prefixSum x (m+1) - prefixSum (partialSums x) m = _
     rw [same]
     grind [st.sum]
-  have mean : Cesaro (partialSums x) (mu : Rat) := by
-    simpa [hmu, divOne] using eventually_periodic_cesaro (by decide : 0 < (1 : Nat)) ps
   have centeredPer : PeriodicFrom (fun i => partialSums x i - mu) m 1 :=
     fun i hi => by simpa only using congrArg (fun v : Rat => v - (mu : Rat)) (ps i hi)
   have zero : prefixSum (fun i => partialSums x i - (mu : Rat)) (m+1) =
@@ -297,16 +309,16 @@ private theorem closed_of_finite (u : Word) :
       rw [zero, centered_prefix]
     rw [now, st.area, st.index]
     grind
-  refine ⟨mean,?_⟩
-  have bias := eventually_periodic_cesaro (by decide : 0 < (1 : Nat)) pb
-  change Cesaro (centeredSums x mu) ((prefixSum (centeredSums x mu) (m+1) - prefixSum (centeredSums x mu) m) / (1 : Rat)) at bias
-  rw [hb] at bias
-  simpa [Trace.coeffs, divOne, x, mu] using bias
+  refine ⟨by decide, ps, pb, ?_, ?_⟩
+  · unfold windowMean
+    rw [hmu]
+    exact divOne (mu : Rat)
+  · change (prefixSum (centeredSums x mu) (m+1) - prefixSum (centeredSums x mu) m) / (1 : Rat) = _
+    rw [hb]
+    exact divOne ((.finite u : Trace).coeffs.2)
 
 private theorem closed_of_periodic (u v : Word) (ne : v ≠ []) (balance : v.total = 0) :
-    let t := Trace.periodic u v ne balance
-    Cesaro (partialSums t.stream) t.coeffs.1 ∧
-    Cesaro (centeredSums t.stream t.coeffs.1) t.coeffs.2 := by
+    OnePeriod (.periodic u v ne balance) u.length v.length := by
   let t := Trace.periodic u v ne balance
   let x := t.stream
   let m := u.length
@@ -346,27 +358,29 @@ private theorem closed_of_periodic (u v : Word) (ne : v ≠ []) (balance : v.tot
     rw [Rat.div_def] at avg
     grind
   have pcs := periodic_partials cen zeros
-  have mc : Cesaro (partialSums x) mu := by
-    rw [← avg]
-    exact eventually_periodic_cesaro hp ps
-  have bc := eventually_periodic_cesaro hp pcs
-  change Cesaro (centeredSums x mu)
-    ((prefixSum (centeredSums x mu) (m+p)-prefixSum (centeredSums x mu) m)/(p : Rat)) at bc
   have cb : (prefixSum (centeredSums x mu) (m+p)-prefixSum (centeredSums x mu) m)/(p : Rat) =
       ((b.b - a.b : Int) : Rat)/(p : Rat) - mu*((a.n : Rat) + ((p : Rat)+1)/2) := by
     simp only [centered_double_sum,← hb.volume,← ha.volume,ha.index,Rat.intCast_sub,triangle,Rat.natCast_add,Rat.div_def]
     have half : (2 : Rat)*(2 : Rat)⁻¹=1 := Rat.mul_inv_cancel _ (by decide)
     grind
-  rw [cb] at bc
-  exact ⟨mc,bc⟩
+  exact ⟨hp, ps, pcs, avg, cb⟩
+
+/-- The same one-period calculation works for both forms of resource stream. -/
+theorem coeffs_one_period (t : Trace) : OnePeriod t t.window.1 t.window.2 := by
+  cases t with
+  | finite u => exact closed_of_finite u
+  | periodic u v ne balance => exact closed_of_periodic u v ne balance
 
 /-- Both rational coefficients compute exactly the two limits in the specification. -/
 theorem coeffs_cesaro (t : Trace) :
     Cesaro (partialSums t.stream) t.coeffs.1 ∧
     Cesaro (centeredSums t.stream t.coeffs.1) t.coeffs.2 := by
-  cases t with
-  | finite u => exact closed_of_finite u
-  | periodic u v ne balance => exact closed_of_periodic u v ne balance
+  have h := coeffs_one_period t
+  constructor
+  · rw [← h.mean]
+    exact eventually_periodic_cesaro h.positive h.balance
+  · rw [← h.bias]
+    exact eventually_periodic_cesaro h.positive h.centered
 
 /-- Changing the finite stem or period leaves the value unchanged whenever the
 infinite stream of events is the same. -/

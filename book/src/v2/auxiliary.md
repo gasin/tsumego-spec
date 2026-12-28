@@ -17,21 +17,15 @@ Clear the ban only on the pass successor. Start both histories empty. The pairin
 
 ## Delay δ
 
-**Only the attacker** may pay. Passes are legal. Play continues through revisits.
+**Only A** may pay. A first payment before D has passed k times permits all later payments. Capture without payment also counts. Play continues through revisits.
 
-| Outcome of a line | Cost g |
-| --- | ---: |
-| Capture without payment | 0 |
-| Capture with payment | 1 + defender passes before the first payment |
-| Alive or infinite play | +∞ |
+The delay δ is the smallest k for which A can force capture against every reply.
 
-The value from x is δ(x). The attacker minimizes g and the defender maximizes it.
-
-<div class="math-display">
-\[
-\delta(x)=\min_{\sigma_A}\sup_{\sigma_D} g(\lambda_x^{\Pi_A}(\sigma_A,\sigma_D))
-\]
-</div>
+| δ | Meaning |
+| --- | --- |
+| 0 | A can capture without paying |
+| 1 | When payment is needed, A can pay before D’s first pass |
+| +∞ | No k suffices |
 
 <a id="mannen"></a>
 
@@ -55,15 +49,19 @@ Ring for the last move, K for the ko ban. White pays at ③.
 
 Pass ④ comes too late to count. [Compare the other replies](examples/mannen.md).
 
+## Guaranteed capture (Kill) {#kill}
+
+Now **only D** may pay during the first N plies. Count both players’ moves, including passes. Kill holds if A can force capture for every finite N. Capture can occur after expiry.
+
+In [bent four](examples/bent.md), A can wait to initiate until access expires.
+
 ## Ruling at the defender start d
 
 | δ(d) | Ruling |
 | --- | --- |
 | +∞ | Alive |
 | Positive and finite | Ko |
-| 0 | Ko if D can force escape, Dead otherwise |
-
-**Escape test**　Now only the defender may pay. The defender must force a visit to δ ≠ 0 in finite time. Each position keeps its original δ.
+| 0 | Dead if Kill(d) holds, Ko otherwise |
 
 ## Resistance ρ for ko
 

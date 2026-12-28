@@ -35,8 +35,9 @@
 | Resource stream | The ordered changes to the pass or threat balance. Positive changes favor D. |
 | Mean μ | Long-run average of the running balance after each event for that resource. |
 | Auxiliary game | The test used for a balanced lap containing passes and no payments. |
-| Delay δ | Smallest [cost bound](auxiliary.md#delay) under which A can force capture when only A can pay. |
-| Escape | Reaching a configuration with nonzero δ when only D can pay. |
+| Delay δ | Least [first-payment threshold](auxiliary.md#delay) allowing A to force capture, or +∞ if none exists. |
+| Guaranteed capture (Kill) | A can force capture without paying for every [finite period of D access](auxiliary.md#kill). |
+| Escape | Reaching nonzero delay when only D may pay. Used to [decide Kill](calculation.md#escape). |
 | Resistance ρ | Mean of the two starting delays for an auxiliary ko. Zero for a ko from a lap with payments. |
 | Correction β | First-order measure of how the running balance deviates from its mean over time. |
 | Game value and optimal moves | The outcome under optimal play and the legal moves that attain it. |

@@ -21,9 +21,9 @@ Restoring the arrangement before the last move costs one threat. Passing clears 
 | --- | --- |
 | Main game | Both |
 | [Delay](auxiliary.md#delay) | Attacker only |
-| Escape | Defender only |
+| [Kill](auxiliary.md#kill) | D only, during the first N plies |
 
-Payments have no numerical limit.
+The auxiliary conditions specify when payments are permitted.
 
 ## Board termination
 

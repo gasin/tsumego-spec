@@ -1,10 +1,25 @@
 # Finite evaluation
 
-This procedure evaluates the auxiliary game in [sections 8–10 of the formal definitions](formal-model.md#8-auxiliary-game). Establish capture first, then compute delays or test escape as needed. See [mathematical properties](properties.md) for the correspondence between strategies and finite proofs.
+Both winning regions in [section 9](formal-model.md#9-delay) start with capture without payments.
 
-## Computing the regions
+<div class="math-display">
+\[
+\underbrace{\cdots\subseteq W_2\subseteq W_1}_{N}
+\subseteq\boxed{W_0=L_0}\subseteq
+\underbrace{L_1\subseteq L_2\subseteq\cdots}_{k}
+\]
+</div>
 
-Take a finite set <span class="math-inline">&#92;(Y&#92;subseteq&#92;mathcal C&#92;)</span> containing both starts and every legal successor of each of its nonterminal configurations, including paid moves. Write <span class="math-inline">&#92;(n=|Y|&#92;)</span>. In this section restrict <span class="math-inline">&#92;(F,C,S,L&#95;k&#92;)</span> and all complements to <span class="math-inline">&#92;(Y&#92;)</span>. Every play from <span class="math-inline">&#92;(Y&#92;)</span> remains inside it, so the restriction preserves these answers. For a move set <span class="math-inline">&#92;(U(c)&#92;)</span> and an edge predicate <span class="math-inline">&#92;(E(c,m)&#92;)</span> define
+| Parameter increased | Effect | Result |
+| --- | --- | --- |
+| Plies of D access, N | Shrinks | Kill holds for survivors |
+| Threshold for A’s first payment, k | Grows | First entry gives δ |
+
+## One step backwards
+
+Choose a finite set <span class="math-inline">&#92;(Y&#92;)</span> containing both starts and closed under every legal successor of a nonterminal, including paid moves. All sets below are relative to <span class="math-inline">&#92;(Y&#92;)</span>.
+
+Given the permitted moves <span class="math-inline">&#92;(U(c)&#92;)</span> and a success condition <span class="math-inline">&#92;(E(c,m)&#92;)</span>, take the configurations where A can ensure success.
 
 <div class="math-display">
 \[
@@ -18,40 +33,95 @@ c\in\operatorname{Pre}(U,E)\iff
 \]
 </div>
 
-Use the permission sets of section 8 and write <span class="math-inline">&#92;(E&#95;Z(c,m)&#92;)</span> for <span class="math-inline">&#92;(&#92;tau(c,m)&#92;in Z&#92;)</span>. Compute a least fixed point <span class="math-inline">&#92;(&#92;operatorname{lfp}&#95;Z&#92;)</span> by iterating from the empty set until stable. Each iteration admits exactly the proofs available with one more level. Starting from Dead, A needs one successful choice and D must have only successful replies.
+Write <span class="math-inline">&#92;(U&#95;0&#92;)</span> for moves without payments, <span class="math-inline">&#92;(U&#95;A&#92;)</span> for moves when only A may pay, and <span class="math-inline">&#92;(U&#95;D&#92;)</span> when only D may pay. Abbreviate the successor test by
+
+<div class="math-display">
+\[
+E_Z(c,m)\iff \tau(c,m)\in Z,\qquad
+\operatorname{Pre}_i(Z)=\operatorname{Pre}(U_i,E_Z)
+\]
+</div>
+
+## Starting set and attainable captures
+
+Write <span class="math-inline">&#92;(&#92;operatorname{lfp}&#92;)</span> for iteration from the empty set until equality. Dead enters first. Each round adds one level of play, eventually covering every [finite capture proof](properties.md).
 
 <div class="math-display">
 \[
 \begin{aligned}
-F&amp;=\operatorname{lfp}_Z\operatorname{Pre}(U_0,E_Z)\\
-C&amp;=\operatorname{lfp}_Z\operatorname{Pre}(U_A,E_Z)\\
-S&amp;=\operatorname{gfp}_Z\bigl(F\cap\operatorname{Pre}(U_D,E_Z)\bigr)
+W_0=L_0&amp;=\operatorname{lfp}_Z\operatorname{Pre}_0(Z)\\
+C&amp;=\operatorname{lfp}_Z\operatorname{Pre}_A(Z)
 \end{aligned}
 \]
 </div>
 
-Capture needs a finite proof ending at Dead. For safety, retain Dead and compute the greatest fixed point by starting with <span class="math-inline">&#92;(F&#92;)</span> and removing configurations where A cannot stay in the set against every D reply. The complement grows by finite escape proofs. At most <span class="math-inline">&#92;(&#124;F&#124;&#92;)</span> strict removals are possible. A cycle inside the set can prevent escape even if it never reaches Dead.
+In <span class="math-inline">&#92;(C&#92;)</span>, A can force capture when only A may pay, with unrestricted access from the start. Use this set after the first payment.
 
-Since <span class="math-inline">&#92;(S&#92;subseteq F&#92;)</span>, only <span class="math-inline">&#92;(&#92;delta(d)=0&#92;)</span> requires an escape test from <span class="math-inline">&#92;(d&#92;)</span>. Then <span class="math-inline">&#92;(&#92;delta(a)=0&#92;)</span> by section 9, so there is no need to run a separate delay test from <span class="math-inline">&#92;(a&#92;)</span>.
+## Extending D’s access {#expiry-test}
 
-For <span class="math-inline">&#92;(k&#92;ge1&#92;)</span> and <span class="math-inline">&#92;(y=&#92;tau(c,m)&#92;)</span> use the following edge predicate. The first payment removes the remaining delay constraint. A defender pass consumes one unit of the threshold. Other moves use the current fixed point iteration.
+With <span class="math-inline">&#92;(N+1&#92;)</span> plies left, take one step allowing only D to pay. This leaves <span class="math-inline">&#92;(N&#92;)</span> plies.
+
+<div class="math-display">
+\[
+W_{N+1}=\operatorname{Pre}_D(W_N)
+\]
+</div>
+
+Extra replies give <span class="math-inline">&#92;(W&#95;1&#92;subseteq W&#95;0&#92;)</span>. Monotonicity of Pre preserves this inclusion at every step. Equality persists, and there are at most <span class="math-inline">&#92;(&#124;W&#95;0&#124;&#92;)</span> strict decreases. Hence
+
+<div class="math-display">
+\[
+\operatorname{Kill}(x)\iff x\in\bigcap_{N\ge0}W_N
+\iff x\in W_{|W_0|}
+\]
+</div>
+
+The limit is the largest region A can keep inside <span class="math-inline">&#92;(W&#95;0&#92;)</span>. If <span class="math-inline">&#92;(Z&#92;subseteq W&#95;0&#92;)</span> and <span class="math-inline">&#92;(Z&#92;subseteq&#92;operatorname{Pre}&#95;D(Z)&#92;)</span>, induction gives <span class="math-inline">&#92;(Z&#92;subseteq W&#95;N&#92;)</span> for all <span class="math-inline">&#92;(N&#92;)</span>. The limit itself satisfies both conditions.
+
+## Allowing a later first payment by A {#delay-test}
+
+Put <span class="math-inline">&#92;(y=&#92;tau(c,m)&#92;)</span>. After the first payment, only capture matters. A D pass lowers the remaining threshold by one. All other moves leave it unchanged.
 
 <div class="math-display">
 \[
 \begin{aligned}
-E_{k,Z}(c,m)&amp;\iff\begin{cases}
+E_{k+1,Z}(c,m)&amp;\iff\begin{cases}
 y\in C&amp;\operatorname{pay}(c,m)\\
-y\in L_{k-1}&amp;t(c)=D,\ m=\mathrm{Pass}\\
+y\in L_k&amp;t(c)=D,\ m=\mathrm{Pass}\\
 y\in Z&amp;\text{otherwise}
 \end{cases}\\
-L_0&amp;=F,\qquad L_k=\operatorname{lfp}_Z\operatorname{Pre}(U_A,E_{k,Z})
+L_{k+1}&amp;=\operatorname{lfp}_Z\operatorname{Pre}(U_A,E_{k+1,Z})
 \end{aligned}
 \]
 </div>
 
-In <span class="math-inline">&#92;(C&#92;)</span> the first iteration that admits a configuration supplies a strictly decreasing rank along a forced capture. Capture therefore takes at most <span class="math-inline">&#92;(n&#92;)</span> moves. A first payment, if needed, follows fewer than <span class="math-inline">&#92;(n&#92;)</span> defender passes, so <span class="math-inline">&#92;(L&#95;n=C&#92;)</span>. This bounds the search for <span class="math-inline">&#92;(&#92;delta&#92;)</span> even when the graph contains cycles.
+Each <span class="math-inline">&#92;(L&#95;k&#92;)</span> lies in <span class="math-inline">&#92;(C&#92;)</span>. Conversely, in <span class="math-inline">&#92;(C&#92;)</span> A can decrease the entry rank at every move and force capture in bounded time. This bounds D’s passes before the first payment, so some <span class="math-inline">&#92;(L&#95;k&#92;)</span> suffices.
 
-Outside <span class="math-inline">&#92;(C&#92;)</span>, return <span class="math-inline">&#92;(+&#92;infty&#92;)</span> immediately. Inside <span class="math-inline">&#92;(C&#92;)</span>, the first <span class="math-inline">&#92;(k&#92;)</span> with <span class="math-inline">&#92;(x&#92;in L&#95;k&#92;)</span> gives <span class="math-inline">&#92;(&#92;delta(x)&#92;)</span>. The bound <span class="math-inline">&#92;(n&#92;)</span> concerns a strategy chosen by decreasing rank. Other winning strategies may take longer.
+The next set depends only on its predecessor and the fixed set <span class="math-inline">&#92;(C&#92;)</span>. If <span class="math-inline">&#92;(L&#95;k=L&#95;{k+1}&#92;)</span>, equality persists and this set must equal <span class="math-inline">&#92;(C&#92;)</span>. There are at most <span class="math-inline">&#92;(&#124;C&#92;setminus L&#95;0&#124;&#92;)</span> strict increases.
+
+<div class="math-display">
+\[
+C=\bigcup_{k\ge0}L_k=L_{|C\setminus L_0|},\qquad
+x\notin C\iff\delta(x)=+\infty
+\]
+</div>
+
+In both directions the stopping criterion is **equality of the entire sets**. Membership of a single configuration can stay unchanged for several steps.
+
+## Computing μ and β over one period {#period}
+
+Let <span class="math-inline">&#92;(m&#92;)</span> be the prefix length and <span class="math-inline">&#92;(&#92;ell&#92;)</span> the period length. For a finite stream append repeating zeros and take <span class="math-inline">&#92;(&#92;ell=1&#92;)</span>. Accumulate <span class="math-inline">&#92;(S&#95;i,D&#95;i&#92;)</span> from the beginning of the prefix as in [section 7](formal-model.md#7-resource-valuation).
+
+<div class="math-display">
+\[
+\mu=\frac1\ell\sum_{i=m+1}^{m+\ell}S_i,\qquad
+\beta=\frac1\ell\sum_{i=m+1}^{m+\ell}D_i
+\]
+</div>
+
+The net change over a period is zero, so <span class="math-inline">&#92;(S&#95;i&#92;)</span> repeats. Subtracting its mean gives a period sum of zero for <span class="math-inline">&#92;(S&#95;i-&#92;mu&#92;)</span>, so <span class="math-inline">&#92;(D&#95;i&#92;)</span> repeats as well. Both long-run averages equal the corresponding one-period means.
+
+{{#include ../spec/formal-model.md:closed-forms}}
 
 <a id="appendix-a"></a>
 
@@ -77,28 +147,10 @@ y\in L_k &amp; \text{otherwise}
 \]
 </div>
 
-## Appendix B. Partial search and certificates
+## Appendix B. Partial search and certificates {#escape}
 
-To prove infinite delay when only A may pay, exhibit a set containing the query and excluding Dead. At each nonterminal A position every permitted successor must remain inside. At each nonterminal D position one such successor suffices. Positions outside the set need not be enumerated.
+**Infinite delay.** With only A allowed to pay, exhibit a set containing the query and excluding Dead. At nonterminals every A move must stay inside, and D must have at least one move staying inside.
 
-At zero delay, only D may pay in the escape test. One move into S at an A position or all replies into S at a D position suffice to prove membership in S. A solver can reuse this fact during a free capture proof if it also covers all paid defensive replies.
+**Zero delay.** Only this case requires a Kill test. Equivalently, let only D pay and ask if D can force a visit outside <span class="math-inline">&#92;(W&#95;0&#92;)</span> in finite time. This is the escape test. The configurations removed by round N are precisely those in <span class="math-inline">&#92;(W&#95;0&#92;)</span> where D can force escape within N plies.
 
-To certify a cycle in S, independently check that every position of the proposed invariant belongs to F. Neither a revisit nor exhaustion of a search budget establishes either conclusion.
-
-## Appendix C. Expiry and the fixed point {#expiry-test}
-
-Let <span class="math-inline">&#92;(W&#95;N&#92;)</span> be the winning region for A when the deadline N is announced. Once access expires neither side may pay. With at least one ply left, take one step allowing only D to pay.
-
-<div class="math-display">
-\[
-\begin{aligned}
-W_0 &amp;= F\\
-W_{N+1} &amp;= \operatorname{Pre}(U_D,E_{W_N})\\
-S &amp;= \bigcap_{N\ge 0} W_N = W_{|F|}
-\end{aligned}
-\]
-</div>
-
-The extra defensive replies give W₁ ⊆ F. By monotonicity of Pre the sequence is decreasing. At most |F| steps strictly shrink the set. Equality of two successive sets persists. The limit is the largest subset of F in which A can keep play, namely S.
-
-In S, A has a move staying in S and every D reply stays in S. At expiry play is therefore in F. From then on, decreasing the entry rank in F forces capture. This gives [one strategy for all deadlines](properties.md#expiry). Conversely, outside S even announcing a deadline of |F| plies cannot give A a forced win.
+A cyclic certificate for Kill must show both that A can keep play inside the set and that every member belongs to <span class="math-inline">&#92;(W&#95;0&#92;)</span>. A revisit or budget exhaustion alone proves neither.

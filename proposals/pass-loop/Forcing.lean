@@ -256,23 +256,17 @@ theorem escape_iff (x : α) :
   rw [forced_iff _ b]
   exact ⟨fun ⟨t,h⟩ => reach_least _ t x h,fun h => ⟨_, (escape_bound p e).symm ▸ h⟩⟩
 
--- Keep the actual count, without assuming a bound on passes. A first
--- payment above the threshold loses immediately. Otherwise the only
--- remaining objective is finite capture, with A still allowed to pay.
+-- L_k permits the first payment exactly while D has passed fewer than
+-- k times. Free capture remains possible even after the window closes.
 inductive Monitor (α : Type) where
   | before (spent : Nat) (x : α)
   | after (x : α)
-  | failed
 open Monitor
-
-def paid (k spent : Nat) (x : α) : Monitor α :=
-  if spent + 1 ≤ k then after x else failed
 
 def image (f : α → Monitor α) (r : Region α) : Region (Monitor α) :=
   fun u => ∃ y, r y ∧ f y = u
 
 def test (k : Nat) : Monitor α → Node (Monitor α)
-  | failed => .alive
   | after x =>
     match arena p true x with
     | .dead => .dead
@@ -284,7 +278,7 @@ def test (k : Nat) : Monitor α → Node (Monitor α)
     | .dead => .dead
     | .alive => .alive
     | .attack y f r => .attack fun u =>
-        u = before s y ∨ image (before s) f u ∨ image (paid k s) r u
+        u = before s y ∨ image (before s) f u ∨ (s < k ∧ image after r u)
     | .defend y f _ => .defend (fun u =>
         u = before (s+1) y ∨ image (before s) f u) (fun _ => False)
 
@@ -293,7 +287,6 @@ theorem finite_choices (k : Nat) : Branching (test p k) := by
   refine ⟨?_,?_⟩
   · intro u
     cases u with
-    | failed => exact ⟨_,rfl⟩
     | after x =>
       unfold edge
       simp only [test, arena]
@@ -305,14 +298,13 @@ theorem finite_choices (k : Nat) : Branching (test p k) := by
   · intro u
     have all := e.covers
     cases u with
-    | failed => exact ⟨[failed], by simp [edge,test]⟩
     | after x =>
       refine ⟨e.xs.map after, ?_⟩
       unfold edge
       simp only [test, arena]
       cases p x <;> simp [image, all] <;> grind
     | before s x =>
-      refine ⟨e.xs.map (before s) ++ e.xs.map (before (s+1)) ++ e.xs.map (paid k s), ?_⟩
+      refine ⟨e.xs.map (before s) ++ e.xs.map (before (s+1)) ++ e.xs.map after, ?_⟩
       unfold edge
       simp only [test]
       cases p x <;> simp [image, all] <;> grind
@@ -330,14 +322,9 @@ theorem counted (k t s : Nat) (x : α) :
   induction t generalizing x s with
   | zero => rfl
   | succ t ih =>
-    have pay (y : α) : reach (test p k) false t (paid k s y) ↔
-        s + 1 ≤ k ∧ reach (arena p true) false t y := by
-      unfold paid
-      split
-      · rename_i h; simp [h, after_iff]
-      · rename_i h; cases t <;> simp [reach, pre, test, h]
     simp only [reach, pre, test, history, step]
-    cases p x <;> simp [image, ih] <;> grind
+    have paid_step := after_iff p k t
+    cases p x <;> simp [image, ih, Nat.lt_iff_add_one_le] <;> grind
 
 theorem delay_iff (k : Nat) (x : α) :
     Forced (test p k) (before 0 x) ↔ ∃ d, delta p e x = some d ∧ d ≤ k := by

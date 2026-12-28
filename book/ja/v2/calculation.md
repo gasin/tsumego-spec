@@ -1,10 +1,25 @@
 # 有限回での計算
 
-[形式的な定義の第8〜10節](formal-model.md#8-auxiliary-game)で定めた補助ゲームの計算方法を示す。まず捕獲できるかを調べ、必要な場合だけ遅延評価や脱出を調べる。戦略を有限の証明木で扱える理由は[仕様が保証すること](properties.md)を参照。
+[第9節](formal-model.md#9-delay)の二つの勝ち集合は、コウ材なしの捕獲から出発する。
 
-## 有限グラフ上での計算
+<div class="math-display">
+\[
+\underbrace{\cdots\subseteq W_2\subseteq W_1}_{N}
+\subseteq\boxed{W_0=L_0}\subseteq
+\underbrace{L_1\subseteq L_2\subseteq\cdots}_{k}
+\]
+</div>
 
-両開始局面を含む有限集合 <span class="math-inline">&#92;(Y&#92;subseteq&#92;mathcal C&#92;)</span> を取る。<span class="math-inline">&#92;(Y&#92;)</span> の各非終端局面からの合法手の遷移先を、コウ材を使う手も含めてすべて <span class="math-inline">&#92;(Y&#92;)</span> に含める。<span class="math-inline">&#92;(n=|Y|&#92;)</span> とし、本節の <span class="math-inline">&#92;(F,C,S,L&#95;k&#92;)</span> と補集合はすべて <span class="math-inline">&#92;(Y&#92;)</span> 上で考える。<span class="math-inline">&#92;(Y&#92;)</span> から始まるどの対局も <span class="math-inline">&#92;(Y&#92;)</span> 内にとどまるため、制限しても判定は変わらない。合法手集合 <span class="math-inline">&#92;(U(c)&#92;)</span> と各手の成功条件 <span class="math-inline">&#92;(E(c,m)&#92;)</span> に対して次を定める。
+| 変える条件 | 集合の変化 | 読み取る値 |
+| --- | --- | --- |
+| 守りがコウ材を使える手数 N | 縮小 | 最後まで残れば Kill |
+| 攻めの初回使用を許す閾値 k | 拡大 | 初めて入る k が δ |
+
+## 一手の逆算
+
+両開始局面を含む有限な局面集合 <span class="math-inline">&#92;(Y&#92;)</span> を取る。非終端からはコウ材を使う手も含め、全合法手の遷移先を <span class="math-inline">&#92;(Y&#92;)</span> に含める。以下の集合はすべて <span class="math-inline">&#92;(Y&#92;)</span> 上で考える。
+
+合法手集合 <span class="math-inline">&#92;(U(c)&#92;)</span> と着手の成功条件 <span class="math-inline">&#92;(E(c,m)&#92;)</span> から、攻めが成功を保証できる局面を求める。
 
 <div class="math-display">
 \[
@@ -18,40 +33,95 @@ c\in\operatorname{Pre}(U,E)\iff
 \]
 </div>
 
-第8節の合法手集合を使い、<span class="math-inline">&#92;(E&#95;Z(c,m)&#92;)</span> を <span class="math-inline">&#92;(&#92;tau(c,m)&#92;in Z&#92;)</span> と定める。最小不動点 <span class="math-inline">&#92;(&#92;operatorname{lfp}&#95;Z&#92;)</span> は空集合から始め、変化がなくなるまで反復して求める。反復のたびに証明木に使える段数が一つ増える。最初に Dead が入り、以後は攻め番で成功する手が一つでもある局面と、守り番でどの応手でも攻めが成功する局面が加わる。
+双方ともコウ材を使えないときの合法手を <span class="math-inline">&#92;(U&#95;0&#92;)</span>、攻めだけ、守りだけが使えるときの合法手をそれぞれ <span class="math-inline">&#92;(U&#95;A,U&#95;D&#92;)</span> とする。遷移先の判定を次のように略記する。
+
+<div class="math-display">
+\[
+E_Z(c,m)\iff \tau(c,m)\in Z,\qquad
+\operatorname{Pre}_i(Z)=\operatorname{Pre}(U_i,E_Z)
+\]
+</div>
+
+## 出発点と捕獲可能な範囲
+
+空集合から変化が止まるまで反復した結果を <span class="math-inline">&#92;(&#92;operatorname{lfp}&#92;)</span> と書く。最初に Dead が入り、反復ごとに捕獲の証明に使える手数が増える。[有限の証明木](properties.md)で捕獲を保証できる局面がすべて入る。
 
 <div class="math-display">
 \[
 \begin{aligned}
-F&amp;=\operatorname{lfp}_Z\operatorname{Pre}(U_0,E_Z)\\
-C&amp;=\operatorname{lfp}_Z\operatorname{Pre}(U_A,E_Z)\\
-S&amp;=\operatorname{gfp}_Z\bigl(F\cap\operatorname{Pre}(U_D,E_Z)\bigr)
+W_0=L_0&amp;=\operatorname{lfp}_Z\operatorname{Pre}_0(Z)\\
+C&amp;=\operatorname{lfp}_Z\operatorname{Pre}_A(Z)
 \end{aligned}
 \]
 </div>
 
-捕獲には Dead に至る有限の証明が必要である。一方、脱出を防げる集合は最大不動点である。<span class="math-inline">&#92;(F&#92;)</span> から始め、攻め番ならすべての手が集合外に出る局面を、守り番なら一手でも集合外に出られる局面を除く。盤面終端の Dead は残す。補集合は有限手で脱出できる局面を加えることで広がる。集合が真に縮むのは高々 <span class="math-inline">&#92;(&#124;F&#124;&#92;)</span> 回である。Dead に至らない循環でも、集合内にとどまり続ければ脱出を防げる。
+<span class="math-inline">&#92;(C&#92;)</span> は攻めだけが初めから制限なくコウ材を使えるときの勝ち集合である。初回使用後の判定に使う。
 
-<span class="math-inline">&#92;(S&#92;subseteq F&#92;)</span> なので、<span class="math-inline">&#92;(d&#92;)</span> からの脱出を調べる必要があるのは <span class="math-inline">&#92;(&#92;delta(d)=0&#92;)</span> の場合だけである。このとき第9節より <span class="math-inline">&#92;(&#92;delta(a)=0&#92;)</span> も分かるため、<span class="math-inline">&#92;(a&#92;)</span> からの遅延評価を別に計算する必要はない。
+## 守りの期限を延ばす {#expiry-test}
 
-<span class="math-inline">&#92;(k&#92;ge1&#92;)</span>、<span class="math-inline">&#92;(y=&#92;tau(c,m)&#92;)</span> として、次の成功条件を使う。攻めが初めてコウ材を使えば以降は捕獲だけを調べる。守りのパスでは残りの閾値を 1 減らす。ほかの手は計算中の集合を参照する。
+残りが <span class="math-inline">&#92;(N+1&#92;)</span> 手なら、守りだけがコウ材を使える条件で一手進めると残りは <span class="math-inline">&#92;(N&#92;)</span> 手になる。
+
+<div class="math-display">
+\[
+W_{N+1}=\operatorname{Pre}_D(W_N)
+\]
+</div>
+
+守りの選択肢が増えるので <span class="math-inline">&#92;(W&#95;1&#92;subseteq W&#95;0&#92;)</span>。以後も Pre の単調性で集合は縮小する。隣り合う集合が一致すれば以後も同じである。真に縮むのは高々 <span class="math-inline">&#92;(&#124;W&#95;0&#124;&#92;)</span> 回なので、
+
+<div class="math-display">
+\[
+\operatorname{Kill}(x)\iff x\in\bigcap_{N\ge0}W_N
+\iff x\in W_{|W_0|}
+\]
+</div>
+
+極限は <span class="math-inline">&#92;(W&#95;0&#92;)</span> にとどまれる最大の集合である。実際、<span class="math-inline">&#92;(Z&#92;subseteq W&#95;0&#92;)</span> かつ <span class="math-inline">&#92;(Z&#92;subseteq&#92;operatorname{Pre}&#95;D(Z)&#92;)</span> なら、帰納法で全 <span class="math-inline">&#92;(N&#92;)</span> に対して <span class="math-inline">&#92;(Z&#92;subseteq W&#95;N&#92;)</span>。逆に極限自身が両条件を満たす。
+
+## 攻めの初回使用を遅くまで許す {#delay-test}
+
+<span class="math-inline">&#92;(y=&#92;tau(c,m)&#92;)</span> とする。初回使用後は捕獲できればよい。守りのパスで残りの閾値が一つ減る。他の手では閾値は変わらない。
 
 <div class="math-display">
 \[
 \begin{aligned}
-E_{k,Z}(c,m)&amp;\iff\begin{cases}
+E_{k+1,Z}(c,m)&amp;\iff\begin{cases}
 y\in C&amp;\operatorname{pay}(c,m)\\
-y\in L_{k-1}&amp;t(c)=D,\ m=\mathrm{Pass}\\
+y\in L_k&amp;t(c)=D,\ m=\mathrm{Pass}\\
 y\in Z&amp;\text{otherwise}
 \end{cases}\\
-L_0&amp;=F,\qquad L_k=\operatorname{lfp}_Z\operatorname{Pre}(U_A,E_{k,Z})
+L_{k+1}&amp;=\operatorname{lfp}_Z\operatorname{Pre}(U_A,E_{k+1,Z})
 \end{aligned}
 \]
 </div>
 
-<span class="math-inline">&#92;(C&#92;)</span> の計算で各局面が初めて加わった反復番号を順位とする。攻めは順位を下げる手を選べ、守りのどの手でも順位は下がるため、高々 <span class="math-inline">&#92;(n&#92;)</span> 手で取れる。初回のコウ材が必要なら、それ以前の守りのパスは <span class="math-inline">&#92;(n&#92;)</span> 回未満である。従って <span class="math-inline">&#92;(L&#95;n=C&#92;)</span> となり、循環を含むグラフでも <span class="math-inline">&#92;(&#92;delta&#92;)</span> を有限回で求められる。
+<span class="math-inline">&#92;(L&#95;k&#92;subseteq C&#92;)</span> は明らか。逆に <span class="math-inline">&#92;(C&#92;)</span> に入る局面では、初めて加わった反復番号を毎手下げれば有限手で取れる。従って初回使用前の守りのパス数にも上限があり、ある <span class="math-inline">&#92;(L&#95;k&#92;)</span> に入る。
 
-<span class="math-inline">&#92;(C&#92;)</span> の外では直ちに <span class="math-inline">&#92;(+&#92;infty&#92;)</span> と判定できる。<span class="math-inline">&#92;(C&#92;)</span> の中では初めて <span class="math-inline">&#92;(x&#92;in L&#95;k&#92;)</span> となる <span class="math-inline">&#92;(k&#92;)</span> が <span class="math-inline">&#92;(&#92;delta(x)&#92;)</span> である。手数上限 <span class="math-inline">&#92;(n&#92;)</span> は順位を下げる戦略に対するものであり、別の勝ち方ではそれ以上の手数がかかり得る。
+次の集合は直前の集合と固定した <span class="math-inline">&#92;(C&#92;)</span> だけで決まる。従って <span class="math-inline">&#92;(L&#95;k=L&#95;{k+1}&#92;)</span> なら以後も同じで、その集合は <span class="math-inline">&#92;(C&#92;)</span> に等しい。真に広がるのは高々 <span class="math-inline">&#92;(&#124;C&#92;setminus L&#95;0&#124;&#92;)</span> 回である。
+
+<div class="math-display">
+\[
+C=\bigcup_{k\ge0}L_k=L_{|C\setminus L_0|},\qquad
+x\notin C\iff\delta(x)=+\infty
+\]
+</div>
+
+両方向とも停止条件は**集合全体の一致**である。調べている一局面だけが変化しなくても反復は続ける。
+
+## μ と β を一周期で求める {#period}
+
+接頭部の長さを <span class="math-inline">&#92;(m&#92;)</span>、周期の長さを <span class="math-inline">&#92;(&#92;ell&#92;)</span> とする。有限列では末尾に 0 を繰り返し、<span class="math-inline">&#92;(&#92;ell=1&#92;)</span> とする。<span class="math-inline">&#92;(S&#95;i,D&#95;i&#92;)</span> は[第7節](formal-model.md#7-resource-valuation)のとおり接頭部の先頭から累積する。
+
+<div class="math-display">
+\[
+\mu=\frac1\ell\sum_{i=m+1}^{m+\ell}S_i,\qquad
+\beta=\frac1\ell\sum_{i=m+1}^{m+\ell}D_i
+\]
+</div>
+
+一周期の増減の和は 0 なので、累積差 <span class="math-inline">&#92;(S&#95;i&#92;)</span> は周期に入る。その平均を引いた <span class="math-inline">&#92;(S&#95;i-&#92;mu&#92;)</span> も一周期の和が 0 になり、<span class="math-inline">&#92;(D&#95;i&#92;)</span> も周期に入る。どちらの長期平均も一周期の平均に等しい。
+
+{{#include ../spec/formal-model.md:closed-forms}}
 
 <a id="appendix-a"></a>
 
@@ -76,28 +146,10 @@ y\in L_k &amp; \text{otherwise}
 \]
 </div>
 
-## 付録 B. 部分探索と証明
+## 付録 B. 部分探索と証明 {#escape}
 
-δ が無限であることは、攻めだけがコウ材を使える条件で守りが捕獲を避け続けられると示せば確定する。対象局面を含み、Dead を含まない集合を示す。非終端の攻め番では全合法手の遷移先が集合内にあり、守り番では少なくとも一手の遷移先が集合内にあればよい。集合外の局面を列挙する必要はない。
+**δ が無限の場合**　攻めだけがコウ材を使える条件で、対象局面を含み Dead を含まない集合を示す。非終端の攻め番では全合法手の遷移先が、守り番では少なくとも一手の遷移先が集合内にあればよい。
 
-δ が 0 の場合は、守りだけがコウ材を使える条件で脱出を調べる。攻め番で S に入る手が一つでもあれば、または守り番で全応手が S に入れば、その局面も S に入る。従って、コウ材なしの捕獲を証明する途中で、守りのコウ材を使った取り返しも含めてこの条件を満たすと分かれば、その部分の脱出判定を省ける。
+**δ が 0 の場合**　このときだけ Kill を調べる。守りだけがコウ材を使える条件で、守りが有限手で <span class="math-inline">&#92;(W&#95;0&#92;)</span> の外に出ることを強制できるかを調べてもよい。これを脱出判定と呼ぶ。反復で除かれるのは、守りがその手数以内に脱出を強制できる局面である。
 
-循環をまとめて S に含めるには、候補集合の全局面が F に入ることも独立に確認する。再訪や探索予算の消尽だけではどちらの判定も確定しない。
-
-## 付録 C. 期限と不動点 {#expiry-test}
-
-期限 N を事前に知る攻めが勝てる局面の集合を <span class="math-inline">&#92;(W&#95;N&#92;)</span> とする。期限が切れれば双方ともコウ材を使えない。残りが 1 手以上なら、守りだけが使える条件で 1 手進める。
-
-<div class="math-display">
-\[
-\begin{aligned}
-W_0 &amp;= F\\
-W_{N+1} &amp;= \operatorname{Pre}(U_D,E_{W_N})\\
-S &amp;= \bigcap_{N\ge 0} W_N = W_{|F|}
-\end{aligned}
-\]
-</div>
-
-守りの選択肢が増えるので W₁ ⊆ F である。Pre の単調性から、以後も集合は広がらない。真に縮むのは高々 |F| 回で、全体が一度一致すれば以後は変わらない。残るのは F 内にとどまれる最大の集合 S である。
-
-S 内では、攻め番なら S に残る手があり、守り番ならどの応手でも S に残る。期限が切れたときには必ず F 内にいるので、以降は F に加わった順位を下げれば捕獲できる。これが[全期限に共通する戦略](properties.md#expiry)を与える。逆に S の外では、期限を |F| 手と知らせても攻めは勝ちを保証できない。
+循環を含む集合で Kill を証明するには、集合内にとどまれることに加え、全局面が <span class="math-inline">&#92;(W&#95;0&#92;)</span> に属することも確認する。再訪や探索予算の消尽だけでは判定できない。

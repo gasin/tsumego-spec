@@ -2,7 +2,7 @@
 
 **2.0.0 · Normative English text** · [Introduction](model.md)
 
-[Terminology](terminology.md) · [First revisit](#6-first-revisit) · [Auxiliary game](#8-auxiliary-game) · [Delay](#9-delay) · [Adjudication](#10-adjudication) · [Solution](#11-solution)
+[Terminology](terminology.md) · [First revisit](#6-first-revisit) · [Auxiliary game](#8-auxiliary-game) · [δ and Kill](#9-delay) · [Adjudication](#10-adjudication) · [Solution](#11-solution)
 
 {{#include ../spec/formal-model.md:board-rules}}
 
@@ -99,36 +99,43 @@ x_r=\begin{cases}u_r&amp;v_r=\varepsilon\\u_r v_r^\omega&amp;v_r\ne\varepsilon\e
 
 <a id="7-valuation"></a>
 
-## 7. Resource Valuation
+## 7. Resource Valuation {#7-resource-valuation}
 
-For each finite or eventually periodic trace <span class="math-inline">&#92;(x&#92;)</span> from section 6, index its events from 1. Pad a finite trace with zeros. <span class="math-inline">&#92;(S&#95;x(n)&#92;)</span> is the balance after <span class="math-inline">&#92;(n&#92;)</span> events. Define its long-run mean <span class="math-inline">&#92;(&#92;mu&#92;)</span> and first-order correction <span class="math-inline">&#92;(&#92;beta&#92;)</span> by Cesàro averages.
+Index the events of each stream <span class="math-inline">&#92;(x&#92;)</span> from 1. Pad finite streams with zeros. Write the long-run average as
+
+<div class="math-display">
+\[
+\operatorname{avg}(y)=\lim_{N\to\infty}\frac{1}{N}\sum_{i=1}^{N}y_i
+\]
+</div>
+
+Average the running balance <span class="math-inline">&#92;(S&#92;)</span> to obtain <span class="math-inline">&#92;(&#92;mu&#92;)</span>. Accumulate deviations from <span class="math-inline">&#92;(&#92;mu&#92;)</span> and average the resulting sequence <span class="math-inline">&#92;(D&#92;)</span> to obtain <span class="math-inline">&#92;(&#92;beta&#92;)</span>.
 
 <div class="math-display">
 \[
 \begin{aligned}
-S_x(n)&amp;=\sum_{i=1}^n x_i\\
-\mu(x)&amp;=\lim_{N\to\infty}\frac1N\sum_{n=1}^N S_x(n)\\
-\beta(x)&amp;=\lim_{N\to\infty}\frac1N\sum_{j=1}^N\sum_{n=1}^j(S_x(n)-\mu(x))
+S_n&amp;=\sum_{i=1}^n x_i, &amp; \mu&amp;=\operatorname{avg}(S)\\
+D_n&amp;=\sum_{i=1}^n(S_i-\mu), &amp; \beta&amp;=\operatorname{avg}(D)
 \end{aligned}
 \]
 </div>
 
-{{#include ../spec/formal-model.md:closed-forms}}
+Both limits exist and equal [averages over one period](calculation.md#period).
 
 ### Order of values
 
-Let <span class="math-inline">&#92;(&#92;mathbb N&#95;0=&#92;{0,1,&#92;ldots&#92;}&#92;)</span>. Compare ko scores lexicographically over exact rationals. Section 10 supplies the resistance <span class="math-inline">&#92;(&#92;eta&#92;)</span>.
+Let <span class="math-inline">&#92;(&#92;mathbb N&#95;0=&#92;{0,1,&#92;ldots&#92;}&#92;)</span>. Use the streams <span class="math-inline">&#92;(x&#95;p,x&#95;k&#92;)</span> of state <span class="math-inline">&#92;(s&#92;)</span> and the resistance <span class="math-inline">&#92;(&#92;rho&#92;in&#92;tfrac12&#92;mathbb N&#95;0&#92;)</span> from section 10.
 
 <div class="math-display">
 \[
 \begin{aligned}
-\operatorname{KoScore}(s,\eta)&amp;=\mathrm{Ko}(\mu(x_p),\mu(x_k),\eta,\beta(x_p),\beta(x_k))\\
-W&amp;=\{\mathrm{Dead}\}\sqcup\{\mathrm{Ko}(v)\mid v\in\mathbb Q^2\times\tfrac12\mathbb N_0\times\mathbb Q^2\}\sqcup\{\mathrm{Alive}\}\\
-\mathrm{Dead}&amp;\prec\mathrm{Ko}(v)\prec\mathrm{Alive}\\
-\mathrm{Ko}(v)\preceq\mathrm{Ko}(v')&amp;\iff v\le_{\mathrm{lex}}v'
+\mathrm{Ko}_s(\rho)&amp;=\mathrm{Ko}(\mu_p,\mu_k,\rho,\beta_p,\beta_k)\\
+\mathrm{Dead}&amp;\prec\mathrm{Ko}_s(\rho)\prec\mathrm{Alive}
 \end{aligned}
 \]
 </div>
+
+Subscripts identify the resource. Compare ko values lexicographically in the displayed order.
 
 ## 8. Auxiliary Game
 
@@ -142,154 +149,112 @@ For a balanced lap with passes and no payments, put <span class="math-inline">&#
 \]
 </div>
 
-### Permitted moves
+### Forced capture
 
-Let <span class="math-inline">&#92;(U&#95;i(c)&#92;)</span> be the moves under policy <span class="math-inline">&#92;(&#92;Pi&#95;i&#92;)</span>. Under <span class="math-inline">&#92;(&#92;Pi&#95;0&#92;)</span> neither side may pay. Under <span class="math-inline">&#92;(&#92;Pi&#95;A&#92;)</span> or <span class="math-inline">&#92;(&#92;Pi&#95;D&#92;)</span> only the indicated side may pay, without a limit on the number of payments. Pass remains legal at every nonterminal configuration.
+Use the transitions of section 4 with the payment restrictions in section 9. Passing is always legal at a nonterminal. Play continues through revisits and stops only at a board terminal.
 
-<div class="math-display">
-\[
-\begin{aligned}
-U_0(c)&amp;=\{m\in L(c)\mid\neg\operatorname{pay}(c,m)\}\\
-U_i(c)&amp;=\begin{cases}
- L(c)&amp;t(c)=i\\
- U_0(c)&amp;t(c)\ne i
-\end{cases}\qquad(i\in\{A,D\})
-\end{aligned}
-\]
-</div>
-
-### Forced capture and cycles
-
-Under <span class="math-inline">&#92;(&#92;Pi&#92;)</span> a pure strategy chooses a permitted move at each legal nonterminal history of its player. Write <span class="math-inline">&#92;(&#92;lambda&#95;x^&#92;Pi(&#92;sigma&#95;A,&#92;sigma&#95;D)&#92;)</span> for play from <span class="math-inline">&#92;(c&#95;0=x&#92;)</span> and <span class="math-inline">&#92;(&#92;operatorname{dom}(&#92;lambda)&#92;)</span> for its configuration indices, including the start and any terminal. Only board terminals stop play. Infinite play fails capture.
+A pure strategy chooses a permitted move at each legal history on its turn. Let <span class="math-inline">&#92;(&#92;operatorname{Win}(&#92;Pi)&#92;)</span> be the configurations from which A can force capture under condition <span class="math-inline">&#92;(&#92;Pi&#92;)</span>. Both players know the condition and its parameter at the start.
 
 <div class="math-display">
 \[
 \begin{aligned}
-\operatorname{Cap}(\lambda)&amp;\iff \exists i\in\operatorname{dom}(\lambda):\ T(c_i)=\mathrm{Dead}\\
-\operatorname{Win}_\Pi(x)&amp;\iff \exists\sigma_A\ \forall\sigma_D:\quad
-  \operatorname{Cap}(\lambda_x^\Pi(\sigma_A,\sigma_D))
+x\in\operatorname{Win}(\Pi)
+&amp;\iff \exists\sigma_A\ \forall\sigma_D\ \exists i\ge 0:\\
+&amp;\qquad T(c_i)=\mathrm{Dead}
 \end{aligned}
 \]
 </div>
 
-## 9. Delay
+Here <span class="math-inline">&#92;(c&#95;i&#92;)</span> ranges over configurations on the resulting play, including <span class="math-inline">&#92;(c&#95;0=x&#92;)</span>. Infinite play fails capture.
 
-In a play <span class="math-inline">&#92;(&#92;lambda&#92;)</span> under <span class="math-inline">&#92;(&#92;Pi&#95;A&#92;)</span>, let <span class="math-inline">&#92;(i&#95;&#42;&#92;)</span> be the zero-based move index of the first A payment, or <span class="math-inline">&#92;(+&#92;infty&#92;)</span> if none occurs.
+## 9. Delay δ and guaranteed capture (Kill) {#9-delay}
+
+For <span class="math-inline">&#92;(k,N&#92;in&#92;mathbb N&#95;0&#92;)</span>, consider the two conditions separately.
+
+| Condition | Who may pay | Restriction |
+| --- | --- | --- |
+| <span class="math-inline">&#92;(&#92;Pi^A&#95;k&#92;)</span> | A only | D must have passed fewer than <span class="math-inline">&#92;(k&#92;)</span> times before A’s first payment. No restriction thereafter. |
+| <span class="math-inline">&#92;(&#92;Pi^D&#95;N&#92;)</span> | D only | Only during the first <span class="math-inline">&#92;(N&#92;)</span> plies. Count both players’ moves, including passes. |
+
+Capture without payment always counts. There is no time limit on capture. Both zero settings prohibit all payments.
 
 <div class="math-display">
 \[
-g(\lambda)=\begin{cases}
-+\infty&amp;\neg\operatorname{Cap}(\lambda)\\
-0&amp;\operatorname{Cap}(\lambda),\ i_*=+\infty\\
-1+\displaystyle\sum_{i&lt;i_*}[t(c_i)=D\land m_i=\mathrm{Pass}]&amp;\operatorname{Cap}(\lambda),\ i_*&lt;+\infty
+\begin{aligned}
+L_k&amp;=\operatorname{Win}(\Pi^A_k) &amp;
+\delta(x)&amp;=\min\{k\mid x\in L_k\}\\
+W_N&amp;=\operatorname{Win}(\Pi^D_N) &amp;
+\operatorname{Kill}(x)&amp;\iff\forall N:\ x\in W_N
+\end{aligned}
+\]
+</div>
+
+Take <span class="math-inline">&#92;(&#92;min&#92;varnothing=+&#92;infty&#92;)</span>. Inclusion of the permitted moves gives
+
+<div class="math-display">
+\[
+\cdots\subseteq W_2\subseteq W_1\subseteq
+\boxed{W_0=L_0}
+\subseteq L_1\subseteq L_2\subseteq\cdots
+\]
+</div>
+
+Thus <span class="math-inline">&#92;(&#92;operatorname{Kill}(x)&#92;)</span> implies <span class="math-inline">&#92;(&#92;delta(x)=0&#92;)</span>. The converse fails in a variation of [bent four](examples/bent.md).
+
+[Finite evaluation](calculation.md) · [A stationary strategy without knowing the deadline](properties.md#expiry)
+
+## 10. Adjudication and resistance {#10-adjudication}
+
+For the pair <span class="math-inline">&#92;(a,d&#92;)</span> in section 8, use the defender start <span class="math-inline">&#92;(d&#92;)</span> to decide the outcome. Auxiliary moves contribute no events to the main streams.
+
+<div class="math-display">
+\[
+\mathcal R_s(a,d)=
+\begin{cases}
+\mathrm{Dead}&amp;\operatorname{Kill}(d)\\
+\mathrm{Alive}&amp;\delta(d)=+\infty\\
+\mathrm{Ko}_s\!\left(\dfrac{\delta(a)+\delta(d)}{2}\right)&amp;\text{otherwise}
 \end{cases}
 \]
 </div>
 
-Brackets give 1 for true and 0 for false.
+In the ko case [the two delays](properties.md#delay-order) satisfy <span class="math-inline">&#92;(0&#92;le&#92;delta(a)&#92;le&#92;delta(d)&lt;+&#92;infty&#92;)</span>. Their mean is the resistance <span class="math-inline">&#92;(&#92;rho&#92;)</span>.
 
-<div class="math-display">
-\[
-\begin{aligned}
-L_k&amp;=\{x\mid\exists\sigma_A\ \forall\sigma_D:\ g(\lambda_x^{\Pi_A}(\sigma_A,\sigma_D))\le k\},\quad k\in\mathbb N_0\\
-\delta(x)&amp;=\min\{k\in\mathbb N_0\mid x\in L_k\}\\
-&amp;=\min_{\sigma_A}\ \sup_{\sigma_D}\ g(\lambda_x^{\Pi_A}(\sigma_A,\sigma_D)),\qquad\min\varnothing=+\infty
-\end{aligned}
-\]
-</div>
-
-Write <span class="math-inline">&#92;(F&#92;)</span> for the zero-delay region and <span class="math-inline">&#92;(C&#92;)</span> for the finite-delay region.
-
-<div class="math-display">
-\[
-\begin{aligned}
-F&amp;=\{x\mid\delta(x)=0\}=L_0=\{x\mid\operatorname{Win}_{\Pi_0}(x)\}\\
-C&amp;=\{x\mid\delta(x)&lt;+\infty\}=\{x\mid\operatorname{Win}_{\Pi_A}(x)\}
-\end{aligned}
-\]
-</div>
-
-### Escape from zero delay
-
-Fix <span class="math-inline">&#92;(F&#92;)</span>. Escape under <span class="math-inline">&#92;(&#92;Pi&#95;D&#92;)</span> means visiting its complement at a finite index, possibly zero. Let <span class="math-inline">&#92;(S&#92;)</span> be the configurations where D cannot force escape.
-
-<div class="math-display">
-\[
-\begin{aligned}
-\operatorname{Exit}(\lambda)&amp;\iff\exists i\in\operatorname{dom}(\lambda): c_i\notin F\\
-\operatorname{Esc}(x)&amp;\iff\exists\sigma_D\ \forall\sigma_A:\\
-&amp;\qquad \operatorname{Exit}(\lambda_x^{\Pi_D}(\sigma_A,\sigma_D))\\
-S&amp;=\{x\mid\neg\operatorname{Esc}(x)\}\subseteq F\subseteq C
-\end{aligned}
-\]
-</div>
-
-Equivalently, x belongs to S if A can force capture from x without paying, however long D retains access to ko threats, provided that access eventually expires. See [Expiry and a single stationary strategy](properties.md#expiry).
-
-### Resistance
-
-For the pair in section 8 define resistance only if <span class="math-inline">&#92;(d&#92;in C&#92;setminus S&#92;)</span>.
-
-<div class="math-display">
-\[
-0\le\delta(a)\le\delta(d)&lt;+\infty,\qquad \rho(a,d)=\frac{\delta(a)+\delta(d)}{2}
-\]
-</div>
-
-## 10. Adjudication
-
-The auxiliary ruling <span class="math-inline">&#92;(&#92;mathcal R&#92;)</span> branches on the defender start <span class="math-inline">&#92;(d&#92;)</span>.
-
-<div class="math-display">
-\[
-\mathcal R(a,d)=\begin{cases}
-\mathrm{Alive}&amp;d\notin C\\
-\mathrm{Dead}&amp;d\in S\\
-\mathrm{Ko}(\rho(a,d))&amp;d\in C\setminus S
-\end{cases}
-\]
-</div>
-
-Define <span class="math-inline">&#92;(B&#95;s&#92;)</span> to leave Alive and Dead unchanged and to map <span class="math-inline">&#92;(&#92;mathrm{Ko}(&#92;eta)&#92;)</span> to <span class="math-inline">&#92;(&#92;operatorname{KoScore}(s,&#92;eta)&#92;)</span>. Auxiliary moves never extend the main-game traces. For the revisit ruling <span class="math-inline">&#92;(J&#92;)</span>, write <span class="math-inline">&#92;(0&#92;)</span> for the zero pair and compare balances lexicographically.
+At a revisit compare the lap balance <span class="math-inline">&#92;(&#92;Delta&#92;)</span> to <span class="math-inline">&#92;(0=(0,0)&#92;)</span> in lexicographic order.
 
 <div class="math-display">
 \[
 J(s)=\begin{cases}
 \mathrm{Alive}&amp;\Delta&gt;_{\mathrm{lex}}0\\
 \mathrm{Dead}&amp;\Delta&lt;_{\mathrm{lex}}0\\
-\operatorname{KoScore}(s,0)&amp;\Delta=0,\ v_k\ne\varepsilon\\
+\mathrm{Ko}_s(0)&amp;\Delta=0,\ v_k\ne\varepsilon\\
 \mathrm{Alive}&amp;\Delta=0,\ v_k=v_p=\varepsilon\\
-B_s(\mathcal R(a,d))&amp;\Delta=0,\ v_k=\varepsilon,\ v_p\ne\varepsilon
+\mathcal R_s(a,d)&amp;\Delta=0,\ v_k=\varepsilon,\ v_p\ne\varepsilon
 \end{cases}
 \]
 </div>
+
+## 11. Solution {#11-solution}
+
+Use the first applicable row. Board terminals and revisits end play. Otherwise A minimizes and D maximizes.
 
 <div class="math-display">
 \[
-\operatorname{Inspect}(s)=\begin{cases}
-\mathrm{Finish}(T(c_n))&amp;T(c_n)\ne\bot\\
-\mathrm{Finish}(J(s))&amp;T(c_n)=\bot,\ \operatorname{Revisit}(s)\\
-\mathrm{Choose}(L(c_n))&amp;T(c_n)=\bot,\ \neg\operatorname{Revisit}(s)
+V(s)=\begin{cases}
+T(c_n)&amp; T(c_n)\ne\bot\\
+J(s)&amp; \operatorname{Revisit}(s)\\
+\min_{m\in L(c_n)}V(\operatorname{Next}(s,m))&amp; t(c_n)=A\\
+\max_{m\in L(c_n)}V(\operatorname{Next}(s,m))&amp; t(c_n)=D
 \end{cases}
 \]
 </div>
 
-## 11. Solution
-
-Let <span class="math-inline">&#92;(V(s)&#92;)</span> be the value at <span class="math-inline">&#92;(s&#92;)</span> and <span class="math-inline">&#92;(M^&#42;(s)&#92;)</span> its set of optimal moves. A minimizes and D maximizes.
+At the end of play the optimal move set is empty. Otherwise every move attaining the value is optimal.
 
 <div class="math-display">
 \[
 \begin{aligned}
-V(s)&amp;=\begin{cases}
-v&amp;\operatorname{Inspect}(s)=\mathrm{Finish}(v)\\
-\min_{m\in L(c_n)}V(\operatorname{Next}(s,m))&amp;\mathrm{Choose},\ t(c_n)=A\\
-\max_{m\in L(c_n)}V(\operatorname{Next}(s,m))&amp;\mathrm{Choose},\ t(c_n)=D
-\end{cases}\\
-M^*(s)&amp;=\begin{cases}
-\varnothing&amp;\mathrm{Finish}\\
-\{m\in L(c_n)\mid V(\operatorname{Next}(s,m))=V(s)\}&amp;\mathrm{Choose}
-\end{cases}\\
+M^*(s)&amp;=\{m\in L(c_n)\mid V(\operatorname{Next}(s,m))=V(s)\}\\
 \operatorname{Solve}(I)&amp;=(V(s_0),M^*(s_0))\\
 \operatorname{Unique}(I)&amp;\iff |M^*(s_0)|=1
 \end{aligned}

@@ -176,6 +176,17 @@ def verify_bent_four():
     assert root[a][2][-1][0] == d
     assert all(delay[i] == 0 for i in (0, waiting, a, d))
     assert waiting in dead and d not in dead
+    # The bent-four table compares announced deadlines, starting with White.
+    window = {i for i, v in enumerate(delay) if v == 0}
+    for n in range(6):
+        assert waiting in window and (d in window) == (n < 5)
+        window = {
+            i for i, (defense, end, moves) in enumerate(root)
+            if (end == "Dead" if end else
+                (all if defense else any)(j in window for j, paid, _ in moves
+                                          if defense or not paid))
+        }
+    assert window == dead
     for i in (0, waiting):
         assert base[i] == result[i] == -1 and i not in unlimited
     assert result[attacks["ab"][0]] == 0

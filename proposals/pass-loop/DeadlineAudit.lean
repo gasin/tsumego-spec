@@ -1,4 +1,5 @@
-import DeadlineV2
+import Ruling
+import TsumegoSpecCesaro
 
 open Tsumego.Deadline.Game
 
@@ -31,3 +32,16 @@ open Golver.TsumegoSpec.V2.Expiry
 #print axioms bounded
 #print axioms refutation
 #print axioms test_at_bound
+
+#print axioms Golver.TsumegoSpec.coeffs_one_period
+#print axioms Golver.TsumegoSpec.coeffs_cesaro
+#print axioms PassLoop.Delta.plateau
+#print axioms PassLoop.Delta.gap_bound
+open Golver.TsumegoSpec.V2.Regions
+#print axioms L_eq
+#print axioms W_eq
+#print axioms common_origin
+#print axioms nested
+#print axioms kill_iff
+#print axioms kill_zero
+#print axioms direct_score

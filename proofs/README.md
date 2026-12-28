@@ -18,13 +18,16 @@ bash scripts/check-lean.sh
 
 The same verification command checks the following modules after the
 baseline. The [v2 formal model](../book/src/v2/formal-model.md) defines
-δ by a capture budget. Only the equivalence proof reconstructs a signed
-rank. Names below are relative to the module namespace.
+δ by first entry in Lₖ and Kill by membership in every Wₙ. In the
+proofs, F denotes the common starting region, C the union of the Lₖ
+and S the intersection of the Wₙ. Only the legacy comparison reconstructs
+a signed rank. Names below are relative to the module namespace.
 
 | Module | Results |
 | --- | --- |
+| [Cesaro](lean/TsumegoSpecCesaro.lean) | `coeffs_one_period` gives the common one-period formula for μ and β, including zero padding. `coeffs_cesaro` derives the long-run averages. |
 | [Continuation](../proposals/pass-loop/Continuation.lean) | `reach_attr` bounds finite reachability. `center` proves the midpoint bound. |
-| [Delta](../proposals/pass-loop/Delta.lean) | `sound`, `complete`, `delta_spec` connect the thresholds with finite capture trees. `budget_bound` gives Lₙ = C. `family_fixed` and `family_least` characterize all thresholds in one system. |
+| [Delta](../proposals/pass-loop/Delta.lean) | `sound`, `complete`, `delta_spec` connect the thresholds with finite capture trees. `plateau` proves that a stable threshold set is C. `gap_bound` sharpens `budget_bound` to the size of C minus L₀. `family_fixed` and `family_least` characterize all thresholds in one system. |
 | Delta | `delta_zero`, `delta_infinite`, `escape_bound` and `no_escape` give both boundary cases and the safety characterization. `infinite_certificate` characterizes infinite delay by an invariant excluding capture. `no_escape_step` justifies reusing completed safety proofs. `pass_capture`, `ordered`, `zero_pair` and `adjudicate_eq` justify checking escape only at zero. `adjudicate_independent` removes dependence on the enumeration. |
 | [Forcing](../proposals/pass-loop/Forcing.lean) | `uniform` gives a common finite depth for a winning policy in a finitely branching arena. `forced_iff`, `capture_iff`, `escape_iff` and `delay_iff` connect forcing to finite reachability, capture, escape and the pass-count threshold. |
 | Forcing | `project_reach` and `project_forced` preserve bounded reachability and forcing under projections preserving outcomes, the player to move and all successor choices. |
@@ -32,6 +35,7 @@ rank. Names below are relative to the module namespace.
 | ModelV2 | `history_nodup` and `history_bound` bound generated histories by a list covering the configurations. `auxiliary_cases` characterizes the three outcomes at a paired start. |
 | ModelV2 | `fixed_flags`, `terminates` and `root_value` give resource preservation, absence of infinite main play and a unique minimax key attained by a legal move at each choice. |
 | [Ruling](../proposals/pass-loop/Ruling.lean) | `pass_loop_forcing` gives the actual terminal score at a balanced pass revisit from the capture and escape guarantees at the defender start. |
+| Ruling | `Regions.L_eq` and `W_eq` connect the two strategy definitions to the iterates. `common_origin`, `nested`, `kill_iff` and `kill_zero` give their shared base, inclusion chain and escape criterion. `direct_score` proves the direct Kill/δ rule with the original resource streams. |
 | [Deadline](../proposals/pass-loop/Deadline.lean) | `region_iff` identifies each announced horizon. `A_iff_B`, `A_iff_stationary` and `uniform_policy` prove equivalence and a common policy. `W_greatest`, `W_fixed` and `stabilizes` give the finite test. |
 | [DeadlineV2](../proposals/pass-loop/DeadlineV2.lean) | In `V2.Expiry`, `edge_iff`, `F_iff`, `region_step_eq` and `W_iff` identify the Go moves, zero delay, deadline iteration and S. `dead_iff` and `pass_loop_dead_iff` connect the two games. `uniform`, `bounded`, `refutation` and `test_at_bound` specialize the policy and decision results. |
 | [DeadlineAudit](../proposals/pass-loop/DeadlineAudit.lean) | Prints theorem signatures and axiom dependencies during verification. |

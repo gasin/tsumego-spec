@@ -210,6 +210,46 @@ theorem budget_bound : limit g (count e) = capture g := by
   rw [reach_attr _ _ e.xs e.covers] at h
   exact sound g _ _ x (h x hx)
 
+-- A whole unchanged threshold set already contains every attainable capture.
+theorem plateau (k : Nat) (eq : limit g k = limit g (k+1)) :
+    limit g k = capture g := by
+  have same (n : Nat) : limit g (k+n) = limit g k := by
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      rw [Nat.add_succ, limit, ih, ← limit, ← eq]
+  funext x
+  apply propext
+  refine ⟨finite_only g e k x, fun hx => ?_⟩
+  have h := monotone g e (Nat.le_add_left (count e) k) x
+  rw [same, budget_bound g e] at h
+  exact h hx
+
+-- Count only configurations with positive finite delay. Duplicates in e
+-- loosen this bound, as in the corresponding expiry bound.
+theorem gap_bound :
+    limit g (size e.xs (fun x => capture g x ∧ ¬free g x)) = capture g := by
+  classical
+  let gap := fun (i : Nat) (x : α) => capture g x ∧ ¬limit g i x
+  have dec (i : Nat) : Sub (gap (i+1)) (gap i) :=
+    fun x h => ⟨h.1, fun hx => h.2 (monotone g e (Nat.le_succ i) x hx)⟩
+  have inj (i j : Nat) (h : gap i = gap j) : limit g i = limit g j := by
+    funext x
+    have hi := finite_only g e i x
+    have hj := finite_only g e j x
+    have he := congrFun h x
+    unfold gap at he
+    exact propext (by grind)
+  have keep (i : Nat) (h : gap i = gap (i+1)) : gap (i+1) = gap (i+2) := by
+    have e1 := inj i (i+1) h
+    have e2 : limit g (i+1) = limit g (i+2) := by
+      rw [limit, e1, ← limit]
+    funext x
+    simp only [gap, e2]
+  let b := size e.xs (gap 0)
+  have eq := stable e.xs e.covers gap dec keep b (Nat.le_refl _)
+  exact plateau g e b (inj _ _ eq)
+
 -- A single simultaneous induction rule for all thresholds. The edge
 -- after payment needs some finite certificate, with no remaining budget.
 def familyStep (r : Nat → Region α) (k : Nat) : Region α :=

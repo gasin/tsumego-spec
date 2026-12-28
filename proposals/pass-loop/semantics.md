@@ -1,8 +1,10 @@
 # Pass-loop semantics · 2.0.0
 
-The [v2 specification](../../book/src/v2/formal-model.md) defines δ directly.
-The delay is a property of a configuration. The escape test changes
-which side can pay, while keeping that property fixed.
+The [v2 specification](../../book/src/v2/formal-model.md#9-delay) uses two families
+of winning regions. Lₖ bounds the number of D passes before A first pays.
+Wₙ allows only D to pay for the first N plies. Both start at F = L₀ = W₀.
+The first Lₖ containing a configuration gives its delay. Kill holds on
+S = ⋂ Wₙ. The escape test below computes the complement of S.
 
 ## Main game
 
@@ -59,7 +61,10 @@ capture. Once A pays, any finite capture certificate is enough. The
 proof of `family_least` replaces the remaining unrestricted capture
 tree by a certificate whose budget is its finite height. Conversely
 `family_fixed` uses the identity C = ⋃ⱼ Lⱼ. The staged computation in
-the specification computes the same family and only needs k ≤ n.
+the specification computes the same family. Once Lₖ = Lₖ₊₁, subsequent
+sets coincide since the update uses only Lₖ and the fixed C. By
+`budget_bound` they must then equal C. Each strict step adds at least one
+member of C outside L₀. This proves the sharper bound in `gap_bound`.
 
 For finite boards the legal move set is finite. Fix a strategy that
 forces capture on every play. An unbounded tree of replies would have
@@ -70,8 +75,8 @@ certificate. The same argument applies to forcing escape.
 see the full vertex history. Terminals repeat forever in the proof,
 so reaching the goal still means visiting it at a finite index.
 For a threshold k, a monitor counts D passes before A first pays.
-At that payment it either rejects the play if the count is at least
-k, or switches to ordinary capture. Free capture succeeds at any
+A first payment is permitted exactly while the count is below k.
+It switches the monitor to ordinary capture. Free capture succeeds at any
 count. Each vertex has finitely many successors even though the
 counter has no preset bound.
 
