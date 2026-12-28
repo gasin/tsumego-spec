@@ -25,6 +25,16 @@ class VersionTests(unittest.TestCase):
         self.assertEqual(BASE["ko_fields"], ["mu_p", "mu_k", "beta_p", "beta_k"])
         self.assertEqual(CURRENT["ko_fields"], ["mu_p", "mu_k", "rho", "beta_p", "beta_k"])
 
+    def test_sample_solvers(self):
+        for edition, language in (("src", "en"), ("ja", "ja")):
+            with self.subTest(edition=edition):
+                folder = ROOT / "book" / edition
+                archive = (folder / "sample-solver.md").read_text(encoding="utf-8")
+                current = (folder / "v2/sample-solver.md").read_text(encoding="utf-8")
+                self.assertIn("https://github.com/gasin/golver/tree/v1-web", archive)
+                self.assertNotIn("golver.pages.dev", archive)
+                self.assertIn(f"https://golver.pages.dev/solver/?lang={language}&example=mannen", current)
+
     def test_current_reading_guide(self):
         expected = json.loads((ROOT / CURRENT["fixtures"]).read_text())
         score = ", ".join(expected["KO-005"]["value"]).replace("-", "−")

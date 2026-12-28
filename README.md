@@ -10,7 +10,7 @@ positions in terms of passes and ko threats.
 pass loop without a paid recapture triggers an auxiliary game. Its result
 distinguishes seki, bent four and ten-thousand-year ko.
 
-[Introduction](book/src/v2/model.md) · [First edition](book/src/introduction.md) · [Migration and release policy](VERSIONING.md)
+[Introduction](book/src/v2/model.md) · [First edition](book/src/introduction.md) · [Release notes](VERSIONING.md#changes-in-200) · [Migration](VERSIONING.md#migrating-a-result)
 
 ## Repository contents
 

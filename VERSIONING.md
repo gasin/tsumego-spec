@@ -15,6 +15,12 @@ both the version and the commit when sharing a result.
 
 ## Changes in 2.0.0
 
+In [ten-thousand-year ko](book/src/v2/examples/mannen.md), both players
+pass. The main game ends there. The delays are 1 and 2, so resistance
+is ρ = 3/2. In [bent four](book/src/v2/examples/bent.md), the attacker
+can wait for the defender’s ko threats to run out and capture without
+spending a threat. The result is Dead.
+
 * **Repetition** ends the main game at the first revisit. The board,
   player, ko ban and surviving targets must all match. Board terminals
   take priority.
@@ -27,6 +33,12 @@ both the version and the commit when sharing a result.
 * **Scope** includes optimal play. KO-006 and KO-007 still tie at ρ = 5/2
   despite different options when initiating voluntarily. A losing lap
   is final even if another move would be available on a later visit.
+
+Recompute saved analyses from the original position. The [migration
+guide](#migrating-a-result) covers the new score format. The
+[English](https://gasin.github.io/tsumego-spec/v1/) and
+[Japanese](https://gasin.github.io/tsumego-spec/v1/ja/) first editions
+remain available separately.
 
 See the [board comparison](proposals/pass-loop/README.md#changes-to-public-board-examples)
 and [proof coverage](proofs/README.md) for the checked cases and limitations.
