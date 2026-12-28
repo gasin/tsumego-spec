@@ -1,0 +1,61 @@
+{
+  "size": 9,
+  "black": [
+    "ea",
+    "ab",
+    "eb",
+    "ac",
+    "bc",
+    "cc",
+    "dc",
+    "ec",
+    "bd",
+    "ae"
+  ],
+  "white": [
+    "aa",
+    "ca",
+    "bb",
+    "cb",
+    "fa",
+    "fb",
+    "fc",
+    "cd",
+    "dd",
+    "ed",
+    "fd",
+    "be",
+    "af"
+  ],
+  "targets": [
+    "ec"
+  ],
+  "q": [
+    "ba",
+    "da",
+    "db",
+    "aa",
+    "ca",
+    "ea",
+    "ab",
+    "bb",
+    "cb",
+    "eb",
+    "ac",
+    "bc",
+    "cc",
+    "dc",
+    "ec",
+    "ad",
+    "bd",
+    "ae"
+  ],
+  "defender": "black",
+  "turn": "white",
+  "name": "outer-black",
+  "expected": {
+    "attack": 3,
+    "defense": 4,
+    "rho": "7/2"
+  }
+}

@@ -1,8 +1,12 @@
 # 形式的な定義
 
+初版 1.0.0
+
 **英語正文の日本語訳** ／ [用語一覧](terminology.md)
 
+<!-- ANCHOR: board-rules -->
 ## 1. Primitives and Problem
+<!-- ANCHOR: board-section-1 -->
 
 <span class="math-inline">&#92;(w,h&#92;)</span> は碁盤の横と縦の交点数、<span class="math-inline">&#92;(X&#92;)</span> は全交点の集合とする。交点 <span class="math-inline">&#92;(q,r&#92;)</span> の座標の差の絶対値の和を <span class="math-inline">&#92;(&#92;&#124;q-r&#92;&#124;&#95;1&#92;)</span> と書く。<span class="math-inline">&#92;(A,D&#92;)</span> はそれぞれ攻め、守りで、役割の集合を <span class="math-inline">&#92;(P&#92;)</span> とする。役割 <span class="math-inline">&#92;(t&#92;)</span> の相手を <span class="math-inline">&#92;(&#92;bar t&#92;)</span>、空点を <span class="math-inline">&#92;(&#92;varnothing&#92;)</span> と書く。<span class="math-inline">&#92;(&#92;mathcal B&#95;0&#92;)</span> は空点と両役割の石を交点に割り当てたすべての石配置の集合である。
 
@@ -48,7 +52,9 @@ b_0&amp;\in B,\quad Q\subseteq X,\quad t_0\in P\\
 </div>
 
 
+<!-- ANCHOR_END: board-section-1 -->
 ## 2. Board Rules
+<!-- ANCHOR: board-section-2 -->
 
 <span class="math-inline">&#92;(a&#91;Y&#92;mapsto v&#93;&#92;)</span>：集合 <span class="math-inline">&#92;(Y&#92;)</span> の各点を <span class="math-inline">&#92;(v&#92;)</span> に更新する写像。
 
@@ -86,7 +92,9 @@ d&amp; b(q)=\varnothing\ \land\ \operatorname{Lib}_d(\operatorname{Block}_d(q))\
 </div>
 
 
+<!-- ANCHOR_END: board-section-2 -->
 ## 3. Board Termination
+<!-- ANCHOR: board-section-3 -->
 
 <span class="math-inline">&#92;(R&#92;)</span> は残存対象の代表点の集合、<span class="math-inline">&#92;(b'&#92;)</span> は着手後の石配置とする。<span class="math-inline">&#92;(Q^*&#92;)</span> は着手範囲から選んだ交点を並べた有限列の集合で、空列も含む。
 
@@ -131,6 +139,8 @@ T(b,R)=\begin{cases}
 \end{cases}
 \]
 </div>
+<!-- ANCHOR_END: board-section-3 -->
+<!-- ANCHOR_END: board-rules -->
 
 
 ## 4. Configuration and Legal Moves
@@ -296,6 +306,7 @@ v_r&amp;=\pi_r(z_j\cdots z_{n-1})
 </div>
 
 
+<!-- ANCHOR: stream-values -->
 ## 7. Valuation
 
 資源列の一つを <span class="math-inline">&#92;(x&#92;)</span>、その <span class="math-inline">&#92;(i&#92;)</span> 番目の増減を <span class="math-inline">&#92;(x&#95;i&#92;)</span> とする。有限列は末尾を 0 で補う。<span class="math-inline">&#92;(S&#95;x(n)&#92;)</span> は最初の <span class="math-inline">&#92;(n&#92;)</span> 項の累積差、<span class="math-inline">&#92;(&#92;mu(x)&#92;)</span> はその長期平均、<span class="math-inline">&#92;(&#92;beta(x)&#92;)</span> は一次補正である。<span class="math-inline">&#92;(N&#92;)</span> は平均を取る項数を表す。<span class="math-inline">&#92;(&#92;Phi(x,y)&#92;)</span> では <span class="math-inline">&#92;(x&#92;)</span> をパスの列、<span class="math-inline">&#92;(y&#92;)</span> をコウ材の列とする。比較する四つの成分は、パスの長期平均 <span class="math-inline">&#92;(&#92;mu&#95;p&#92;)</span>、コウ材の長期平均 <span class="math-inline">&#92;(&#92;mu&#95;k&#92;)</span>、パスの一次補正 <span class="math-inline">&#92;(&#92;beta&#95;p&#92;)</span>、コウ材の一次補正 <span class="math-inline">&#92;(&#92;beta&#95;k&#92;)</span> の順とする。
@@ -311,6 +322,7 @@ S_x(n)&amp;=\sum_{i=1}^n x_i\\
 \end{aligned}
 \]
 </div>
+<!-- ANCHOR_END: stream-values -->
 
 
 <span class="math-inline">&#92;(W&#92;)</span> は評価値の集合である。以下の <span class="math-inline">&#92;(a,b&#92;)</span> はそれぞれ四つの評価成分の組を表す。コウ同士の比較に使う <span class="math-inline">&#92;(&#92;le&#95;{&#92;mathrm{lex}}&#92;)</span> は、左から順に比べて最初に異なる成分で決める順序とする。
@@ -326,6 +338,7 @@ W&amp;=\{\mathrm{Dead}\}\sqcup\{\mathrm{Ko}(a)\mid a\in\mathbb Q^4\}\sqcup\{\mat
 </div>
 
 
+<!-- ANCHOR: closed-forms -->
 ### 閉形式
 
 累積資源差の和と、その累積和を使えば、極限をそのまま計算せずに評価値を求められる。<span class="math-inline">&#92;(S&#95;i&#92;)</span> は <span class="math-inline">&#92;(S&#95;x(i)&#92;)</span> の略とする。<span class="math-inline">&#92;(A&#95;n&#92;)</span> は最初の <span class="math-inline">&#92;(n&#92;)</span> 項の累積資源差の和、<span class="math-inline">&#92;(B&#95;n&#92;)</span> は最初の <span class="math-inline">&#92;(n&#92;)</span> 項の <span class="math-inline">&#92;(A&#95;i&#92;)</span> の和である。<span class="math-inline">&#92;(S&#95;0=A&#95;0=B&#95;0=0&#92;)</span> と置く。有限列では <span class="math-inline">&#92;(n&#92;)</span> は列の長さである。周期列では <span class="math-inline">&#92;(m&#92;)</span> は前置列の長さ、<span class="math-inline">&#92;(&#92;ell&gt;0&#92;)</span> は周期の長さ、<span class="math-inline">&#92;(n=m+&#92;ell&#92;)</span> は前置列と一周を合わせた長さである。周期の和は 0 なので <span class="math-inline">&#92;(S&#95;n=S&#95;m&#92;)</span> が成り立つ。
@@ -349,6 +362,7 @@ A_n=\sum_{i=1}^n S_i,\qquad B_n=\sum_{i=1}^n A_i
 </div>
 
 有限列・周期列とも値は有理数である。周期は最短の形に直す必要がない。
+<!-- ANCHOR_END: closed-forms -->
 
 ## 8. Game Semantics
 

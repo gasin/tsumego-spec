@@ -1,7 +1,10 @@
 # Formal definitions
 
+First edition 1.0.0
+
 **Normative English text** · [Terminology](terminology.md)
 
+<!-- ANCHOR: board-rules -->
 ## 1. Primitives and Problem
 
 Let <span class="math-inline">&#92;(w,h&#92;)</span> denote the width and height of the board in intersections, and let <span class="math-inline">&#92;(X&#92;)</span> be the set of intersections. For points <span class="math-inline">&#92;(q,r&#92;)</span>, the sum of the absolute coordinate differences is <span class="math-inline">&#92;(&#92;&#124;q-r&#92;&#124;&#95;1&#92;)</span>. The roles <span class="math-inline">&#92;(A,D&#92;)</span> are attacker and defender, respectively, and <span class="math-inline">&#92;(P&#92;)</span> is the set of roles. For a role <span class="math-inline">&#92;(t&#92;)</span>, the opponent is <span class="math-inline">&#92;(&#92;bar t&#92;)</span>. An empty point has value <span class="math-inline">&#92;(&#92;varnothing&#92;)</span>. The set <span class="math-inline">&#92;(&#92;mathcal B&#95;0&#92;)</span> contains all assignments of a role or an empty point to each intersection.
@@ -131,6 +134,7 @@ T(b,R)=\begin{cases}
 \end{cases}
 \]
 </div>
+<!-- ANCHOR_END: board-rules -->
 
 
 ## 4. Configuration and Legal Moves
@@ -296,6 +300,7 @@ The set <span class="math-inline">&#92;(S&#95;{&#92;mathrm{reach}}&#92;)</span> 
 </div>
 
 
+<!-- ANCHOR: stream-values -->
 ## 7. Valuation
 
 Let <span class="math-inline">&#92;(x&#92;)</span> denote a resource trace and let its event at index <span class="math-inline">&#92;(i&#92;)</span> be <span class="math-inline">&#92;(x&#95;i&#92;)</span>. A finite trace is extended by zeros. The balance <span class="math-inline">&#92;(S&#95;x(n)&#92;)</span> is the sum of the first <span class="math-inline">&#92;(n&#92;)</span> events. Its long-run mean is <span class="math-inline">&#92;(&#92;mu(x)&#92;)</span> and its first-order correction is <span class="math-inline">&#92;(&#92;beta(x)&#92;)</span>. The variable <span class="math-inline">&#92;(N&#92;)</span> counts the terms in the average. In <span class="math-inline">&#92;(&#92;Phi(x,y)&#92;)</span>, <span class="math-inline">&#92;(x&#92;)</span> is the pass trace and <span class="math-inline">&#92;(y&#92;)</span> the ko trace. The comparison order is pass mean <span class="math-inline">&#92;(&#92;mu&#95;p&#92;)</span>, ko mean <span class="math-inline">&#92;(&#92;mu&#95;k&#92;)</span>, pass correction <span class="math-inline">&#92;(&#92;beta&#95;p&#92;)</span> and ko correction <span class="math-inline">&#92;(&#92;beta&#95;k&#92;)</span>.
@@ -311,6 +316,7 @@ S_x(n)&amp;=\sum_{i=1}^n x_i\\
 \end{aligned}
 \]
 </div>
+<!-- ANCHOR_END: stream-values -->
 
 
 Let <span class="math-inline">&#92;(W&#92;)</span> be the set of game values. The symbols <span class="math-inline">&#92;(a,b&#92;)</span> denote four-component tuples. The lexicographic order <span class="math-inline">&#92;(&#92;le&#95;{&#92;mathrm{lex}}&#92;)</span> compares them at the first component at which they differ, from left to right.
@@ -326,6 +332,7 @@ W&amp;=\{\mathrm{Dead}\}\sqcup\{\mathrm{Ko}(a)\mid a\in\mathbb Q^4\}\sqcup\{\mat
 </div>
 
 
+<!-- ANCHOR: closed-forms -->
 ### Closed forms
 
 The coefficients admit finite expressions. Write <span class="math-inline">&#92;(S&#95;i&#92;)</span> for <span class="math-inline">&#92;(S&#95;x(i)&#92;)</span>. Let <span class="math-inline">&#92;(A&#95;n&#92;)</span> be the sum of the first <span class="math-inline">&#92;(n&#92;)</span> cumulative balances and <span class="math-inline">&#92;(B&#95;n&#92;)</span> the sum of the first <span class="math-inline">&#92;(n&#92;)</span> terms <span class="math-inline">&#92;(A&#95;i&#92;)</span>. Set <span class="math-inline">&#92;(S&#95;0=A&#95;0=B&#95;0=0&#92;)</span>. For a finite trace, <span class="math-inline">&#92;(n&#92;)</span> is its length. For an eventually periodic trace, <span class="math-inline">&#92;(m&#92;)</span> is the prefix length, <span class="math-inline">&#92;(&#92;ell&gt;0&#92;)</span> is the period length and <span class="math-inline">&#92;(n=m+&#92;ell&#92;)</span> is the combined length of the prefix and one period. The sum over one period is zero, so <span class="math-inline">&#92;(S&#95;n=S&#95;m&#92;)</span>.
@@ -349,6 +356,7 @@ A_n=\sum_{i=1}^n S_i,\qquad B_n=\sum_{i=1}^n A_i
 </div>
 
 Both coefficients are rational for finite and eventually periodic traces. The period need not be minimal.
+<!-- ANCHOR_END: closed-forms -->
 
 ## 8. Game Semantics
 

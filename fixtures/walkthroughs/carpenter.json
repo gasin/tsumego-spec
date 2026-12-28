@@ -1,0 +1,139 @@
+{
+  "board": {
+    "title": "A complex example",
+    "size": 9,
+    "turn": "black",
+    "defender": "black",
+    "black": [
+      "ff",
+      "gf",
+      "hf",
+      "fg",
+      "ig",
+      "fh",
+      "ih",
+      "ei",
+      "fi"
+    ],
+    "white": [
+      "hc",
+      "ic",
+      "fd",
+      "gd",
+      "hd",
+      "ee",
+      "fe",
+      "he",
+      "ef",
+      "if",
+      "eg",
+      "ch",
+      "dh",
+      "eh",
+      "gh",
+      "hh",
+      "ci",
+      "gi"
+    ],
+    "q": [
+      "id",
+      "ge",
+      "ie",
+      "ff",
+      "gf",
+      "hf",
+      "if",
+      "fg",
+      "gg",
+      "hg",
+      "ig",
+      "fh",
+      "gh",
+      "hh",
+      "ih",
+      "di",
+      "ei",
+      "fi",
+      "gi",
+      "hi",
+      "ii"
+    ],
+    "targets": [
+      "fh"
+    ]
+  },
+  "solution": {
+    "value": [
+      "1/2",
+      "0",
+      "5/2",
+      "1/4",
+      "0"
+    ],
+    "moves": {
+      "id": [
+        "-1/2",
+        "0",
+        "5/2",
+        "-1/4",
+        "0"
+      ],
+      "ge": [
+        "-1",
+        "-3/2",
+        "0",
+        "0",
+        "1/4"
+      ],
+      "ie": [
+        "1/2",
+        "0",
+        "5/2",
+        "-7/4",
+        "0"
+      ],
+      "gg": "Dead",
+      "hg": "Dead",
+      "di": [
+        "-1",
+        "-3/2",
+        "0",
+        "0",
+        "1/4"
+      ],
+      "hi": [
+        "1/2",
+        "0",
+        "5/2",
+        "1/4",
+        "0"
+      ],
+      "ii": "Dead",
+      "pass": [
+        "1/2",
+        "0",
+        "2",
+        "1/4",
+        "0"
+      ]
+    },
+    "line": [
+      "hi",
+      "ge",
+      "ie",
+      "di",
+      "pass",
+      "pass"
+    ],
+    "optimal_moves": [
+      "hi"
+    ],
+    "first_seen_at": 4,
+    "ruling": {
+      "kind": "finite",
+      "attack": 2,
+      "defense": 3
+    },
+    "reason": "balanced_pass_loop"
+  }
+}

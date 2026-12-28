@@ -1,0 +1,26 @@
+{
+  "baseline": {
+    "version": "1.0.0",
+    "commit": "590aa31ede37116a146bc103d78b4faf6a997eb3",
+    "chapter": "spec/formal-model.md",
+    "ko_fields": [
+      "mu_p",
+      "mu_k",
+      "beta_p",
+      "beta_k"
+    ],
+    "fixtures": "fixtures/board"
+  },
+  "current": {
+    "version": "2.0.0",
+    "chapter": "v2/formal-model.md",
+    "ko_fields": [
+      "mu_p",
+      "mu_k",
+      "rho",
+      "beta_p",
+      "beta_k"
+    ],
+    "fixtures": "fixtures/v2.json"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "main": {
+    "SEKI-001": ["pass", "pass"],
+    "CHOSEI-001": ["ea", "da", "fa", "ca"]
+  },
+  "auxiliary": {
+    "BENT-001": ["ab", "da", "ba", "aa", "ab", "pass", "ca"],
+    "KO-005": ["da", "ba", "aa", "pass", "db"],
+    "KO-006": ["aa", "pass", "da", "ba", "aa", "pass", "db"],
+    "KO-007": ["ad", "pass", "da", "ba", "aa", "pass", "db"]
+  }
+}
