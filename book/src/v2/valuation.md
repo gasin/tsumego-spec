@@ -1,4 +1,4 @@
-# 4. Resource valuation · v2
+# 4. Resource valuation
 
 D maximizes and A minimizes.
 

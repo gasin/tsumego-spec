@@ -1,4 +1,4 @@
-# Formal definitions · v2
+# Formal definitions
 
 **2.0.0 · Normative English text** · [Introduction](model.md)
 

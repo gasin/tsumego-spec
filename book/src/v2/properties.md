@@ -1,4 +1,4 @@
-# Mathematical properties · v2
+# Mathematical properties
 
 Section numbers refer to the [formal definitions](formal-model.md).
 

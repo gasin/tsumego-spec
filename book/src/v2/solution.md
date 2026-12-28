@@ -1,4 +1,4 @@
-# 5. Game value and optimal moves · v2
+# 5. Game value and optimal moves
 
 A settled state has value V equal to its outcome and no optimal moves. Otherwise let v(m) be the value after legal move m.
 

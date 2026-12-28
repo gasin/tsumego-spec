@@ -1,4 +1,4 @@
-# Worked examples · v2
+# Worked examples
 
 <a id="bent"></a>
 

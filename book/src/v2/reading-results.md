@@ -1,4 +1,4 @@
-# Guide to game values · v2
+# Guide to game values
 
 **Attacker passes → defender passes.** An optimal line in all three diagrams.
 

@@ -1,4 +1,4 @@
-# 3. Moves and repetition · v2
+# 3. Moves and repetition
 
 Check **board terminal → revisit → move**, in that order. Both a placement and a pass change the turn.
 

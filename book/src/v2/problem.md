@@ -1,4 +1,4 @@
-# 1. Problem input · v2
+# 1. Problem input
 
 Black to move. Triangle for the target, dashed outlines for the playable region. Coordinates start at `aa` in the upper left, column first.
 

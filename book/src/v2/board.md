@@ -1,4 +1,4 @@
-# 2. Board rules and termination · v2
+# 2. Board rules and termination
 
 ## Placement
 

@@ -1,4 +1,4 @@
-# Auxiliary game and delay · v2
+# Auxiliary game and delay
 
 **Trigger**　Both players pass equally often, at least once each. Neither pays.
 

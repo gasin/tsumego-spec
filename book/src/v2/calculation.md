@@ -1,4 +1,4 @@
-# Finite evaluation · v2
+# Finite evaluation
 
 This procedure evaluates the auxiliary game in [sections 8–10 of the formal definitions](formal-model.md#8-auxiliary-game). Establish capture first, then compute delays or test escape as needed. See [mathematical properties](properties.md) for the correspondence between strategies and finite proofs.
 

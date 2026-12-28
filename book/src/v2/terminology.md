@@ -1,4 +1,4 @@
-# Terminology · v2
+# Terminology
 
 ## Board and problem
 
