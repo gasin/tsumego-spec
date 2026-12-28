@@ -81,9 +81,10 @@ ends sooner and KO-005 changes its threat components. See the
 
 ## Release procedure
 
-Keep one repository. Preserve the published chapter paths for v1 and
-put successor chapters under `v2/` in both editions. Keep the v1 evaluator
-and expectations available during migration. Shared board primitives
+Build v2 at the site root and v1 separately under `/v1/`. Each has its
+own Japanese translation under `ja/`. Old v1 chapter URLs forward to the
+archive, preserving section links. Keep the v1 evaluator and expectations
+available during migration. Shared board primitives
 need regression coverage under both sets of rules.
 
 Check both editions, fixtures, reference calculations and Lean proofs

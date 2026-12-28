@@ -1,6 +1,6 @@
 # 形式的な定義 · v2
 
-**2.0.0 · 英語正文の日本語訳** ／ [はじめに](model.md) ／ [初版（1.0.0）](../spec/formal-model.md)
+**2.0.0 · 英語正文の日本語訳** ／ [はじめに](model.md)
 
 [用語一覧](terminology.md) · [再訪](#6-first-revisit) · [補助ゲーム](#8-auxiliary-game) · [遅延評価](#9-delay) · [裁定](#10-adjudication) · [解](#11-solution)
 

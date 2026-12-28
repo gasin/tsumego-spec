@@ -8,8 +8,8 @@ from book.scripts.build import BOOK, TRANSLATION
 ENGLISH = BOOK / "src"
 
 
-def chapters(root):
-    summary = (root / "SUMMARY.md").read_text(encoding="utf-8")
+def chapters(root, filename):
+    summary = (root / filename).read_text(encoding="utf-8")
     return re.findall(r"\]\(([^)]+\.md)\)", summary)
 
 
@@ -27,18 +27,24 @@ def diagrams(text):
 
 class EditionTests(unittest.TestCase):
     def test_chapter_order_and_files(self):
-        paths = chapters(ENGLISH)
-        self.assertEqual(paths, chapters(TRANSLATION))
+        paths = []
+        for summary in ("SUMMARY.md", "SUMMARY-v1.md"):
+            volume = chapters(ENGLISH, summary)
+            self.assertTrue(volume)
+            self.assertEqual(volume, chapters(TRANSLATION, summary))
+            for path in volume:
+                self.assertEqual(path.startswith("v2/"), summary == "SUMMARY.md", path)
+            paths.extend(volume)
         for root in (ENGLISH, TRANSLATION):
             files = [
                 p.relative_to(root).as_posix()
                 for p in root.rglob("*.md")
-                if p.name != "SUMMARY.md"
+                if p.name not in ("SUMMARY.md", "SUMMARY-v1.md")
             ]
             self.assertCountEqual(paths, files)
 
     def test_formulas_and_examples(self):
-        for path in chapters(ENGLISH):
+        for path in chapters(ENGLISH, "SUMMARY.md") + chapters(ENGLISH, "SUMMARY-v1.md"):
             with self.subTest(path=path):
                 en, ja = [
                     (root / path).read_text(encoding="utf-8")

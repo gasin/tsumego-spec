@@ -1,6 +1,6 @@
 # Formal definitions
 
-First edition 1.0.0 · [Pass loops and delay (2.0.0)](../v2/model.md)
+First edition 1.0.0
 
 **Normative English text** · [Terminology](terminology.md)
 

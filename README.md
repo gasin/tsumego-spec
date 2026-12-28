@@ -10,7 +10,7 @@ positions in terms of passes and ko threats.
 pass loop without a paid recapture triggers an auxiliary game. Its result
 distinguishes seki, bent four and ten-thousand-year ko.
 
-[What's new in v2](book/src/v2/model.md) · [First edition](book/src/introduction.md) · [Migration and release policy](VERSIONING.md)
+[Introduction](book/src/v2/model.md) · [First edition](book/src/introduction.md) · [Migration and release policy](VERSIONING.md)
 
 ## Repository contents
 
@@ -71,7 +71,8 @@ The [Japanese translation](book/ja/) follows the same chapter structure.
 In case of a discrepancy, the English formal definitions take precedence.
 
 The build requires [mdBook 0.5.4](https://github.com/rust-lang/mdBook/releases/tag/v0.5.4).
-It publishes English at the site root and Japanese under `/ja/`.
+It publishes English at the site root and Japanese under `/ja/`. The first
+edition has separate books at `/v1/` and `/v1/ja/` with their own search indexes.
 
 ```sh
 python3 -m book.scripts.build

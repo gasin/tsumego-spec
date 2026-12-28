@@ -35,6 +35,13 @@ def main():
     for index in (root / "index.html", root / "ja/index.html"):
         if index not in pages or "v2/formal-model.html" not in pages[index].links:
             raise ValueError(f"Missing v2 entry point in {index}")
+    for volume in (root, root / "ja", root / "v1", root / "v1/ja"):
+        current = volume in (root, root / "ja")
+        marker = "1.0.0" if current else "2.0.0"
+        search, = volume.glob("searchindex-*.js")
+        for path in (volume / "index.html", volume / "print.html", volume / "toc.html", search):
+            if marker in path.read_text(encoding="utf-8"):
+                raise ValueError(f"Unexpected edition {marker} in {path}")
     for path, page in pages.items():
         for ref in page.links:
             url = urlsplit(ref)

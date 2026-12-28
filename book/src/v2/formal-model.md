@@ -1,6 +1,6 @@
 # Formal definitions · v2
 
-**2.0.0 · Normative English text** · [Introduction](model.md) · [First edition (1.0.0)](../spec/formal-model.md)
+**2.0.0 · Normative English text** · [Introduction](model.md)
 
 [Terminology](terminology.md) · [First revisit](#6-first-revisit) · [Auxiliary game](#8-auxiliary-game) · [Delay](#9-delay) · [Adjudication](#10-adjudication) · [Solution](#11-solution)
 
