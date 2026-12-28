@@ -95,9 +95,7 @@ class VersionTests(unittest.TestCase):
     def test_cli(self):
         cli = [sys.executable, "-m", "reference"]
         output = subprocess.check_output(cli + ["KO-005"], cwd=ROOT, text=True)
-        for edition in ("src", "ja"):
-            page = ROOT / "book" / edition / "v2" / "sample-solver.md"
-            self.assertIn(output.strip(), page.read_text(encoding="utf-8"))
+        self.assertIn(output.strip(), (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertIn(CURRENT["version"], output)
         legacy = subprocess.check_output(
             cli + ["--spec", BASE["version"], "KO-001"], cwd=ROOT, text=True
