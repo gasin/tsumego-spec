@@ -27,6 +27,6 @@ The stones and turn match in ① and ③, but the ko ban differs. Only when Whit
 
 The **prefix** ends with White’s first pass. The **lap** ② → ③ → ② consists of Black’s pass and White’s next pass. White passed twice in total, but each player passed just once in the lap. The pass balance is zero and neither player spent a threat.
 
-This triggers the [auxiliary ruling](auxiliary.md). The defender-start delay is +∞, so Black lives. In the [optimal line](examples.md#ko), White spends a threat to recapture at B4 instead of passing the first time.
+This triggers the [auxiliary ruling](auxiliary.md). The defender-start delay is +∞, so Black lives. In the [optimal line](examples.md#ko/main/3), White spends a threat to recapture at B4 instead of passing the first time.
 
 Formal definitions · [§4 Legal moves](formal-model.md#4-configuration-and-legal-moves) · [§5 Resources and history](formal-model.md#5-resources-and-history) · [§6 First revisit](formal-model.md#6-first-revisit) · [§10 Adjudication](formal-model.md#10-adjudication)

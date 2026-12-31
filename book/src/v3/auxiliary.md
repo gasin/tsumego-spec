@@ -51,7 +51,7 @@ After White D9 and Black B9, White spends the first threat to recapture at A9. T
 | White to play, a | 0 | 1 + 0 = 1 |
 | Black to play, d, starting with a pass | 1 | 1 + 1 = 2 |
 
-Black’s pass after White A9 comes after the first payment and does not count.
+[Black’s pass after White A9](examples.md#mannen/aux/4) comes after the first payment and does not count.
 
 ## Guaranteed capture {#kill}
 

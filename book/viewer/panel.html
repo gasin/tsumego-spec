@@ -1,24 +1,24 @@
-<section aria-label="例題ビューア">
+<section aria-label="{viewer}">
   <div class="picker">
-    <select id="choose" aria-label="例題の選択"></select>
-    <button id="before" aria-label="前の例題" title="前の例題"></button>
-    <button id="after" aria-label="次の例題" title="次の例題"></button>
+    <select id="choose" aria-label="{choose}"></select>
+    <button id="before" aria-label="{before}" title="{before}"></button>
+    <button id="after" aria-label="{after}" title="{after}"></button>
   </div>
   <div class="stage">
     <div class="player">
       <svg id="board" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
-      <input type="range" min="0" value="0" id="track" aria-label="手数" />
+      <input type="range" min="0" value="0" id="track" aria-label="{track}" />
       <div class="controls">
-        <button id="start" aria-label="初期局面" title="初期局面"></button>
-        <button id="prev" aria-label="一手戻る" title="一手戻る（←）"></button>
-        <button id="next" aria-label="一手進む" title="一手進む（→）"></button>
-        <button id="end" aria-label="最終局面" title="最終局面"></button>
+        <button id="start" aria-label="{start}" title="{start}"></button>
+        <button id="prev" aria-label="{prev}" title="{prev} (←)"></button>
+        <button id="next" aria-label="{next}" title="{next} (→)"></button>
+        <button id="end" aria-label="{end}" title="{end}"></button>
       </div>
     </div>
     <div>
       <div class="tabs">
-        <button id="main">正解手順</button>
-        <button id="aux">万年判定</button>
+        <button id="main">{main}</button>
+        <button id="aux">{aux}</button>
         <span id="number"></span>
       </div>
       <div aria-live="polite" aria-atomic="true">
@@ -26,18 +26,18 @@
         <p id="comment"></p>
       </div>
       <dl>
-        <dt>最善初手</dt>
+        <dt>{best}</dt>
         <dd id="best"></dd>
-        <dt>初期局面の値</dt>
+        <dt>{result}</dt>
         <dd id="result"></dd>
       </dl>
       <div class="links">
-        <a id="golver" target="_blank" rel="noopener noreferrer">Golver で開く</a>
+        <a id="golver" target="_blank" rel="noopener noreferrer">{golver}</a>
       </div>
     </div>
   </div>
   <div class="legend">
-    <span>△ 生存対象</span><span><b class="area">⬚</b> 着手範囲</span>
-    <span><b>○</b> 直前の着手</span><span><b>K</b> コウ禁</span>
+    <span>△ {target}</span><span><b class="area">⬚</b> {region}</span>
+    <span><b>○</b> {last}</span><span><b>K</b> {ko}</span>
   </div>
 </section>

@@ -23,8 +23,8 @@ White attacks and Black defends in both diagrams. Consider the auxiliary ruling 
 
 Start with White to move in the auxiliary game. When White uses a threat to force capture, the delay equals one plus the number of times Black passed before White’s first payment.
 
-- In [ten-thousand-year ko](examples.md#mannen), play goes White D9, Black B9, White A9. Black has no pass before White spends a threat at A9, so δ(a) = 1.
-- In [ten-thousand-year ko 2](examples.md#mannen-2), White first plays A9 and **Black passes**. The same three moves follow. Black has passed once before White’s first payment, so δ(a) = 2.
+- In [ten-thousand-year ko](examples.md#mannen/aux/3), play goes White D9, Black B9, White A9. Black has no pass before White spends a threat at A9, so δ(a) = 1.
+- In [ten-thousand-year ko 2](examples.md#mannen-2/aux/5), White first plays A9 and **Black passes**. The same three moves follow. Black has passed once before White’s first payment, so δ(a) = 2.
 
 With Black to move, Black can start with one extra pass in either position.
 

@@ -1,0 +1,75 @@
+{
+  "seki": [
+    "Can Black capture the white stone marked △? Black has three optimal openings. This line shows what happens when both players wait.",
+    "Black passes. If White plays B2 or D1, Black can capture without spending a ko threat.",
+    "White passes too, restoring the initial position. In the auxiliary ruling, Black cannot force capture even with exclusive access to ko threats. The defender-start delay is infinite, so White lives."
+  ],
+  "ko": [
+    "White attacks and Black defends. Watch who spends the first ko threat.",
+    "White plays B4. Black can capture this stone immediately at C4.",
+    "Black captures at C4. White now needs a ko threat to recapture at B4. The cycle starts here.",
+    "White spends a ko threat to recapture at B4. Since the attacker pays first, the threat balance is +1 for Black.",
+    "Black spends a threat to recapture, restoring the position after move 2. The running threat balance alternates between 1 and 0, averaging 1/2. Neither player passes, so U = 0."
+  ],
+  "two-stage": [
+    "Black defends using two kos. Follow the passes and the ko threats to see how each contributes to the score.",
+    "Black plays A5 and captures the white stone at B5. The first ko forms in the upper left corner.",
+    "White spends a ko threat to recapture at B5. The threat balance is +1 for Black.",
+    "Black passes. This lifts the ko ban at A5 and gives Black a move elsewhere on the board.",
+    "White plays C4 and captures the black stone at B4. The fight shifts to the second ko.",
+    "Black spends a threat to recapture at B4. Each player has now spent one threat, bringing the balance back to 0.",
+    "White passes, lifting the ko ban and restoring the initial position. Both the pass balance and the threat balance alternate between 1 and 0. Each averages 1/2."
+  ],
+  "mannen": [
+    "White can wait in ten-thousand-year ko or start a direct ko. D9 and D8 give White the same score.",
+    "White fills a liberty at D9 to start the fight. Passing would give U = 1/4. As the attacker, White wants a lower value.",
+    "Black plays B9 and captures the white stone at A9. White needs a ko threat to recapture immediately.",
+    "White spends the first ko threat to recapture at A9. The ko ban moves to B9.",
+    "Black spends a threat to restore the position after move 2. This direct ko has no passes, so U = 0. White prefers this to the 1/4 from passing."
+  ],
+  "mannen-2": [
+    "Compared with the first ten-thousand-year ko, A9 is empty and Black occupies B9. If White starts the fight now, Black has time to pass once.",
+    "White waits by passing. Since White passes first, the pass balance is −1 for Black, the defender.",
+    "Black passes too, restoring the initial position. The auxiliary delays are 2 and 3, so U = −1/2 + 5/4 = 3/4. White prefers this to the 1 from playing A9."
+  ],
+  "bent": [
+    "Playing A8 now leads to ko. If Black passes and White also passes, the auxiliary ruling applies.",
+    "Black passes. If White passes too, the stones and the turn will be the same as at the start.",
+    "In the auxiliary game, Black can wait as long as White waits, then attack once White loses access to ko threats. Black can force capture for any finite time limit, so White dies."
+  ],
+  "chosei": [
+    "Black to play. Only C9 saves the marked black stone. Watch how the players take turns capturing pairs of stones.",
+    "Black plays C9. White can now capture two black stones along the top edge by playing E9.",
+    "White plays E9 and captures C9 and D9. Capturing two stones leaves no ko ban at D9.",
+    "Black plays back at D9, capturing the white stones at E9 and F9. White can play F9 immediately.",
+    "White plays F9. The stones, turn, ko ban and surviving targets all match the initial position. The cycle contains no passes or ko payments, so Black lives."
+  ],
+  "mannen-aux": [
+    "After two passes, consider the auxiliary game in which only White can use ko threats. How long can Black delay White’s first payment?",
+    "White plays D9. If Black passes now, White can capture at D8 without spending a threat.",
+    "Black plays B9, forcing White to spend a threat.",
+    "White spends the first threat. Black has made no passes so far, so the attacker-start delay is 1.",
+    "Black has no threats and cannot recapture at B9. This pass comes after White’s first payment, so it does not count toward the delay.",
+    "White captures the target at D8. With Black to move at the start, Black could pass once more. The two delays are 1 and 2, giving resistance 3/2."
+  ],
+  "mannen-2-aux": [
+    "Only White can use ko threats. Count how many times Black can pass before White spends the first threat.",
+    "White plays A9 and captures the black stone at B9. Black has no threats and cannot recapture immediately.",
+    "Black passes, lifting the ko ban. This is the first ten-thousand-year ko position with White to move.",
+    "White plays D9. If Black waits, White can capture at D8.",
+    "Black plays B9 and captures the white stone at A9, forcing White to spend a threat.",
+    "White spends the first threat. Black has already passed once, so the attacker-start delay is 2.",
+    "Black passes. This pass comes after White’s first payment, so it does not count.",
+    "White captures at D8. With Black to move at the start, Black could pass once more. The two delays are 2 and 3, giving resistance 5/2."
+  ],
+  "bent-aux": [
+    "Suppose White’s access to ko threats has expired. Black can now capture White without spending a single threat.",
+    "Black connects the corner stones at A8.",
+    "White plays D9 and takes four black stones in the corner. Black can play inside the space they leave.",
+    "Black plays B9 to spoil White’s eye shape.",
+    "White plays A9 in the corner. Black can capture this stone at A8.",
+    "Black captures one stone at A8. Here δ = 0. If White could use threats for one more move, White could recapture at A9 and reach a position with δ = 1.",
+    "White cannot recapture and passes, giving Black the move.",
+    "Black captures White at C9 without spending a threat. This is why Black waits for White’s access to threats to expire before starting the fight."
+  ]
+}

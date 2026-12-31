@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urlsplit
 
 from .build import SITE
+from .example_viewer import PROBLEMS
 
 
 class Page(HTMLParser):
@@ -35,6 +36,13 @@ def main():
     for index in (root / "index.html", root / "ja/index.html"):
         if index not in pages or "v3/state.html" not in pages[index].links:
             raise ValueError(f"Missing v3 entry point in {index}")
+        viewer = index.parent / "v3/examples.html"
+        if not {"example-board", "example-panel", "example-data", "example-labels"} <= pages[viewer].anchors:
+            raise ValueError(f"Missing example viewer in {viewer}")
+        toc = (index.parent / "toc.html").read_text(encoding="utf-8")
+        for slug, *_ in PROBLEMS:
+            if f'href="v3/examples.html#{slug}"' not in toc:
+                raise ValueError(f"Missing example link for {slug} in {index.parent}")
     for volume, version in (
         (root, "3.0.0"), (root / "ja", "3.0.0"),
         (root / "v2", "2.0.0"), (root / "ja/v2", "2.0.0"),

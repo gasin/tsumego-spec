@@ -217,7 +217,7 @@ Kill(x) denotes [guaranteed capture](auxiliary.md#kill) from configuration x. Th
 
 By the inclusions above, <span class="math-inline">&#92;(&#92;operatorname{Kill}(x)&#92;)</span> implies <span class="math-inline">&#92;(&#92;delta(x)=0&#92;)</span>. The converse fails.
 
-In [bent four](examples.md#bent), play Black A8, White D9, Black B9, White A9, Black A8. With no threats for White, Black can capture without paying, so δ = 0. If White can pay for just one more move, White can recapture at A9 instead of passing and [escape](calculation.md#escape) to a position with δ = 1. Thus Kill fails at the position after move five.
+In [bent four](examples.md#bent/aux/5), play Black A8, White D9, Black B9, White A9, Black A8. With no threats for White, Black can capture without paying, so δ = 0. If White can pay for just one more move, White can recapture at A9 instead of passing and [escape](calculation.md#escape) to a position with δ = 1. Thus Kill fails at the position after move five.
 
 [Finite evaluation](calculation.md) · [A stationary strategy without knowing the deadline](properties.md#expiry)
 
