@@ -19,26 +19,26 @@
 
 両開始局面を含む有限な局面集合 <span class="math-inline">&#92;(Y&#92;)</span> を取る。非終端からはコウ材を使う手も含め、全合法手の遷移先を <span class="math-inline">&#92;(Y&#92;)</span> に含める。以下の集合はすべて <span class="math-inline">&#92;(Y&#92;)</span> 上で考える。
 
-合法手集合 <span class="math-inline">&#92;(U(c)&#92;)</span> と着手の成功条件 <span class="math-inline">&#92;(E(c,m)&#92;)</span> から、攻めが成功を保証できる局面を求める。
+合法手集合 <span class="math-inline">&#92;(&#92;operatorname{Moves}(c)&#92;)</span> と着手の成功条件 <span class="math-inline">&#92;(E(c,m)&#92;)</span> から、攻めが成功を保証できる局面を求める。
 
 <div class="math-display">
 \[
-c\in\operatorname{Pre}(U,E)\iff
+c\in\operatorname{Pre}(\operatorname{Moves},E)\iff
 \begin{cases}
 \text{true}&amp;T(c)=\mathrm{Dead}\\
 \text{false}&amp;T(c)=\mathrm{Alive}\\
-\exists m\in U(c):E(c,m)&amp;T(c)=\bot,\ t(c)=A\\
-\forall m\in U(c):E(c,m)&amp;T(c)=\bot,\ t(c)=D
+\exists m\in \operatorname{Moves}(c):E(c,m)&amp;T(c)=\bot,\ t(c)=A\\
+\forall m\in \operatorname{Moves}(c):E(c,m)&amp;T(c)=\bot,\ t(c)=D
 \end{cases}
 \]
 </div>
 
-双方ともコウ材を使えないときの合法手を <span class="math-inline">&#92;(U&#95;0&#92;)</span>、攻めだけ、守りだけが使えるときの合法手をそれぞれ <span class="math-inline">&#92;(U&#95;A,U&#95;D&#92;)</span> とする。遷移先の判定を次のように略記する。
+双方ともコウ材を使えないときの合法手を <span class="math-inline">&#92;(&#92;operatorname{Moves}&#95;0&#92;)</span>、攻めだけ、守りだけが使えるときの合法手をそれぞれ <span class="math-inline">&#92;(&#92;operatorname{Moves}&#95;A,&#92;operatorname{Moves}&#95;D&#92;)</span> とする。遷移先の判定を次のように略記する。
 
 <div class="math-display">
 \[
 E_Z(c,m)\iff \tau(c,m)\in Z,\qquad
-\operatorname{Pre}_i(Z)=\operatorname{Pre}(U_i,E_Z)
+\operatorname{Pre}_i(Z)=\operatorname{Pre}(\operatorname{Moves}_i,E_Z)
 \]
 </div>
 
@@ -90,7 +90,7 @@ y\in C&amp;\operatorname{pay}(c,m)\\
 y\in L_k&amp;t(c)=D,\ m=\mathrm{Pass}\\
 y\in Z&amp;\text{otherwise}
 \end{cases}\\
-L_{k+1}&amp;=\operatorname{lfp}_Z\operatorname{Pre}(U_A,E_{k+1,Z})
+L_{k+1}&amp;=\operatorname{lfp}_Z\operatorname{Pre}(\operatorname{Moves}_A,E_{k+1,Z})
 \end{aligned}
 \]
 </div>
@@ -120,6 +120,8 @@ x\notin C\iff\delta(x)=+\infty
 
 有限列では末尾に 0 を繰り返し、ℓ = 1 とする。このとき μ は最終収支に等しい。パスとコウ材に別々にこの式を適用し、[第7節](formal-model.md#7-resource-valuation)の U を計算する。
 
+以下の付録では、証明やソルバの実装に使える別の定式化と部分探索を扱う。
+
 <a id="appendix-a"></a>
 
 ## 付録 A. 同値な不動点による定式化
@@ -133,7 +135,7 @@ x\notin C\iff\delta(x)=+\infty
 <div class="math-display">
 \[
 \begin{aligned}
-L_k &amp;= \operatorname{Pre}(U_A,H_k),\quad k\in\mathbb N_0\\
+L_k &amp;= \operatorname{Pre}(\operatorname{Moves}_A,H_k),\quad k\in\mathbb N_0\\
 H_k(c,m)&amp;\iff\begin{cases}
 k&gt;0\ \land\ \exists j\in\mathbb N_0:\ y\in L_j &amp; \operatorname{pay}(c,m)\\
 y\in L_{\max(0,k-1)} &amp; t(c)=D,\ m=\mathrm{Pass}\\

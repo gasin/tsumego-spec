@@ -1,61 +1,32 @@
-# 3. Moves and repetition
+# First revisit
 
-Check **board terminal → revisit → move**, in that order. Both a placement and a pass change the turn.
+Two configurations are identical when they have the same **stones, turn, ko ban and surviving targets**. The main game ends the first time it returns to an earlier configuration. This is the **first revisit**.
 
-## When does a configuration repeat?
+## When the ko ban differs
 
-End the main game at the first repeat of all four fields.
-
-<div class="math-display">
-\[
-c=(b,t,K,R)
-\]
-</div>
-
-`b` stones　`t` turn　`K` ko ban　`R` surviving targets
-
-## Direct ko · Passing clears the ban
+In this direct ko, consider what happens if both players pass after White B4 and Black C4.
 
 <div class="boards">
-<figure class="board"><img src="../assets/KO-001.svg" alt="White to play"><figcaption>White to play</figcaption></figure>
-<figure class="board"><img src="../assets/KO-001-1.svg" alt="White ba"><figcaption>White ba</figcaption></figure>
-<figure class="board"><img src="../assets/KO-001-2.svg" alt="Black ca · K marks the ban"><figcaption>Black ca · K marks the ban</figcaption></figure>
+<figure class="board"><img src="../assets/v3-KO-001.svg" alt="White to play"><figcaption>White to play</figcaption></figure>
+<figure class="board"><img src="../assets/v3-KO-001-1.svg" alt="White B4"><figcaption>White B4</figcaption></figure>
+<figure class="board"><img src="../assets/v3-KO-001-2.svg" alt="Black C4 · K marks the ban"><figcaption>Black C4 · K marks the ban</figcaption></figure>
 </div>
+
+Immediately after Black C4, White must spend a ko threat to recapture at B4. White’s pass clears the ban. If Black passes too, White can now play B4 without a threat.
 
 | Last move | Turn | Ban | Configuration |
 | --- | --- | --- | --- |
-| Black ca | White | ba | ① |
+| Black C4 | White | B4 | ① |
 | White pass | Black | None | ② |
 | Black pass | White | None | ③ ≠ ① |
 | White pass | Black | None | ② recurs |
 
-The **prefix** ends at ②. The **lap** is ② → ③ → ②.
+The stones and turn match in ① and ③, but the ko ban differs. Only when White passes a second time does the game return to ②.
 
-## Lap balance
+## Prefix and lap
 
-Positive changes favor the defender.
+The **prefix** ends with White’s first pass. The **lap** ② → ③ → ② consists of Black’s pass and White’s next pass. White passed twice in total, but each player passed just once in the lap. The pass balance is zero and neither player spent a threat.
 
-<div class="math-display">
-\[
-\begin{aligned}
-\Delta_p&amp;=P_D-P_A\\
-\Delta_k&amp;=T_A-T_D
-\end{aligned}
-\]
-</div>
+This triggers the [auxiliary ruling](auxiliary.md). The defender-start delay is +∞, so Black lives. In the [optimal line](examples.md#ko), White spends a threat to recapture at B4 instead of passing the first time.
 
-P counts passes and T counts payments. A attacks and D defends.
-
-## Ruling
-
-Use the first matching row.
-
-| Condition | Ruling |
-| --- | --- |
-| Δp ≠ 0 | Positive gives Alive, negative gives Dead |
-| Δk ≠ 0 | Positive gives Alive, negative gives Dead |
-| Any payment | Ko with ρ = 0 |
-| Any pass | [Auxiliary game](auxiliary.md) |
-| Otherwise | Alive |
-
-Only the lap determines the balance. The [ko score](valuation.md) also uses the prefix.
+Formal definitions · [§4 Legal moves](formal-model.md#4-configuration-and-legal-moves) · [§5 Resources and history](formal-model.md#5-resources-and-history) · [§6 First revisit](formal-model.md#6-first-revisit) · [§10 Adjudication](formal-model.md#10-adjudication)

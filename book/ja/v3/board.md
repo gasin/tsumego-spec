@@ -1,38 +1,29 @@
-# 2. 盤面規則と終端
+# 終端判定
 
-## 盤上着手
+主ゲームでは、まず盤面と残っている生存対象を見て、死活が確定したかを調べる。これを**盤面終端**の判定という。
 
-1. 着手範囲の空点に石を置く。
-2. 呼吸点を失った相手の連をすべて取る。
-3. 自分の打った石を含む連に呼吸点がなければ自殺手。着手は無効。
+- **死に**　生存対象がすべて取られた。
+- **生き**　残っている生存対象のうち、一つでも無条件生になった。
 
-連と呼吸点は盤全体で調べる。
+どちらにも当てはまらなければ、[初回再訪](state.md)かどうかを調べる。再訪なら一周の手順から裁定し、再訪でなければ次の手に進む。
 
-<div class="boards">
-<figure class="board"><img src="../../src/assets/CAP-001.svg" alt="着手前"><figcaption>着手前</figcaption></figure>
-<figure class="board"><img src="../../src/assets/CAP-001-1.svg" alt="黒 ab：白 aa を捕獲"><figcaption>黒 ab：白 aa を捕獲</figcaption></figure>
-</div>
+## 最後の対象が取られたとき
 
-## コウ禁
-
-直前の石配置に戻す着手には、コウ材が一つ要る。パスでコウ禁は消える。
-
-| ゲーム | コウ材を使える側 |
-| --- | --- |
-| 主ゲーム | 双方 |
-| [遅延評価](auxiliary.md#delay) | 攻めのみ |
-| [捕獲保証](auxiliary.md#kill) | 守りのみ。コウ材はいずれ尽きる |
-
-## 盤面終端
-
-- **死に**　すべての対象が取られた。同じ点に置き直しても対象は復活しない。
-- **生き**　残る対象の一つ以上が無条件生。
-
-無条件生とは、攻めだけが何手続けて打っても取れないこと。コウ禁と再訪は無視する。
+[着手範囲](problem.md)の例で、白 A3 だけを生存対象とする。黒が A2 に打てる図では、白は次の一手で取れるが、まだ盤上に残っている。**死にが確定するのは黒が実際に取った時点**である。
 
 <div class="boards">
-<figure class="board"><img src="../../src/assets/EXT-001.svg" alt="外部呼吸点 ab は着手範囲外のため埋められない"><figcaption>外部呼吸点 ab は着手範囲外のため埋められない</figcaption></figure>
-<figure class="board"><img src="../../src/assets/LIVE-001.svg" alt="二眼"><figcaption>二眼</figcaption></figure>
+<figure class="board"><img src="../../src/assets/v3-CAP-001.svg" alt="白 A3 の最後の呼吸点は A2"><figcaption>黒番。盤面だけでは未確定</figcaption></figure>
+<figure class="board"><img src="../../src/assets/v3-CAP-001-1.svg" alt="黒が A2 に打って白 A3 を取った"><figcaption>黒 A2。生存対象がなくなり死に</figcaption></figure>
 </div>
 
-参考　[Benson (1976), *Life in the Game of Go*](https://webdocs.cs.ualberta.ca/~games/go/seminar/2002/020717/benson.pdf)
+## 無条件生
+
+守りが一手も打たず、攻めだけが何手続けて打っても取れない連は**無条件生**である。この判定ではコウ禁を無視し、着手範囲と捕獲・自殺手の規則に従う。
+
+<div class="boards">
+<figure class="board"><img src="../../src/assets/v3-LIVE-001.svg" alt="一つにつながった白石が C5 と E5 を別々に囲んでいる"><figcaption>白は C5 と E5 に二眼があり、すでに生き</figcaption></figure>
+</div>
+
+黒が白の外側の呼吸点をすべて埋めたとする。黒が C5 に打とうとしても、白にはまだ E5 が残る。白を取れず、C5 の黒石に呼吸点がないので自殺手になる。先に E5 に打っても同じで、黒はどちらの眼にも打てない。
+
+形式的な定義　[§2 盤上着手](formal-model.md#2-board-rules) · [§3 盤面終端](formal-model.md#3-board-termination) · [§11 解](formal-model.md#11-solution)

@@ -2,7 +2,15 @@
 
 <a id="補助ゲームと遅延評価"></a>
 
-**適用条件**　一周で双方が同じ回数パスし（各1回以上）、コウ材を使わなかった場合。
+[初回再訪](state.md)までの一周で、双方が同じ回数パスし（各 1 回以上）、どちらもコウ材を使わなかったときに**万年判定**を行う。コウ材を使える側と条件を変えた補助ゲームで、攻めが必ず取れるかを調べる。
+
+例えば、双方のパスで元に戻る手順でも、次の三つの例では結果が分かれる。
+
+| 例題 | 守り番から調べた結果 | 裁定 |
+| --- | --- | --- |
+| [セキ](examples.md#seki) | 攻めだけがコウ材を使えても取り切れない | 生き |
+| [隅の曲がり四目](examples.md#bent) | 守りだけがコウ材を使えても、期限が有限なら必ず取れる | 死に |
+| [万年コウ](examples.md#mannen) | 攻めだけがコウ材を使える場合、コウ材を使えば取れるが、使わずには取れない | コウ |
 
 ## 二つの開始局面
 
@@ -33,29 +41,29 @@
 
 ## 万年コウ　白が攻め、黒が守り
 
-赤丸は直前の手、K はコウ禁。③ で白がコウ材を使う。
+白 D9、黒 B9 と進むと、白は A9 に取り返すために初めてコウ材を使う。赤丸は直前の着手、K はコウ禁を示す。
 
-<div class="line-diagrams">
-<figure class="board"><img src="../../src/assets/v2-mannen-0.svg" alt="開始　白番"><figcaption>開始　白番</figcaption></figure>
-<figure class="board"><img src="../../src/assets/v2-mannen-1.svg" alt="① 白 da"><figcaption>① 白 da</figcaption></figure>
-<figure class="board"><img src="../../src/assets/v2-mannen-2.svg" alt="② 黒 ba"><figcaption>② 黒 ba</figcaption></figure>
-<figure class="board"><img src="../../src/assets/v2-mannen-3.svg" alt="③ 白 aa・コウ材使用"><figcaption>③ 白 aa・コウ材使用</figcaption></figure>
-<figure class="board"><img src="../../src/assets/v2-mannen-4.svg" alt="④ 黒パス"><figcaption>④ 黒パス</figcaption></figure>
-<figure class="board"><img src="../../src/assets/v2-mannen-5.svg" alt="⑤ 白 db・捕獲"><figcaption>⑤ 白 db・捕獲</figcaption></figure>
+<div class="boards">
+<figure class="board"><img src="../../src/assets/v3-mannen-2.svg" alt="黒 B9 の後、A9 がコウ禁"><figcaption>黒 B9 で白一子を取る</figcaption></figure>
+<figure class="board"><img src="../../src/assets/v3-mannen-3.svg" alt="白がコウ材を使って A9 に取り返した局面"><figcaption>白 A9 でコウ材を使う</figcaption></figure>
 </div>
 
-| 開始 | ③ 前のパス | 遅延評価 |
+| 開始局面 | 白が最初にコウ材を使う前の黒のパス | 遅延評価 |
 | --- | ---: | ---: |
 | 白番 a | 0 回 | 1 + 0 = 1 |
-| 黒番 d → パス | 1 回 | 1 + 1 = 2 |
+| 黒番 d で黒が先にパス | 1 回 | 1 + 1 = 2 |
 
-④ は③の後なので数えない。[他の応手との比較](examples/mannen.md)
+[白 A9 の後の黒パス](examples.md#mannen/aux/4)は、白がコウ材を使った後なので数えない。
 
-## 捕獲保証 Kill {#kill}
+## 捕獲保証 {#kill}
 
-今度は**守りだけ**がコウ材を使える。守りのコウ材は、使わずに待っていてもいずれ尽きる。いつ尽きても攻めが必ず取れるなら、Kill が成り立つ。
+守り番の δ が 0 のときは、守りだけにコウ材の使用を認めても攻めが必ず取れるかを調べる。
 
-[隅の曲がり四目](examples/bent.md)では、黒は白のコウ材が尽きるまで待ってから仕掛けられる。
+守りは最初の N 手の間、何度でもコウ材を使える。双方の着手を通算し、パスも 1 手と数える。期限が切れても対局は続く。
+
+どの有限の期限を選んでも、攻めが最終的にすべての生存対象を取れることを**捕獲保証**という。
+
+例えば[隅の曲がり四目](examples.md#bent)では、白がパスして待つ間は黒もパスで待てる。白がコウ材を使えなくなってから黒が仕掛ければよい。
 
 <a id="守り番-d-での裁定"></a>
 
@@ -65,14 +73,8 @@
 | --- | --- |
 | +∞ | 生き |
 | 正の有限値 | コウ |
-| 0 | Kill(d) が成り立てば死に、それ以外はコウ |
+| 0 | [捕獲保証](#kill)があれば死に、それ以外はコウ |
 
-## コウの場合の抵抗力 ρ
+万年コウの例では守り番δ が 2 なので、裁定はコウとなる。コウの評価に使う[抵抗力](valuation.md)は両手番の δ から求める。補助ゲームの着手は主ゲームの資源列に加えない。
 
-<div class="math-display">
-\[
-\rho=\frac{\delta(a)+\delta(d)}2
-\]
-</div>
-
-万年コウの図では **ρ = (1 + 2) / 2 = 3/2**。補助ゲームの着手は主ゲームの資源列に加えない。
+形式的な定義　[§8 補助ゲーム](formal-model.md#8-auxiliary-game) · [§9 遅延評価と捕獲保証](formal-model.md#9-delay) · [§10 裁定と抵抗力](formal-model.md#10-adjudication)

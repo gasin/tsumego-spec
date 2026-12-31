@@ -1,8 +1,18 @@
 # 形式的な定義
 
-**3.0.0 · 英語正文の日本語訳** ／ [はじめに](model.md)
+**3.0.0 · 英語正文の日本語訳** ／ [はじめに](model.md) · [用語一覧](terminology.md)
 
-[用語一覧](terminology.md) · [再訪](#6-first-revisit) · [補助ゲーム](#8-auxiliary-game) · [δ と Kill](#9-delay) · [裁定](#10-adjudication) · [解](#11-solution)
+<a id="topics"></a>
+
+| 形式的な定義 | 仕様の各論 |
+| --- | --- |
+| [§1 問題の入力](#1-primitives-and-problem) | [着手範囲](problem.md) |
+| [§2 盤上着手](#2-board-rules) · [§3 盤面終端](#3-board-termination) | [終端判定](board.md) |
+| [§4 局面と合法手](#4-configuration-and-legal-moves) · [§5 資源と履歴](#5-resources-and-history) · [§6 初回再訪](#6-first-revisit) | [初回再訪](state.md) |
+| [§8 補助ゲーム](#8-auxiliary-game) · [§9 遅延評価と捕獲保証](#9-delay) · [§10 裁定と抵抗力](#10-adjudication) | [万年判定](auxiliary.md) |
+| [§7 資源評価](#7-resource-valuation) · [§10 裁定と抵抗力](#10-adjudication) | [抵抗力](valuation.md) |
+| [§11 解](#11-solution) | [仕様が保証すること](properties.md) |
+| [§7 資源評価](#7-resource-valuation) · [§9 遅延評価と捕獲保証](#9-delay) | [有限回での計算](calculation.md) |
 
 ## 1. 問題の入力 {#1-primitives-and-problem}
 
@@ -15,6 +25,8 @@
 ## 3. 盤面終端 {#3-board-termination}
 
 {{#include ../spec/formal-model.md:board-section-3}}
+
+各論　[着手範囲の外に残る呼吸点](problem.md) · [終端判定](board.md)
 
 ## 4. 局面と合法手 {#4-configuration-and-legal-moves}
 
@@ -107,6 +119,8 @@ x_r=\begin{cases}u_r&amp;v_r=\varepsilon\\u_r v_r^\omega&amp;v_r\ne\varepsilon\e
 \]
 </div>
 
+各論　[初回再訪](state.md)
+
 <a id="7-valuation"></a>
 
 ## 7. 資源評価 {#7-resource-valuation}
@@ -145,7 +159,7 @@ U&amp;=\mu_p+\frac{\rho}{2}\\
 
 μp はパス、μk はコウ材の長期平均。各コウ終端で U を一度計算し、(U, μk) をこの順に辞書式で比較する。両成分が一致すれば同値とする。丸めは行わない。ρ は U に含まれ、独立の比較項にはしない。
 
-コウの値を記録するときは、各成分を既約分数の文字列とし、分母は正、整数は分母を省略する。配列の順は `["effective_pass", "mu_k"]` で、例は `["5/4", "0"]`。補助判定の結果や遅延は評価値とは別に記録する。
+各論　[抵抗力](valuation.md)
 
 ## 8. 万年判定に使う補助ゲーム {#8-auxiliary-game}
 
@@ -159,11 +173,11 @@ U&amp;=\mu_p+\frac{\rho}{2}\\
 \]
 </div>
 
-### 捕獲の保証
+### 攻めの勝利条件
 
 第4節の遷移を使い、コウ材の使用だけを第9節で制限する。非終端では常にパスできる。再訪では止めず、盤面終端でのみ止める。
 
-各戦略は自分の手番の合法履歴ごとに許された一手を選ぶ。条件 <span class="math-inline">&#92;(&#92;Pi&#92;)</span> のもとで攻めが捕獲を保証できる局面の集合を <span class="math-inline">&#92;(&#92;operatorname{Win}(&#92;Pi)&#92;)</span> とする。両者は条件とそのパラメータを開始時に知る。
+各戦略は自分の手番の合法履歴ごとに許された一手を選ぶ。条件 <span class="math-inline">&#92;(&#92;Pi&#92;)</span> のもとで攻めがすべての生存対象を必ず取れる局面の集合を <span class="math-inline">&#92;(&#92;operatorname{Win}(&#92;Pi)&#92;)</span> とする。両者は条件とそのパラメータを開始時に知る。
 
 <div class="math-display">
 \[
@@ -177,7 +191,7 @@ x\in\operatorname{Win}(\Pi)
 
 <span class="math-inline">&#92;(c&#95;i&#92;)</span> は <span class="math-inline">&#92;(c&#95;0=x&#92;)</span> から両戦略で進めた対局中の局面に限る。無限対局では捕獲失敗となる。
 
-## 9. 遅延評価 δ と捕獲保証 Kill {#9-delay}
+## 9. 遅延評価と捕獲保証 {#9-delay}
 
 <span class="math-inline">&#92;(k,N&#92;in&#92;mathbb N&#95;0&#92;)</span> とする。次の二つの条件を別々に適用する。
 
@@ -209,7 +223,11 @@ W_N&amp;=\operatorname{Win}(\Pi^D_N) &amp;
 \]
 </div>
 
-従って <span class="math-inline">&#92;(&#92;operatorname{Kill}(x)&#92;)</span> なら <span class="math-inline">&#92;(&#92;delta(x)=0&#92;)</span>。逆は[隅の曲がり四目](examples/bent.md)の途中図で成り立たない。
+Kill(x) は局面 x での[捕獲保証](auxiliary.md#kill)を表す。万年判定では、守り番の局面 d で捕獲保証があれば死にと判定する。
+
+上の包含関係から、<span class="math-inline">&#92;(&#92;operatorname{Kill}(x)&#92;)</span> なら <span class="math-inline">&#92;(&#92;delta(x)=0&#92;)</span>。逆は成り立たない。
+
+隅の曲がり四目で、黒 A8、白 D9、黒 B9、白 A9、黒 A8 と進んだ[補助手順の5手目の局面](examples.md#bent/aux/5)を考える。白がコウ材を使えなければ、黒もコウ材を使わずに取れるので δ = 0。一方、ここから白が1手だけコウ材を使えると、白はパスの代わりに A9 に取り返し、δ = 1 の局面に[脱出](calculation.md#escape)できる。従って Kill は成り立たない。
 
 [有限回での計算](calculation.md) · [期限を知らない場合の定常戦略](properties.md#expiry)
 
@@ -245,6 +263,8 @@ J(s)=\begin{cases}
 \end{cases}
 \]
 </div>
+
+各論　[万年判定](auxiliary.md)
 
 ## 11. ゲームの値と解 {#11-solution}
 

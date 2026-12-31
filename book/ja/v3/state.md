@@ -1,61 +1,32 @@
-# 3. 着手と繰り返しの裁定
+# 初回再訪
 
-**盤面終端 → 再訪 → 着手** の順で判定する。盤上着手でもパスでも手番は交代する。
+**石の配置、手番、コウ禁、残存対象**の四つがすべて同じなら、同じ局面とみなす。主ゲームでは、過去の局面に初めて戻った時点で打ち切る。これを**初回再訪**という。
 
-## 再訪の条件
+## コウ禁が違う場合
 
-次の四つがすべて一致した最初の再訪で主ゲームを終える。
-
-<div class="math-display">
-\[
-c=(b,t,K,R)
-\]
-</div>
-
-`b` 石の配置　`t` 手番　`K` コウ禁　`R` 残存対象
-
-## 本コウ　パスでコウ禁が消える
+本コウの図で、白 B4、黒 C4 の後に双方がパスする手順を考える。
 
 <div class="boards">
-<figure class="board"><img src="../../src/assets/KO-001.svg" alt="白番　初期局面"><figcaption>白番　初期局面</figcaption></figure>
-<figure class="board"><img src="../../src/assets/KO-001-1.svg" alt="白 ba"><figcaption>白 ba</figcaption></figure>
-<figure class="board"><img src="../../src/assets/KO-001-2.svg" alt="黒 ca　K はコウ禁"><figcaption>黒 ca　K はコウ禁</figcaption></figure>
+<figure class="board"><img src="../../src/assets/v3-KO-001.svg" alt="白番　初期局面"><figcaption>白番　初期局面</figcaption></figure>
+<figure class="board"><img src="../../src/assets/v3-KO-001-1.svg" alt="白 B4"><figcaption>白 B4</figcaption></figure>
+<figure class="board"><img src="../../src/assets/v3-KO-001-2.svg" alt="黒 C4　K はコウ禁"><figcaption>黒 C4　K はコウ禁</figcaption></figure>
 </div>
+
+黒 C4 の直後、白がすぐ B4 に取り返すにはコウ材が一つ要る。白がパスするとこのコウ禁は消え、黒もパスすると、今度は白がコウ材を使わずに B4 に打てる。
 
 | 直前の手 | 次の手番 | コウ禁 | 局面 |
 | --- | --- | --- | --- |
-| 黒 ca | 白 | ba | ① |
+| 黒 C4 | 白 | B4 | ① |
 | 白パス | 黒 | なし | ② |
 | 黒パス | 白 | なし | ③ ≠ ① |
 | 白パス | 黒 | なし | ② に再訪 |
 
-② までが**接頭部**、② → ③ → ② が**循環部**。
+① と ③ は石の配置も手番も同じだが、コウ禁が違う。白がもう一度パスして、初めて ② に戻る。
 
-## 一周の収支
+## 接頭部と循環部
 
-守りに有利な向きを正とする。
+最初の白パスまでが**接頭部**。② → ③ → ② の黒パス、白パスが**循環部**になる。白は合計 2 回パスしたが、一周に限れば双方 1 回ずつなのでパス差は 0。コウ材も使っていない。
 
-<div class="math-display">
-\[
-\begin{aligned}
-\Delta_p&amp;=P_D-P_A\\
-\Delta_k&amp;=T_A-T_D
-\end{aligned}
-\]
-</div>
+この場合は[万年判定](auxiliary.md)に進む。守り番の δ が +∞ となり、黒は生きる。[本コウの最善手順](examples.md#ko/main/3)では、白は最初のパスの代わりにコウ材を使い、B4 に取り返す。
 
-P はパスの回数、T はコウ材の使用回数。添字 A は攻め、D は守り。
-
-## 裁定
-
-上から順に、最初に当てはまる行を使う。
-
-| 条件 | 裁定 |
-| --- | --- |
-| Δp ≠ 0 | 正なら生き、負なら死に |
-| Δk ≠ 0 | 正なら生き、負なら死に |
-| コウ材を使った | コウ（ρ = 0） |
-| パスがあった | [万年判定](auxiliary.md) |
-| それ以外 | 生き |
-
-収支は循環部だけで求める。[コウの評価](valuation.md)には接頭部も使う。
+形式的な定義　[§4 局面と合法手](formal-model.md#4-configuration-and-legal-moves) · [§5 資源と履歴](formal-model.md#5-resources-and-history) · [§6 初回再訪](formal-model.md#6-first-revisit) · [§10 裁定と抵抗力](formal-model.md#10-adjudication)

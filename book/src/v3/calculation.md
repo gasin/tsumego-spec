@@ -19,26 +19,26 @@ Both winning regions in [section 9](formal-model.md#9-delay) start with capture 
 
 Choose a finite set <span class="math-inline">&#92;(Y&#92;)</span> containing both starts and closed under every legal successor of a nonterminal, including paid moves. All sets below are relative to <span class="math-inline">&#92;(Y&#92;)</span>.
 
-Given the permitted moves <span class="math-inline">&#92;(U(c)&#92;)</span> and a success condition <span class="math-inline">&#92;(E(c,m)&#92;)</span>, take the configurations where A can ensure success.
+Given the permitted moves <span class="math-inline">&#92;(&#92;operatorname{Moves}(c)&#92;)</span> and a success condition <span class="math-inline">&#92;(E(c,m)&#92;)</span>, take the configurations where A can ensure success.
 
 <div class="math-display">
 \[
-c\in\operatorname{Pre}(U,E)\iff
+c\in\operatorname{Pre}(\operatorname{Moves},E)\iff
 \begin{cases}
 \text{true}&amp;T(c)=\mathrm{Dead}\\
 \text{false}&amp;T(c)=\mathrm{Alive}\\
-\exists m\in U(c):E(c,m)&amp;T(c)=\bot,\ t(c)=A\\
-\forall m\in U(c):E(c,m)&amp;T(c)=\bot,\ t(c)=D
+\exists m\in \operatorname{Moves}(c):E(c,m)&amp;T(c)=\bot,\ t(c)=A\\
+\forall m\in \operatorname{Moves}(c):E(c,m)&amp;T(c)=\bot,\ t(c)=D
 \end{cases}
 \]
 </div>
 
-Write <span class="math-inline">&#92;(U&#95;0&#92;)</span> for moves without payments, <span class="math-inline">&#92;(U&#95;A&#92;)</span> for moves when only A may pay, and <span class="math-inline">&#92;(U&#95;D&#92;)</span> when only D may pay. Abbreviate the successor test by
+Write <span class="math-inline">&#92;(&#92;operatorname{Moves}&#95;0&#92;)</span> for moves without payments, <span class="math-inline">&#92;(&#92;operatorname{Moves}&#95;A&#92;)</span> for moves when only A may pay, and <span class="math-inline">&#92;(&#92;operatorname{Moves}&#95;D&#92;)</span> when only D may pay. Abbreviate the successor test by
 
 <div class="math-display">
 \[
 E_Z(c,m)\iff \tau(c,m)\in Z,\qquad
-\operatorname{Pre}_i(Z)=\operatorname{Pre}(U_i,E_Z)
+\operatorname{Pre}_i(Z)=\operatorname{Pre}(\operatorname{Moves}_i,E_Z)
 \]
 </div>
 
@@ -90,7 +90,7 @@ y\in C&amp;\operatorname{pay}(c,m)\\
 y\in L_k&amp;t(c)=D,\ m=\mathrm{Pass}\\
 y\in Z&amp;\text{otherwise}
 \end{cases}\\
-L_{k+1}&amp;=\operatorname{lfp}_Z\operatorname{Pre}(U_A,E_{k+1,Z})
+L_{k+1}&amp;=\operatorname{lfp}_Z\operatorname{Pre}(\operatorname{Moves}_A,E_{k+1,Z})
 \end{aligned}
 \]
 </div>
@@ -120,6 +120,8 @@ Let m be the length of the prefix and ℓ the length of the period. Start the ru
 
 For a finite stream repeat zero with ℓ = 1. Its mean is the final balance. Apply the formula to passes and threats separately, then compute U as in [section 7](formal-model.md#7-resource-valuation).
 
+The appendices give alternative tools for proofs and solver implementations.
+
 <a id="appendix-a"></a>
 
 ## Appendix A. Equivalent fixed-point formulation
@@ -134,7 +136,7 @@ algorithm for this simultaneous definition.
 <div class="math-display">
 \[
 \begin{aligned}
-L_k &amp;= \operatorname{Pre}(U_A,H_k),\quad k\in\mathbb N_0\\
+L_k &amp;= \operatorname{Pre}(\operatorname{Moves}_A,H_k),\quad k\in\mathbb N_0\\
 H_k(c,m)&amp;\iff\begin{cases}
 k&gt;0\ \land\ \exists j\in\mathbb N_0:\ y\in L_j &amp; \operatorname{pay}(c,m)\\
 y\in L_{\max(0,k-1)} &amp; t(c)=D,\ m=\mathrm{Pass}\\

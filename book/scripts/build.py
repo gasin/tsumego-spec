@@ -8,6 +8,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from urllib.parse import urljoin
 
+from .example_viewer import embed, summary_table
 from .render_boards import ASSETS, BOOK, render
 
 SITE = BOOK / "book"
@@ -23,7 +24,8 @@ def build_book(work, source, target, summary):
         config = config.replace('title = "Tsumego Specification"', f'title = "Tsumego Specification · {version}"')
     (work / "book.toml").write_text(config, encoding="utf-8")
     shutil.copyfile(BOOK / "style.css", work / "style.css")
-    shutil.copytree(ASSETS, work / "src/assets")
+    skip = None if summary == "SUMMARY.md" else shutil.ignore_patterns("v3-*.svg")
+    shutil.copytree(ASSETS, work / "src/assets", ignore=skip)
     # Serve the archived chapters at their original /v2/ and /ja/v2/ URLs.
     archive = summary == "SUMMARY-v2.md"
     # Only chapters listed in this volume's summary enter its TOC, search and print.
@@ -32,6 +34,9 @@ def build_book(work, source, target, summary):
             continue
         rel = chapter.relative_to(source)
         text = chapter.read_text(encoding="utf-8").replace("../src/assets/", "assets/")
+        if summary == "SUMMARY.md" and rel.as_posix() == "v3/examples.md":
+            lang = "ja" if source == TRANSLATION else "en"
+            text = text.replace("<!-- example-list -->", summary_table(lang))
         if archive and rel.parts[0] == "v2":
             rel = rel.relative_to("v2")
             text = text.replace("../assets/", "assets/").replace("../spec/", "spec/")
@@ -99,6 +104,8 @@ def main():
             with TemporaryDirectory() as directory:
                 build_book(Path(directory), source, target, summary)
         for name, svg in diagrams.items():
+            if summary != "SUMMARY.md" and name.startswith("v3-"):
+                continue
             (root / "assets" / f"{name}.svg").write_text(svg, encoding="utf-8")
 
         chapters = re.findall(r"\]\(([^)]+\.md)\)", (ASSETS.parent / summary).read_text(encoding="utf-8"))
@@ -109,6 +116,22 @@ def main():
             en, ja = root / path, japanese / path
             link_editions(en, ja, "ja", "日本語", root)
             link_editions(ja, en, "en", "English", japanese)
+        if summary == "SUMMARY.md":
+            embed(japanese)
+            # The solver introduction now lives next to the board examples.
+            for volume in (root, japanese):
+                # Preserve bookmarks to the retired chapter on optimal moves.
+                label = "ゲームの値と解" if volume == japanese else "Solution"
+                (volume / "v3/solution.html").write_text(
+                    f'<!doctype html><meta charset="utf-8"><title>{label}</title>'
+                    '<meta http-equiv="refresh" content="0;url=formal-model.html#11-solution">'
+                    f'<a href="formal-model.html#11-solution">{label}</a>', encoding="utf-8",
+                )
+                (volume / "v3/sample-solver.html").write_text(
+                    '<!doctype html><meta charset="utf-8"><title>Golver</title>'
+                    '<meta http-equiv="refresh" content="0;url=model.html#golver">'
+                    '<a href="model.html#golver">Golver</a>', encoding="utf-8",
+                )
         if summary == "SUMMARY-v1.md":
             for path in pages:
                 redirect_legacy_page(SITE / path, root / path)

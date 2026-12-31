@@ -12,11 +12,11 @@
 
 第5節より、着手直前の局面はすべて異なる。従ってゲーム木は有限で、各選択点には合法手がある。終端からの後退帰納法で評価値が一意に定まる。各選択点でその値を達成する手を選ぶと、次の保証が得られる。
 
-主ゲームの状態 <span class="math-inline">&#92;(s&#92;)</span> から純粋戦略 <span class="math-inline">&#92;(&#92;sigma&#95;A&#92;)</span> と <span class="math-inline">&#92;(&#92;sigma&#95;D&#92;)</span> に従ったときの評価を <span class="math-inline">&#92;(U&#95;s&#92;)</span> とする。各戦略はそれまでの全着手履歴を参照できる。万年判定の結果は主ゲームの終端評価に含める。最適戦略 <span class="math-inline">&#92;(&#92;sigma&#95;A^&#42;&#92;)</span> と <span class="math-inline">&#92;(&#92;sigma&#95;D^&#42;&#92;)</span> が存在し、相手がどの合法な戦略を選んでも、攻めは評価を <span class="math-inline">&#92;(V(s)&#92;)</span> 以下に、守りは <span class="math-inline">&#92;(V(s)&#92;)</span> 以上にできる。
+主ゲームの状態 <span class="math-inline">&#92;(s&#92;)</span> から純粋戦略 <span class="math-inline">&#92;(&#92;sigma&#95;A&#92;)</span> と <span class="math-inline">&#92;(&#92;sigma&#95;D&#92;)</span> に従ったときの評価を <span class="math-inline">&#92;(&#92;operatorname{Outcome}&#95;s&#92;)</span> とする。各戦略はそれまでの全着手履歴を参照できる。万年判定の結果は主ゲームの終端評価に含める。最適戦略 <span class="math-inline">&#92;(&#92;sigma&#95;A^&#42;&#92;)</span> と <span class="math-inline">&#92;(&#92;sigma&#95;D^&#42;&#92;)</span> が存在し、相手がどの合法な戦略を選んでも、攻めは評価を <span class="math-inline">&#92;(V(s)&#92;)</span> 以下に、守りは <span class="math-inline">&#92;(V(s)&#92;)</span> 以上にできる。
 
 <div class="math-display">
 \[
-U_s(\sigma_A^*,\sigma_D)\le U_s(\sigma_A^*,\sigma_D^*)=V(s)\le U_s(\sigma_A,\sigma_D^*).
+\operatorname{Outcome}_s(\sigma_A^*,\sigma_D)\le \operatorname{Outcome}_s(\sigma_A^*,\sigma_D^*)=V(s)\le \operatorname{Outcome}_s(\sigma_A,\sigma_D^*).
 \]
 </div>
 
@@ -58,9 +58,9 @@ U_s(\sigma_A^*,\sigma_D)\le U_s(\sigma_A^*,\sigma_D^*)=V(s)\le U_s(\sigma_A,\sig
 | 期限前 | Kill が成り立つ局面にとどまる |
 | 期限後 | コウ材なしで捕獲を保証できる最短手数を減らす |
 
-守りのどの応手でも期限前は Kill が保たれる。従って期限が切れた時点で <span class="math-inline">&#92;(W&#95;0=L&#95;0&#92;)</span> にいる。捕獲までの手数は N によって変わり得る。
+守りのどの応手でも期限前は Kill が保たれる。それまでに捕獲が済んでいなければ、期限が切れた時点で <span class="math-inline">&#92;(W&#95;0=L&#95;0&#92;)</span> にいる。捕獲までの手数は N によって変わり得る。
 
-[隅の曲がり四目](examples/bent.md)では、白がパスを続ける間、黒も待てる。期限が切れたら黒から仕掛ければよい。白がいつまでもコウ材を使える場合には、この保証はない。
+[隅の曲がり四目](examples.md#bent)では、白がパスを続ける間、黒も待てる。期限が切れたら黒から仕掛ければよい。白がいつまでもコウ材を使える場合には、この保証はない。
 
 ## 攻め番δと守り番δの大小関係 {#delay-order}
 

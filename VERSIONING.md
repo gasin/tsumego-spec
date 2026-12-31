@@ -25,11 +25,12 @@ requires a new major version.
   contribute zero resistance. Use exact arithmetic throughout.
 * Equal pairs tie. Neither the underlying resistance nor the former
   timing terms can break a tie. Retain the ruling as separate evidence.
-* In [KO-005](book/src/v3/examples/mannen.md) White can start a direct
-  ko at D9 or D8. In [KO-008](book/src/v3/examples/resistance.md) Black
-  defends at A7. Both replace a unique pass. KO-006 and KO-007 retain
-  their unique pass. These are the only opening-set changes among the
-  [14 public positions](fixtures/v3.json).
+* The [v3 solutions](fixtures/v3.json) change the optimal openings for
+  two of the 14 public positions. In KO-005 White starts a direct ko at
+  D9 or D8. In KO-008 Black defends at A7. Both replace a unique pass.
+  KO-006 and KO-007 retain their unique pass. The shared inputs for
+  [KO-005](fixtures/board/KO-005.json) and [KO-008](fixtures/board/KO-008.json)
+  also contain the original v1 answers.
 * The manifest selects v3 with `current`, v2 with `v2` and v1 with
   `baseline`. Supply `--spec 2.0.0` or `--spec 1.0.0` to the reference
   CLI for historical results. The two older fixture sets are frozen.

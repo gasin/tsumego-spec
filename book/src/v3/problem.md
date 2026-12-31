@@ -1,18 +1,14 @@
-# 1. Problem input
+# Playable region
 
-Black to move. Triangle for the target, dashed outlines for the playable region. Coordinates start at `aa` in the upper left, column first.
+Players can place stones only within the designated playable region.
+
+**A string with a liberty outside the playable region cannot be captured.** If an empty point outside the region lies directly above, below, to the left or to the right of a stone, neither player can fill that liberty. If this is a target string, the result is immediately Alive.
+
+Black plays first in both diagrams. The marked white stone at A3 has just one liberty, A2. Green dashes outline the playable region.
 
 <div class="boards">
-<figure class="board"><img src="../assets/CAP-001.svg" alt="Black ab captures"><figcaption>Black ab captures</figcaption></figure>
-<figure class="board"><img src="../assets/EXT-001.svg" alt="ab lies outside the region. White lives."><figcaption>ab lies outside the region. White lives.</figcaption></figure>
+<figure class="board"><img src="../assets/v3-CAP-001.svg" alt="The region includes A3 and A2. Black B3 is next to White A3."><figcaption>A2 is inside. Black captures at A2.</figcaption></figure>
+<figure class="board"><img src="../assets/v3-EXT-001.svg" alt="The region contains only A3. Black B3 is next to White A3."><figcaption>A2 is outside. White is already alive.</figcaption></figure>
 </div>
 
-| Input | Constraint |
-| --- | --- |
-| Board | Width, height and initial stones. Each string has a liberty. |
-| Roles | One color attacks (A), the other defends (D). |
-| Playable region Q | May be empty or include occupied points. |
-| Targets G | One stone per selected defending string. Select at least one string. |
-| Turn | A or D. The initial ko ban is empty. |
-
-Saving one target suffices. Stones outside Q can be captured, but liberties outside Q cannot be filled.
+Formal definitions · [§1 Region Q and liberties](formal-model.md#1-primitives-and-problem) · [§3 Board termination](formal-model.md#3-board-termination)

@@ -1,18 +1,14 @@
-# 1. 問題の入力
+# 着手範囲
 
-黒番。△ は生存対象、緑の点線は着手範囲。座標は左上が `aa`（横、縦の順）。
+石を置けるのは、あらかじめ指定した着手範囲の中だけである。
+
+**着手範囲の外にある空点に上下左右のいずれかで接していれば、その連は取れない。** この空点は誰も埋められず、呼吸点として残り続ける。生存対象の連にこのような呼吸点が一つでもあれば、その時点で生きと判定する。
+
+どちらも黒番。△ の白 A3 には、呼吸点が A2 に一つだけある。緑の点線が着手範囲を示す。
 
 <div class="boards">
-<figure class="board"><img src="../../src/assets/CAP-001.svg" alt="黒 ab で白を取れる"><figcaption>黒 ab で白を取れる</figcaption></figure>
-<figure class="board"><img src="../../src/assets/EXT-001.svg" alt="ab が範囲外なので白は生き"><figcaption>ab が範囲外なので白は生き</figcaption></figure>
+<figure class="board"><img src="../../src/assets/v3-CAP-001.svg" alt="着手範囲は A3 と A2。白 A3 の右に黒 B3 がある。"><figcaption>A2 が範囲内なので、黒 A2 で白を取れる</figcaption></figure>
+<figure class="board"><img src="../../src/assets/v3-EXT-001.svg" alt="着手範囲は A3 のみ。白 A3 の右に黒 B3 がある。"><figcaption>A2 が範囲外なので、白はすでに生き</figcaption></figure>
 </div>
 
-| 入力 | 条件 |
-| --- | --- |
-| 盤面 | 縦横の大きさと初期配置。すべての連に呼吸点がある。 |
-| 攻守 | 一方が攻め A、他方が守り D。 |
-| 着手範囲 Q | 石を置ける交点の集合。空集合も、石のある点も可。 |
-| 生存対象 G | 守りの連を一つ以上。各連の石を一つずつ指定。 |
-| 手番 | A または D。初期のコウ禁は空。 |
-
-守りは一つでも生かせばよい。範囲外の石も取られ得るが、範囲外の呼吸点は埋められない。
+形式的な定義　[§1 着手範囲 Q と呼吸点](formal-model.md#1-primitives-and-problem) · [§3 盤面終端](formal-model.md#3-board-termination)

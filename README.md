@@ -4,7 +4,7 @@ This specification defines a game model for Go life-and-death problems
 (*tsumego*). It covers legal moves, repetition, and the valuation of ko
 positions in terms of passes and ko threats.
 
-[Specification (English)](https://gasin.github.io/tsumego-spec/) · [Guide to game values](https://gasin.github.io/tsumego-spec/v3/reading-results.html) · [日本語](https://gasin.github.io/tsumego-spec/ja/) · [Browser demo](https://golver.pages.dev/)
+[Specification (English)](https://gasin.github.io/tsumego-spec/) · [Worked examples](https://gasin.github.io/tsumego-spec/v3/examples.html) · [日本語](https://gasin.github.io/tsumego-spec/ja/) · [Browser demo](https://golver.pages.dev/)
 
 **Version 3.0.0** ends play at the first repeated configuration. A balanced
 pass loop without a paid recapture triggers an auxiliary game. Its result
@@ -44,9 +44,10 @@ KO-005  Ko (0, 1/2)
 
 White attacks and minimizes. Black defends and maximizes. The order is
 **Dead < Ko < Alive**. Compare **(U, μk)** lexicographically, where
-**U = μp + ρ/2**. In [KO-005](fixtures/board/KO-005.json), White can
-start a direct ko at either D9 or D8. Both give U = 0. Passing lets Black
-obtain U = 1/4 instead.
+**U = μp + ρ/2**. For KO-005, the [shared input](fixtures/board/KO-005.json)
+includes the historical v1 answer. The [v3 solutions](fixtures/v3.json)
+give White two optimal moves, D9 (`da`) and D8 (`db`). Both start a direct
+ko with U = 0. Passing lets Black obtain U = 1/4.
 
 Use `--spec 2.0.0` or `--spec 1.0.0` to reproduce earlier editions.
 The [replay examples](fixtures/README.md) show how to select the Python API.

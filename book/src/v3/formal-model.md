@@ -1,10 +1,22 @@
 # Formal definitions
 
-**3.0.0 · Normative English text** · [Introduction](model.md)
+**3.0.0 · Normative English text** · [Introduction](model.md) · [Terminology](terminology.md)
 
-[Terminology](terminology.md) · [First revisit](#6-first-revisit) · [Auxiliary game](#8-auxiliary-game) · [δ and Kill](#9-delay) · [Adjudication](#10-adjudication) · [Solution](#11-solution)
+<a id="topics"></a>
+
+| Definitions | Specification topics |
+| --- | --- |
+| [§1 Problem](#1-primitives-and-problem) | [Playable region](problem.md) |
+| [§2 Placement](#2-board-rules) · [§3 Board termination](#3-board-termination) | [Termination](board.md) |
+| [§4 Legal moves](#4-configuration-and-legal-moves) · [§5 Resources and history](#5-resources-and-history) · [§6 First revisit](#6-first-revisit) | [First revisit](state.md) |
+| [§8 Auxiliary game](#8-auxiliary-game) · [§9 Delay and guaranteed capture](#9-delay) · [§10 Adjudication](#10-adjudication) | [Auxiliary ruling](auxiliary.md) |
+| [§7 Valuation](#7-resource-valuation) · [§10 Adjudication](#10-adjudication) | [Resistance](valuation.md) |
+| [§11 Solution](#11-solution) | [Mathematical properties](properties.md) |
+| [§7 Valuation](#7-resource-valuation) · [§9 Delay and guaranteed capture](#9-delay) | [Finite evaluation](calculation.md) |
 
 {{#include ../spec/formal-model.md:board-rules}}
+
+See also · [External liberties](problem.md) · [Termination](board.md)
 
 ## 4. Configuration and Legal Moves
 
@@ -97,6 +109,8 @@ x_r=\begin{cases}u_r&amp;v_r=\varepsilon\\u_r v_r^\omega&amp;v_r\ne\varepsilon\e
 \]
 </div>
 
+See also · [First revisit](state.md)
+
 <a id="7-valuation"></a>
 
 ## 7. Resource Valuation {#7-resource-valuation}
@@ -135,7 +149,7 @@ U&amp;=\mu_p+\frac{\rho}{2}\\
 
 The subscripts p and k denote passes and ko threats. Compute U once at each ko terminal. Compare the pair (U, μk) lexicographically with exact rational arithmetic. Equal pairs tie. Resistance contributes to U and has no separate priority.
 
-Serialize a ko as two rational strings in the order `["effective_pass", "mu_k"]`, for example `["5/4", "0"]`. Use reduced fractions with positive denominators and omit the denominator for integers. Record auxiliary rulings and delays separately from the score.
+See also · [Resistance](valuation.md)
 
 ## 8. Auxiliary Game
 
@@ -167,7 +181,7 @@ x\in\operatorname{Win}(\Pi)
 
 Here <span class="math-inline">&#92;(c&#95;i&#92;)</span> ranges over configurations on the resulting play, including <span class="math-inline">&#92;(c&#95;0=x&#92;)</span>. Infinite play fails capture.
 
-## 9. Delay δ and guaranteed capture (Kill) {#9-delay}
+## 9. Delay and guaranteed capture {#9-delay}
 
 For <span class="math-inline">&#92;(k,N&#92;in&#92;mathbb N&#95;0&#92;)</span>, consider the two conditions separately.
 
@@ -199,7 +213,11 @@ Take <span class="math-inline">&#92;(&#92;min&#92;varnothing=+&#92;infty&#92;)</
 \]
 </div>
 
-Thus <span class="math-inline">&#92;(&#92;operatorname{Kill}(x)&#92;)</span> implies <span class="math-inline">&#92;(&#92;delta(x)=0&#92;)</span>. The converse fails in a variation of [bent four](examples/bent.md).
+Kill(x) denotes [guaranteed capture](auxiliary.md#kill) from configuration x. The auxiliary ruling is Dead if the attacker has guaranteed capture from the defender start d.
+
+By the inclusions above, <span class="math-inline">&#92;(&#92;operatorname{Kill}(x)&#92;)</span> implies <span class="math-inline">&#92;(&#92;delta(x)=0&#92;)</span>. The converse fails.
+
+In [bent four](examples.md#bent), play Black A8, White D9, Black B9, White A9, Black A8. With no threats for White, Black can capture without paying, so δ = 0. If White can pay for just one more move, White can recapture at A9 instead of passing and [escape](calculation.md#escape) to a position with δ = 1. Thus Kill fails at the position after move five.
 
 [Finite evaluation](calculation.md) · [A stationary strategy without knowing the deadline](properties.md#expiry)
 
@@ -233,6 +251,8 @@ J(s)=\begin{cases}
 \end{cases}
 \]
 </div>
+
+See also · [Auxiliary ruling](auxiliary.md)
 
 ## 11. Solution {#11-solution}
 

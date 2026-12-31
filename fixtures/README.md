@@ -34,10 +34,18 @@ The status `minimax-checked` refers to the original solution record.
 ## Version 3.0.0
 
 [v3.json](v3.json) uses the same board IDs, move coordinates and record
-fields as [v2](#version-200). Ko is now an array of **two** rational
-strings in the order **(effective_pass, mu_k)**. The first equals μp + ρ/2.
-For a fixed terminal history, `ruling` still describes the auxiliary
-decision. Its fields are separate from the comparison pair.
+fields as [v2](#version-200).
+
+Store a ko score as a JSON array of two strings, with `effective_pass`
+(U = μp + ρ/2) first and `mu_k` (μk) second. Write each fraction in
+lowest terms with a positive denominator. For integers, omit the
+denominator. For example, the score for KO-008 is `["5/4", "0"]`.
+Record the auxiliary decision and any delays separately in `ruling`.
+
+The book's [Black-to-play eternal life example](walkthroughs/chosei-v3.json)
+has its own starting position and solution. Black C9 (`ca`) is the only
+winning move. The shared [CHOSEI-001 benchmark](board/CHOSEI-001.json)
+starts with White to play.
 
 ```python
 from reference import load_boards, v3
@@ -60,8 +68,7 @@ from [carpenter.json](walkthroughs/carpenter.json). Its nine opening
 values were checked with two experimental Golver builds (with and
 without lazy resistance bounds). H1 and J5 both give (7/4, 0).
 This supplementary example is outside the Python regression suite of
-14 boards. The diagrams and values are shown in the [third-edition
-walkthrough](../book/src/v3/examples/carpenter.md).
+14 boards.
 
 ## Version 2.0.0
 

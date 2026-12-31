@@ -12,11 +12,11 @@ The main game ends in at most <span class="math-inline">&#92;(&#124;&#92;mathcal
 
 Each main-game move has a distinct source by section 5. The tree is finite and every choice has a legal move. Backward induction therefore determines a unique value. Selecting an attaining move at each choice gives the following strategy guarantee.
 
-Let <span class="math-inline">&#92;(U&#95;s&#92;)</span> be the outcome of the main game from <span class="math-inline">&#92;(s&#92;)</span> under pure policies <span class="math-inline">&#92;(&#92;sigma&#95;A&#92;)</span> and <span class="math-inline">&#92;(&#92;sigma&#95;D&#92;)</span>. Policies may use the entire history. The auxiliary ruling is part of the terminal score. There exist policies <span class="math-inline">&#92;(&#92;sigma&#95;A^&#42;&#92;)</span> and <span class="math-inline">&#92;(&#92;sigma&#95;D^&#42;&#92;)</span> that guarantee the following bounds against every legal opponent.
+Let <span class="math-inline">&#92;(&#92;operatorname{Outcome}&#95;s&#92;)</span> be the outcome of the main game from <span class="math-inline">&#92;(s&#92;)</span> under pure policies <span class="math-inline">&#92;(&#92;sigma&#95;A&#92;)</span> and <span class="math-inline">&#92;(&#92;sigma&#95;D&#92;)</span>. Policies may use the entire history. The auxiliary ruling is part of the terminal score. There exist policies <span class="math-inline">&#92;(&#92;sigma&#95;A^&#42;&#92;)</span> and <span class="math-inline">&#92;(&#92;sigma&#95;D^&#42;&#92;)</span> that guarantee the following bounds against every legal opponent.
 
 <div class="math-display">
 \[
-U_s(\sigma_A^*,\sigma_D)\le U_s(\sigma_A^*,\sigma_D^*)=V(s)\le U_s(\sigma_A,\sigma_D^*).
+\operatorname{Outcome}_s(\sigma_A^*,\sigma_D)\le \operatorname{Outcome}_s(\sigma_A^*,\sigma_D^*)=V(s)\le \operatorname{Outcome}_s(\sigma_A,\sigma_D^*).
 \]
 </div>
 
@@ -60,7 +60,7 @@ The policy π uses only the current configuration and the expiry flag. The [fixe
 
 Before expiry every D reply preserves Kill. Thus play reaches expiry inside <span class="math-inline">&#92;(W&#95;0=L&#95;0&#92;)</span> unless capture has already occurred. The time to capture can depend on N.
 
-In [bent four](examples/bent.md), Black can wait while White keeps passing, then initiate once access expires. This guarantee fails if White retains access forever.
+In [bent four](examples.md#bent), Black can wait while White keeps passing, then initiate once access expires. This guarantee fails if White retains access forever.
 
 ## Ordering the two delays {#delay-order}
 

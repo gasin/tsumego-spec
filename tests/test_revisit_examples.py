@@ -1,11 +1,16 @@
 """Cross-check the two editions against the recorded moves, positions and scores."""
 
+import base64
+import json
 import re
+import zlib
 import unittest
 from pathlib import Path
 
+from book.scripts.example_viewer import PROBLEMS, examples, summary_table
 from book.scripts.render_boards import BOOK, render, svg_board
 from reference import load_boards, trace, v2, v3
+from reference.arena import analyze_graph, graph
 from reference.fixtures import read_json
 
 
@@ -18,20 +23,26 @@ class WorkedExamples(unittest.TestCase):
         cls.boards = load_boards()
         cls.results = read_json(cls.edition + ".json")
         if cls.edition == "v3":
-            cls.boards["KO-008"]["title"] = "Choosing A7"
+            chosei = read_json("walkthroughs/chosei-v3.json")
+            cls.boards["CHOSEI-001"] = chosei["board"]
+            cls.results["CHOSEI-001"] = chosei["solution"]
         square = read_json("walkthroughs/carpenter.json")
         cls.boards["CARPENTER"] = square["board"]
         cls.results["CARPENTER"] = (square["solution"] if cls.edition == "v2"
                                     else read_json("walkthroughs/carpenter-v3.json"))
         cls.lines = read_json("walkthroughs/v2.json")
+        if cls.edition == "v3":
+            cls.lines["main"]["CHOSEI-001"] = cls.results["CHOSEI-001"]["line"]
 
     def test_selected_variations(self):
-        # Two examples illustrate a different optimal branch from the CLI.
-        for name, line in self.lines["main"].items():
-            result = self.rules.analyze(self.boards[name], line)
+        # The CLI keeps the original benchmark, even when the book shows a variant.
+        boards = load_boards()
+        results = read_json(self.edition + ".json")
+        for name, line in read_json("walkthroughs/v2.json")["main"].items():
+            result = self.rules.analyze(boards[name], line)
             self.assertEqual(result["first_seen_at"], 0)
-            self.assertEqual(result["value"], self.results[name]["value"])
-            self.assertIn(line[0], self.results[name]["optimal_moves"])
+            self.assertEqual(result["value"], results[name]["value"])
+            self.assertIn(line[0], results[name]["optimal_moves"])
 
     def test_auxiliary_lines(self):
         # Trace board events only. These examples start with the attacker
@@ -105,32 +116,108 @@ class ThirdEditionExamples(WorkedExamples):
     edition = "v3"
     rules = v3
 
+    def test_chapter_variations(self):
+        ko = self.boards["KO-001"]
+        states = trace(ko, "ba ca ba ca".split())
+        self.assertNotIn("ca", states[0]["board"])
+        self.assertEqual(states[2]["board"]["ca"], "black")
+        for key in ("board", "turn", "K", "R"):
+            self.assertEqual(states[2][key], states[4][key])
+        passed = v3.analyze(ko, "ba ca pass pass pass".split())
+        self.assertEqual(passed["first_seen_at"], 3)
+        self.assertEqual(passed["ruling"], {"kind": "infinite"})
+        self.assertEqual(passed["value"], "Alive")
+        initiated = v3.analyze(self.boards["KO-006"], "aa pass da ba aa ba".split())
+        self.assertEqual(initiated["first_seen_at"], 4)
+        self.assertEqual(initiated["value"], ["1", "1/2"])
+
+    def test_bent_four_counterexample(self):
+        labels = []
+        rows = graph(self.boards["BENT-001"], labels=labels)
+        delay, kill = analyze_graph(rows)
+        moves = self.lines["auxiliary"]["BENT-001"]
+        self.assertEqual(moves[:6], "ab da ba aa ab pass".split())
+        i = 0
+        for move in moves[:5]:
+            i = rows[i][2][labels[i].index(move)][0]
+        self.assertEqual(delay[i], 0)
+        self.assertNotIn(i, kill)
+        child, paid, _ = rows[i][2][labels[i].index("aa")]
+        self.assertTrue(paid)
+        self.assertEqual(delay[child], 1)
+
+    def test_golver_chosei(self):
+        board = self.boards["CHOSEI-001"]
+        original = load_boards()["CHOSEI-001"]
+        self.assertEqual(set(board["white"]), set(original["white"]) | {"ib"})
+        self.assertEqual(set(board["q"]), set(original["q"]) | {"ga", "ha", "ia"})
+        self.assertEqual(set(board["black"]), set(original["black"]) - {"ca"})
+        self.assertEqual(board["turn"], "black")
+        for key in ("size", "targets", "defender"):
+            self.assertEqual(board[key], original[key])
+        solution = self.results["CHOSEI-001"]
+        line = read_json("walkthroughs/v2.json")["main"]["CHOSEI-001"]
+        self.assertEqual(solution["line"], line[-1:] + line[:-1])
+        states = trace(board, solution["line"])
+        for key in ("board", "turn", "R", "K"):
+            self.assertEqual(states[0][key], states[-1][key])
+        self.assertEqual(states[-1]["outcome"], "Alive")
+        self.assertEqual(solution["optimal_moves"], ["ca"])
+        for lang in ("en", "ja"):
+            text = summary_table(lang)
+            packed = re.search(r'#v1=([\w-]+)', text)[1]
+            sgf, _, moves = json.loads(zlib.decompress(base64.urlsafe_b64decode(packed + "===")))
+            self.assertFalse(moves)
+            self.assertIn("SZ[9]PL[B]", sgf)
+            for field, prop in (("black", "AB"), ("white", "AW"), ("q", "XQ"), ("targets", "TR")):
+                points = re.search(prop + r"((?:\[[a-z]{2}\])+)", sgf)[1]
+                self.assertCountEqual(re.findall("[a-z]{2}", points), board[field])
+            chosei = next(item for item in examples(lang) if item["id"] == "chosei")
+            self.assertEqual(chosei["link"], f"https://golver.pages.dev/solver/?lang={lang}#v1={packed}")
+
+    def test_diagrams_and_scores(self):
+        items = examples()
+        self.assertEqual(len(items), 7)
+        for item, (slug, name, ja, _) in zip(items, PROBLEMS):
+            self.assertEqual((item["id"], item["title"]), (slug, ja))
+            result = self.results[name]
+            score = result["value"]
+            if isinstance(score, list):
+                score = "コウ (" + ", ".join(score).replace("-", "−") + ")"
+            else:
+                score = {"Alive": "生き", "Dead": "死に"}[score]
+            self.assertEqual(item["value"], score)
+            lines = [self.lines["main"].get(name, result["line"])]
+            if name in self.lines["auxiliary"]:
+                lines.append(self.lines["auxiliary"][name])
+            self.assertEqual(len(item["lines"]), len(lines))
+            for frames, moves in zip(item["lines"], lines):
+                self.assertEqual([f["move"] for f in frames], [""] + moves)
+                for frame, pos in zip(frames, trace(self.boards[name], moves)):
+                    for key, field in (("b", "board"), ("target", "R"), ("ko", "K"), ("turn", "turn")):
+                        self.assertEqual(frame[key], pos[field])
+                    self.assertTrue(frame["comment"].strip())
+
     def test_opening_tables(self):
-        for language in ("src", "ja"):
-            for page in (BOOK / language / "v3/examples").glob("*.md"):
-                text = page.read_text(encoding="utf-8")
-                name = Path(re.search(r'<img src="([^"]+)"', text)[1]).stem.removeprefix("v3-")
-                if name == "CARPENTER":
-                    continue
-                table = text.split("## ")[-1]
-                moves, optimal = {}, []
-                for names, value in re.findall(r"^\| (.*?) \| (.*?) \|$", table, re.M)[2:]:
-                    for m in re.split(r", |、", names.strip("*")):
-                        m = "pass" if m in ("Pass", "パス") else m
-                        self.assertNotIn(m, moves)
-                        if names.startswith("**"):
-                            optimal.append(m)
-                        if "(" in value:
-                            moves[m] = value.split("(")[1][:-1].replace("−", "-").split(", ")
-                        else:
-                            moves[m] = {"死に": "Dead", "生き": "Alive"}.get(value, value)
-                self.assertEqual(moves, self.results[name]["moves"], page)
-                self.assertCountEqual(optimal, self.results[name]["optimal_moves"], page)
+        for lang in ("ja", "en"):
+            table = summary_table(lang)
+            for item, (slug, name, _, _) in zip(examples(lang), PROBLEMS):
+                self.assertEqual(item["best"].split("、"), self.results[name]["optimal_moves"])
+                self.assertIn(f'https://golver.pages.dev/solver/?lang={lang}', item["link"])
+                row, = [r for r in table.splitlines() if f'id="{slug}"' in r]
+                self.assertIn(item["link"], row)
+                self.assertIn(item["value"], row)
+                self.assertIn(item["title"], row)
+                for move in self.results[name]["optimal_moves"]:
+                    label = "パス" if lang == "ja" else "Pass"
+                    if move != "pass":
+                        label = move[0].upper() + str(item["size"] - (ord(move[1]) - ord("a")))
+                    self.assertIn(label, row.split("|")[-2])
 
     def test_carpenter_variations(self):
         # Use the supplied auxiliary delays. The large board is outside
         # the public minimax suite. Check legal play, first revisit and
-        # projected resources for all three comparisons in the book.
+        # projected resources for all three recorded comparisons.
         board = self.boards["CARPENTER"]
         solution = self.results["CARPENTER"]
         lines = [

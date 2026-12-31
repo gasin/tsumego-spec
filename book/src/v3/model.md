@@ -1,45 +1,34 @@
-# Tsumego as a local game
+# A formal definition of tsumego
 
-<p class="lead">A tsumego problem specifies a local position in Go. Its value under optimal play is Dead, Alive, or Ko with an exact numerical value.</p>
+A tsumego problem asks whether stones in a local Go position live or die. When a ko is involved, the answer can depend on the position elsewhere on the board. This specification aims to give tsumego a precise, self-contained definition by abstracting away the rest of the board.
 
-The [formal definitions](formal-model.md) in this English edition are normative. The [guide to game values](reading-results.md) illustrates the rules with seki, bent four in the corner and ten-thousand-year ko.
+## Overview
 
-## Scope
+### 1. Two independent external resources
 
-Two lines of play may both lead to ko while imposing different demands on the players elsewhere on the board. The distinction matters when comparing a two-stage ko with a ten-thousand-year ko. Other positions, including bent four in the corner, require a rule for deciding whether the attacker can force capture after both players pass.
+The model tracks two separate balances from the defender’s perspective.
 
-Article 7 of the Japanese Rules of Go addresses life and death at the end of a game. A local problem also requires a value for intermediate outcomes such as ko.
+| Resource | What it represents |
+| --- | --- |
+| Pass | The benefit of playing a move elsewhere |
+| Ko | The cost of spending one ko threat |
 
-<div class="boards overview">
-<figure class="board"><img src="../assets/KO-002.svg" alt="Two-stage ko"><figcaption><a href="examples/two-stage.md">Two-stage ko</a></figcaption></figure>
-<figure class="board"><img src="../assets/KO-005.svg" alt="Ten-thousand-year ko"><figcaption><a href="examples/mannen.md">Ten-thousand-year ko</a></figcaption></figure>
-<figure class="board"><img src="../assets/BENT-001.svg" alt="Bent four in the corner"><figcaption><a href="examples/bent.md">Bent four in the corner</a></figcaption></figure>
-<figure class="board"><img src="../assets/CHOSEI-001.svg" alt="Eternal life"><figcaption><a href="examples/chosei.md">Eternal life</a></figcaption></figure>
-</div>
+Each balance measures the difference between the two players’ use of that resource. The input specifies no initial supply of moves or ko threats elsewhere on the board.
 
-[Wolf (2009)](https://library.slmath.org/books/Book56/files/26wolf.pdf) evaluated positions including bent four by the number of external ko threats needed to win. The paper also identified the value of playing elsewhere during a local pass as an open issue.
+### 2. A single rule for the first revisit
 
-This specification treats the benefit of passing and the cost of using a threat separately, both in adjudicating repetitions and in comparing ko outcomes.
+The main game ends the first time a configuration recurs. The [repetition rule](state.md) compares how often each player passed and how many ko threats each spent during the cycle. Even when both balances are zero, it matters whether the cycle contained any passes or payments.
 
-## External resources
+For example, when two consecutive passes restore the original configuration, an [auxiliary game](auxiliary.md) tests the conditions under which the attacker can force capture. The same two passes yield Alive in seki, Dead in bent four in the corner, and Ko in ten-thousand-year ko.
 
-The model records two balances from the defender’s perspective. The input specifies no initial inventory of moves or threats elsewhere on the board.
+### 3. Quantitative comparison of ko outcomes
 
-| Resource | Interpretation |
-|---|---|
-| Pass | Benefit of a free move elsewhere |
-| Ko | Cost of spending a threat to recapture locally |
+From the defender’s perspective, the outcomes rank **Dead < Ko < Alive**.
 
-## First revisit
+The first score combines the benefit of playing elsewhere with the resistance of a ten-thousand-year ko. If two ko outcomes tie on this score, the defender prefers the one with the lower net cost in ko threats. [Resistance](valuation.md) shows how this affects the scores of two ten-thousand-year ko positions.
 
-The main game ends when a configuration first repeats. The [adjudication rule](state.md) examines the two balances over the cycle and whether the cycle contains passes or moves using threats.
+## Golver
 
-For example, when two consecutive passes restore the original configuration, an [auxiliary game](auxiliary.md) tests under what conditions the attacker can force capture. The same two moves yield Alive in seki, Dead in bent four and Ko in ten-thousand-year ko.
+[**Open Golver**](https://golver.pages.dev/solver/?lang=en)
 
-## Comparison of outcomes
-
-The order is **Dead < Ko < Alive**. The defender maximizes the value and the attacker minimizes it.
-
-For each resource, the long-run mean μ of the cumulative balance reflects which side gains an advantage first and how long it lasts. For example, alternating passes have zero net balance per cycle, but the mean depends on who passes first.
-
-Add half the resistance ρ to the mean pass balance to obtain U. Compare U first and the mean threat balance only on a tie. [Resource valuation](valuation.md) shows why White starts the fight in one diagram and passes in the other.
+Golver is a browser-based tsumego solver that follows tsumego-spec. Enter a position to see the optimal moves and the game value. Trying a few positions can help you see how the rules work in practice.

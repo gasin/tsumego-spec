@@ -5,14 +5,15 @@ import json
 from pathlib import Path
 
 from reference import load_boards, trace
-from reference.board import allowed, allpts, state, xy
+from reference.board import allowed, state, xy
 from reference.fixtures import read_json
 
 BOOK = Path(__file__).resolve().parents[1]
 ASSETS = BOOK / "src/assets"
+COLUMNS = "ABCDEFGHJKLMNOPQRST"
 
 
-def svg_board(f, b=None, R=None, K=(), last=None, *, corner=None):
+def svg_board(f, b=None, R=None, K=(), last=None, *, corner=None, golver=False):
     b = state(f) if b is None else b
     R = set(f["targets"] if R is None else R)
     n = f["size"]
@@ -37,13 +38,15 @@ def svg_board(f, b=None, R=None, K=(), last=None, *, corner=None):
     ]
     for i in range(n):
         k = pad + i * step
+        col = COLUMNS[i] if golver else chr(97 + i)
+        row = n - i if golver else chr(97 + i)
         s.append(
-            f'<path d="M{pad} {k}H{w - pad} M{k} {pad}V{w - pad}" stroke="#806746" stroke-width="1"/><text x="{k}" y="15" font-size="10" text-anchor="middle" fill="#6b5a42">{chr(97 + i)}</text><text x="12" y="{k + 4}" font-size="10" text-anchor="middle" fill="#6b5a42">{chr(97 + i)}</text>'
+            f'<path d="M{pad} {k}H{w - pad} M{k} {pad}V{w - pad}" stroke="#806746" stroke-width="1"/><text x="{k}" y="15" font-size="10" text-anchor="middle" fill="#6b5a42">{col}</text><text x="12" y="{k + 4}" font-size="10" text-anchor="middle" fill="#6b5a42">{row}</text>'
         )
     s.append(
         f'<rect x="{pad}" y="{pad}" width="{(n - 1) * step}" height="{(n - 1) * step}" fill="none" stroke="#72583a" stroke-width="1.6"/>'
     )
-    for p in sorted(Q if Q != allpts(n) else set()):
+    for p in sorted(Q):
         x, y = pos(p)
         s.append(
             f'<rect x="{x - 10}" y="{y - 10}" width="20" height="20" rx="3" fill="none" stroke="#2f7564" stroke-width="1.2" stroke-dasharray="2 2"/>'
@@ -53,7 +56,7 @@ def svg_board(f, b=None, R=None, K=(), last=None, *, corner=None):
         s.append(
             f'<circle cx="{x}" cy="{y}" r="14.1" fill="{"#222b2d" if c == "black" else "#fffdf8"}" stroke="{"#101719" if c == "black" else "#a69b85"}" stroke-width="1"/>'
         )
-        if p in Q and Q != allpts(n):
+        if p in Q:
             s.append(
                 f'<rect x="{x - 8}" y="{y - 8}" width="16" height="16" rx="2" stroke="{"#90cdb5" if c == "black" else "#30745e"}" stroke-width=".8" stroke-dasharray="2 2" fill="none"/>'
             )
@@ -115,7 +118,7 @@ def render(*, english=False):
     def add(f, name, *args):
         if not name or Path(name).name != name or name in images:
             raise ValueError(f"Invalid or duplicate diagram name {name}")
-        images[name] = svg_board(f, *args)
+        images[name] = svg_board(f, *args, golver=name.startswith("v3-"))
 
     def sequence(f, prefix, moves):
         for i, s in enumerate(trace(f, moves)[1:], start=1):
@@ -149,12 +152,23 @@ def render(*, english=False):
     sequence(board, "CARPENTER", square["solution"]["line"][:4])
     sequence(fixtures["KO-004"], "v2-KO-004", read_json("v2.json")["KO-004"]["line"])
 
-    # The third edition starts the fight in KO-005 and defends at A7 in KO-008.
-    v3 = read_json("v3.json")
-    sequence(fixtures["KO-005"], "v3-KO-005", v3["KO-005"]["line"])
-    a7 = dict(fixtures["KO-008"], title="Choosing A7" if english else "A7 が最善になる理由")
-    add(a7, "v3-KO-008")
-    sequence(a7, "v3-KO-008", v3["KO-008"]["line"][:-2])
+    # Use Golver coordinates throughout v3. The archived volumes use SGF labels.
+    # Both diagrams include White A3. Only the liberty at A2 changes.
+    capture = dict(fixtures["CAP-001"], q=["aa", "ab"])
+    add(capture, "v3-CAP-001")
+    sequence(capture, "v3-CAP-001", ["ab"])
+    add(dict(fixtures["EXT-001"], q=["aa"]), "v3-EXT-001")
+    for name in ("LIVE-001", "SEKI-001", "KO-001", "KO-002", "KO-005", "BENT-001"):
+        add(fixtures[name], f"v3-{name}")
+    title = "Ten-thousand-year ko 2" if english else "万年コウ2"
+    add(dict(fixtures["KO-006"], title=title), "v3-KO-006")
+    sequence(fixtures["KO-001"], "v3-KO-001", fixtures["KO-001"]["trace"]["moves"][:2])
+
+    # Start the Golver sample one ply earlier, with Black to play at C9.
+    # Keep the shared CHOSEI-001 benchmark diagrams for the archived editions.
+    chosei = read_json("walkthroughs/chosei-v3.json")
+    board = dict(chosei["board"], title=fixtures["CHOSEI-001"]["title"])
+    add(board, "v3-CHOSEI-001")
 
     # An auxiliary line starts with empty history. Stop at the first payment
     # for the two variants, whose remaining capture is shown in KO-005.
@@ -167,6 +181,8 @@ def render(*, english=False):
     f = fixtures["KO-005"]
     moves = auxiliary["KO-005"]
     for i, pos in enumerate(trace(f, moves)):
+        if i in (2, 3):
+            add(f, f"v3-mannen-{i}", pos["board"], pos["R"], pos["K"], moves[i - 1])
         images[f"v2-mannen-{i}"] = svg_board(
             f, pos["board"], pos["R"], pos["K"], moves[i - 1] if i else None,
             corner=(6, 4),

@@ -33,7 +33,7 @@ def main():
     root = SITE.resolve()
     pages = {path: Page(path) for path in root.rglob("*.html")}
     for index in (root / "index.html", root / "ja/index.html"):
-        if index not in pages or "v3/reading-results.html" not in pages[index].links:
+        if index not in pages or "v3/state.html" not in pages[index].links:
             raise ValueError(f"Missing v3 entry point in {index}")
     for volume, version in (
         (root, "3.0.0"), (root / "ja", "3.0.0"),

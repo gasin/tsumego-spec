@@ -44,6 +44,17 @@ class EditionTests(unittest.TestCase):
             ]
             self.assertCountEqual(paths, files)
 
+    def test_topic_index_matches_sidebar(self):
+        for root, title in ((ENGLISH, "Specification topics"), (TRANSLATION, "仕様の各論")):
+            with self.subTest(language=root.name):
+                summary = (root / "SUMMARY.md").read_text(encoding="utf-8")
+                part = summary.split(f"\n# {title}\n", 1)[1].split("\n# ", 1)[0]
+                topics = re.findall(r"^- \[(.+?)\]\(v3/(.+?\.md)\)", part, re.M)
+                self.assertTrue(topics)
+                formal = (root / "v3/formal-model.md").read_text(encoding="utf-8")
+                index = formal.split('<a id="topics"></a>', 1)[1].strip().split("\n\n", 1)[0]
+                self.assertEqual(topics, re.findall(r"\[([^\]]+)\]\(([^)]+\.md)\)", index))
+
     def test_formulas_and_examples(self):
         for path in (path for summary in VOLUMES for path in chapters(ENGLISH, summary)):
             with self.subTest(path=path):
