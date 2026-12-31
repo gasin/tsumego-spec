@@ -198,11 +198,27 @@ class ThirdEditionExamples(WorkedExamples):
                         self.assertEqual(frame[key], pos[field])
                     self.assertTrue(frame["comment"].strip())
 
+    def test_bilingual_viewer(self):
+        english, japanese = examples("en"), examples("ja")
+        self.assertEqual(len(english), len(japanese))
+        for en, ja in zip(english, japanese):
+            for key in ("id", "size", "q", "best"):
+                self.assertEqual(en[key], ja[key])
+            self.assertEqual(len(en["lines"]), len(ja["lines"]))
+            for line, original in zip(en["lines"], ja["lines"]):
+                self.assertEqual(len(line), len(original))
+                for frame, reference in zip(line, original):
+                    comment = frame["comment"]
+                    self.assertTrue(comment.strip())
+                    self.assertNotRegex(comment, r"[ぁ-ヿ一-鿿]")
+                    self.assertNotEqual(comment, reference["comment"])
+                    self.assertEqual(frame, dict(reference, comment=comment))
+
     def test_opening_tables(self):
         for lang in ("ja", "en"):
             table = summary_table(lang)
             for item, (slug, name, _, _) in zip(examples(lang), PROBLEMS):
-                self.assertEqual(item["best"].split("、"), self.results[name]["optimal_moves"])
+                self.assertEqual(item["best"], self.results[name]["optimal_moves"])
                 self.assertIn(f'https://golver.pages.dev/solver/?lang={lang}', item["link"])
                 row, = [r for r in table.splitlines() if f'id="{slug}"' in r]
                 self.assertIn(item["link"], row)

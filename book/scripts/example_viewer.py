@@ -1,4 +1,4 @@
-"""Add the interactive example board to the Japanese third-edition chapter."""
+"""Add the interactive example board to both third-edition books."""
 
 import base64
 import hashlib
@@ -57,15 +57,14 @@ def summary_table(lang):
     rows = [f"| {header} |", "| --- | --- | --- |"]
     sep = "、" if lang == "ja" else ", "
     for item in examples(lang):
-        moves = sep.join(coord(m, item["size"]) for m in item["best"].split("、"))
+        moves = sep.join(coord(m, item["size"]) for m in item["best"])
         # Fragment checking and the print fallback share the viewer's valid positions.
         anchors = f'<a id="{item["id"]}"></a>'
-        if lang == "ja":
-            anchors += "".join(
-                f'<a id="{item["id"]}/{mode}/{step}"></a>'
-                for mode, frames in zip(("main", "aux"), item["lines"])
-                for step in range(len(frames))
-            )
+        anchors += "".join(
+            f'<a id="{item["id"]}/{mode}/{step}"></a>'
+            for mode, frames in zip(("main", "aux"), item["lines"])
+            for step in range(len(frames))
+        )
         rows.append(
             f'| {anchors}[{item["title"]}]({item["link"]}) '
             f'| {item["value"]} | {moves} |'
@@ -74,7 +73,7 @@ def summary_table(lang):
 
 
 def examples(lang="ja"):
-    notes = json.loads((VIEWER / "notes-ja.json").read_text(encoding="utf-8"))
+    notes = json.loads((VIEWER / f"notes-{lang}.json").read_text(encoding="utf-8"))
     boards = load_boards()
     results = read_json("v3.json")
     lines = read_json("walkthroughs/v2.json")
@@ -90,7 +89,7 @@ def examples(lang="ja"):
         item = dict(
             id=slug, title=title, size=board["size"], q=sorted(allowed(board)),
             link=golver_link(slug, board, title, lang),
-            best="、".join(result["optimal_moves"]),
+            best=result["optimal_moves"],
             value=score(result["value"], lang), lines=[],
         )
         main = lines["main"].get(name, result["line"])
@@ -118,13 +117,16 @@ def examples(lang="ja"):
     return items
 
 
-def embed(japanese):
+def embed(root, lang):
     # Only enhance this page. The print volume and no-script fallback keep the table.
-    chapter = japanese / "v3/examples.html"
+    chapter = root / "v3/examples.html"
     page = chapter.read_text(encoding="utf-8")
-    items = examples()
+    items = examples(lang)
+    labels = json.loads((VIEWER / "labels.json").read_text(encoding="utf-8"))[lang]
+    ui = json.dumps(labels, ensure_ascii=False).replace("<", r"\u003c")
     data = json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     view = (VIEWER / "panel.html").read_text(encoding="utf-8")
+    view = view.format_map({key: html.escape(value) for key, value in labels.items()})
     css = (VIEWER / "panel.css").read_text(encoding="utf-8")
     js = (VIEWER / "panel.js").read_text(encoding="utf-8")
     head, body = page.split("<main>", 1)
@@ -145,6 +147,7 @@ def embed(japanese):
         '@media screen { #example-board:not([hidden]) + #example-fallback {display:none} }'
         '@media print { #example-board {display:none} }</style>'
         f'<template id="example-panel"><style>{css}</style>{view}</template>'
+        f'<script type="application/json" id="example-labels">{ui}</script>'
         f'<script type="application/json" id="example-data">{data}</script>'
         f'<script>\n{js}\n</script>'
     )
@@ -152,20 +155,21 @@ def embed(japanese):
         head + "<main>" + content + "</main>" + tail.replace("</body>", resources + "</body>"),
         encoding="utf-8",
     )
-    (chapter.parent / "viewer.html").write_text(
-        '<!doctype html><html lang="ja"><meta charset="utf-8"><title>例題</title>'
-        '<script>location.replace("examples.html"+location.search+location.hash)</script>'
-        '<a href="examples.html">例題を開く</a></html>', encoding="utf-8",
-    )
-    link_examples(japanese, items)
+    if lang == "ja":  # Keep the original standalone viewer URL working.
+        (chapter.parent / "viewer.html").write_text(
+            '<!doctype html><html lang="ja"><meta charset="utf-8"><title>例題</title>'
+            '<script>location.replace("examples.html"+location.search+location.hash)</script>'
+            '<a href="examples.html">例題を開く</a></html>', encoding="utf-8",
+        )
+    link_examples(root, items, labels["chapter"])
 
 
-def link_examples(root, items):
+def link_examples(root, items, title):
     """Add direct board selections under the single examples chapter."""
     toc, = root.glob("toc-*.js")
     for path in (toc, root / "toc.html"):
         target = ' target="_parent"' if path.suffix == ".html" else ""
-        chapter = f'<a href="v3/examples.html"{target}>例題</a></span>'
+        chapter = f'<a href="v3/examples.html"{target}>{html.escape(title)}</a></span>'
         links = "".join(
             '<li class="chapter-item expanded "><span class="chapter-link-wrapper">'
             f'<a href="v3/examples.html#{item["id"]}"{target}>{html.escape(item["title"])}</a>'

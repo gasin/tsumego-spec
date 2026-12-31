@@ -4,6 +4,10 @@
   const root = host.attachShadow({ mode: 'open' });
   root.append(document.getElementById('example-panel').content.cloneNode(true));
   const problems = JSON.parse(document.getElementById('example-data').textContent);
+  const ui = JSON.parse(document.getElementById('example-labels').textContent);
+  const ja = document.documentElement.lang === 'ja';
+  const separator = ja ? '、' : ', ';
+  const toPlay = (color) => ui[color] + (ja ? '番' : ' to play');
   const $ = (id) => root.getElementById(id);
   const text = (id, value) => {
     $(id).textContent = value;
@@ -27,15 +31,11 @@
     line = () => game().lines[mode],
     last = () => line().length - 1;
   const letters = 'abcdefghijklmnopqrs',
-    columns = 'ABCDEFGHJKLMNOPQRST',
-    color = (c) => (c === 'black' ? '黒' : '白');
+    columns = 'ABCDEFGHJKLMNOPQRST';
   function coord(p) {
     return p === 'pass'
-      ? 'パス'
+      ? ui.pass
       : columns[letters.indexOf(p[0])] + (game().size - letters.indexOf(p[1]));
-  }
-  function notation(s) {
-    return s.replace(/\b[a-s]{2}\b/g, coord);
   }
   function draw(s) {
     const g = game(),
@@ -154,49 +154,51 @@
         '" stroke-width="3"/>';
     }
     board.innerHTML = t;
-    const points = (list) => list.map(coord).join('、') || 'なし';
-    const stones = Object.entries(s.b).map(([p, c]) => color(c) + coord(p));
-    board.setAttribute(
-      'aria-label',
-      [
-        g.title,
-        s.move ? $('move').textContent : '初期局面',
-        color(s.turn) + '番',
-        '生存対象は' + points(s.target),
-        'コウ禁は' + points(s.ko),
-        '着手範囲は' + points(g.q),
-        '石の配置は' + (stones.join('、') || 'なし'),
-      ].join('。') + '。',
-    );
+    const points = (list) => list.map(coord).join(separator) || ui.none;
+    const stones = Object.entries(s.b).map(([p, c]) => ui[c] + (ja ? '' : ' ') + coord(p));
+    const describe = (name, value) => name + (ja ? 'は' : ' – ') + value;
+    const description = [
+      g.title,
+      s.move ? $('move').textContent : ui.start,
+      toPlay(s.turn),
+      describe(ui.target, points(s.target)),
+      describe(ui.ko, points(s.ko)),
+      describe(ui.region, points(g.q)),
+      describe(ui.stones, stones.join(separator) || ui.none),
+    ];
+    board.setAttribute('aria-label', description.join(ja ? '。' : '. ') + (ja ? '。' : '.'));
   }
   function paint() {
     const g = game(),
       frames = line(),
       s = frames[step],
       who = step ? frames[step - 1].turn : s.turn;
-    text('move', step ? color(who) + ' ' + coord(s.move) : color(who) + '番');
+    text('move', step ? ui[who] + ' ' + coord(s.move) : toPlay(who));
     $('stone').style.background = who === 'black' ? '#232b2b' : '#fff';
     text(
       'tag',
       s.paid
-        ? 'コウ材を使用'
+        ? ui.paid
         : !s.target.length
-          ? '捕獲'
+          ? ui.capture
           : step === last()
-            ? '一周'
+            ? ui.cycle
             : step === 0
-              ? '初期局面'
+              ? ui.start
               : '',
     );
-    text('number', step + ' / ' + last() + ' 手');
-    text('comment', notation(s.comment));
+    text('number', step + ' / ' + last() + (ja ? ' 手' : ''));
+    text('comment', s.comment);
     $('track').max = last();
     $('track').value = step;
-    $('track').setAttribute('aria-valuetext', step + '手目 ' + $('move').textContent);
+    const moveNumber = ja ? step + '手目 ' : 'Move ' + step + ', ';
+    $('track').setAttribute('aria-valuetext', moveNumber + $('move').textContent);
     $('start').disabled = $('prev').disabled = step === 0;
     $('end').disabled = $('next').disabled = step === last();
     draw(s);
     const hash = '#' + g.id + (step || mode ? '/' + (mode ? 'aux' : 'main') + '/' + step : '');
+    const edition = document.querySelector('a.edition[hreflang]');
+    if (edition) edition.hash = hash;
     if (location.hash !== hash && (location.hash || step || index || mode)) {
       try {
         history.replaceState(history.state, '', hash);
@@ -222,7 +224,7 @@
     $('aux').hidden = g.lines.length < 2;
     $('main').setAttribute('aria-pressed', mode === 0);
     $('aux').setAttribute('aria-pressed', mode === 1);
-    text('best', g.best.split('、').map(coord).join('、'));
+    text('best', g.best.map(coord).join(separator));
     text('result', g.value);
     seek(ply);
     for (const a of document.querySelectorAll('#mdbook-sidebar a[href*="examples.html#"]')) {
@@ -232,7 +234,7 @@
   }
 
   problems.forEach((g, i) => {
-    const label = String(i + 1).padStart(2, '0') + '　' + g.title;
+    const label = String(i + 1).padStart(2, '0') + (ja ? '　' : ' · ') + g.title;
     $('choose').add(new Option(label, i));
   });
   $('choose').onchange = (e) => select(Number(e.target.value));

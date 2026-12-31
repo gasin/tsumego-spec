@@ -97,7 +97,8 @@ button svg {
   align-items: center;
 }
 .tabs {
-  gap: 1em;
+  flex-wrap: wrap;
+  gap: 4px 0.8em;
   border-bottom: 1px solid var(--border);
 }
 .tabs button {
@@ -120,11 +121,13 @@ dt,
   color: var(--subtle);
 }
 #number {
+  white-space: nowrap;
   margin-left: auto;
   font-variant-numeric: tabular-nums;
 }
 .move {
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px 10px;
   margin: 15px 0 8px;
 }
 .move b {
@@ -152,8 +155,8 @@ dt,
 }
 dl {
   display: grid;
-  grid-template-columns: 6.4em auto;
-  gap: 5px;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 5px 14px;
   border-top: 1px solid var(--border);
   padding: 12px 0;
   margin: 0;
@@ -208,5 +211,14 @@ dd {
   }
   .tabs button {
     min-height: 34px;
+  }
+}
+@container (max-width: 370px) {
+  .picker:lang(en) {
+    grid-template-columns: 1fr 1fr;
+  }
+  #choose:lang(en) {
+    grid-column: 1 / -1;
+    font-size: 1em;
   }
 }

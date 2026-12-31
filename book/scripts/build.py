@@ -121,7 +121,8 @@ def main():
             link_editions(en, ja, "ja", "日本語", root)
             link_editions(ja, en, "en", "English", japanese)
         if summary == "SUMMARY.md":
-            embed(japanese)
+            embed(root, "en")
+            embed(japanese, "ja")
             # The solver introduction now lives next to the board examples.
             for volume in (root, japanese):
                 # Preserve bookmarks to the retired chapter on optimal moves.
