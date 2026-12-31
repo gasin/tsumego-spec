@@ -154,17 +154,19 @@
         '" stroke-width="3"/>';
     }
     board.innerHTML = t;
+    const points = (list) => list.map(coord).join('、') || 'なし';
+    const stones = Object.entries(s.b).map(([p, c]) => color(c) + coord(p));
     board.setAttribute(
       'aria-label',
-      g.title +
-        ' ' +
-        $('move').textContent +
-        '、' +
-        color(s.turn) +
-        '番。' +
-        Object.entries(s.b)
-          .map(([p, c]) => color(c) + coord(p))
-          .join('、'),
+      [
+        g.title,
+        s.move ? $('move').textContent : '初期局面',
+        color(s.turn) + '番',
+        '生存対象は' + points(s.target),
+        'コウ禁は' + points(s.ko),
+        '着手範囲は' + points(g.q),
+        '石の配置は' + (stones.join('、') || 'なし'),
+      ].join('。') + '。',
     );
   }
   function paint() {

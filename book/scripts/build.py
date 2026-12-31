@@ -33,6 +33,10 @@ def build_book(work, source, target, summary):
         if chapter.name.startswith("SUMMARY"):
             continue
         rel = chapter.relative_to(source)
+        # Flattening v2/ would let v1 chapters overwrite identically named files.
+        # The only shared Markdown source is the formal model's include file.
+        if archive and rel.parts[0] != "v2" and rel != Path("spec/formal-model.md"):
+            continue
         text = chapter.read_text(encoding="utf-8").replace("../src/assets/", "assets/")
         if summary == "SUMMARY.md" and rel.as_posix() == "v3/examples.md":
             lang = "ja" if source == TRANSLATION else "en"

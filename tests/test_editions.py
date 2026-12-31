@@ -2,8 +2,11 @@
 
 import re
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
-from book.scripts.build import BOOK, TRANSLATION
+from book.scripts.build import BOOK, TRANSLATION, build_book
 
 ENGLISH = BOOK / "src"
 VOLUMES = {"SUMMARY.md": "v3/", "SUMMARY-v2.md": "v2/", "SUMMARY-v1.md": ""}
@@ -27,6 +30,26 @@ def diagrams(text):
 
 
 class EditionTests(unittest.TestCase):
+    def test_v2_staging_is_independent_of_walk_order(self):
+        for root in (ENGLISH, TRANSLATION):
+            with self.subTest(language=root.name), TemporaryDirectory() as tmp:
+                work = Path(tmp)
+                # Force v1 examples to be visited after their v2 namesakes.
+                files = sorted(root.rglob("*.md"), reverse=True)
+                with patch.object(Path, "rglob", return_value=files), patch(
+                    "book.scripts.build.subprocess.run"
+                ):
+                    build_book(work, root, work / "out", "SUMMARY-v2.md")
+                staged = work / "src"
+                expected = {p.relative_to(root / "v2") for p in (root / "v2").rglob("*.md")}
+                expected.update([Path("SUMMARY.md"), Path("spec/formal-model.md")])
+                self.assertEqual({p.relative_to(staged) for p in staged.rglob("*.md")}, expected)
+                asset_dir = "../../assets/" if root == ENGLISH else "../../../src/assets/"
+                for example in (root / "v2/examples").glob("*.md"):
+                    actual = (staged / "examples" / example.name).read_text(encoding="utf-8")
+                    original = example.read_text(encoding="utf-8")
+                    self.assertEqual(actual, original.replace(asset_dir, "../assets/"), example.name)
+
     def test_chapter_order_and_files(self):
         paths = []
         for summary, prefix in VOLUMES.items():
