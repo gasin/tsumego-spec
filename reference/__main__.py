@@ -3,7 +3,7 @@
 import argparse
 import json
 
-from . import v2
+from . import v2, v3
 from .fixtures import DEFAULT_CASES, load_boards, verify
 from .minimax import A, D, Limit, solve
 
@@ -22,25 +22,33 @@ def display(v):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    current = v2.RULES["version"]
-    parser.add_argument("--spec", choices=("1.0.0", current), default=current,
+    editions = {module.RULES["version"]: module for module in (v2, v3)}
+    parser.add_argument("--spec", choices=("1.0.0", *editions), default=v3.RULES["version"],
                         help="Rules version (default: %(default)s)")
+    parser.add_argument("--all", action="store_true", help="Recompute every first-revisit fixture")
     parser.add_argument("boards", nargs="*", metavar="BOARD", help="Default: " + " ".join(DEFAULT_CASES))
     args = parser.parse_args()
     cases = args.boards or DEFAULT_CASES
     boards = load_boards()
-    if args.spec == current:
-        expected = json.loads((v2.ROOT / v2.RULES["fixtures"]).read_text())
-        print("Tsumego specification", current)
+    edition = editions.get(args.spec)
+    if args.all:
+        if args.boards or not edition:
+            parser.error("--all requires first-revisit rules and no board arguments")
+        cases = sorted(boards)
+    if edition:
+        expected = json.loads((edition.ROOT / edition.RULES["fixtures"]).read_text())
+        if args.all and boards.keys() != expected.keys():
+            raise ValueError("The fixtures must cover exactly the public boards")
+        print("Tsumego specification", args.spec)
     failed = False
     for name in cases:
         if name not in boards:
             parser.error(f"Unknown board {name}. Available: {', '.join(boards)}")
         try:
-            if args.spec == current:
-                record = v2.solve(boards[name])
+            if edition:
+                record = edition.solve(boards[name])
                 if record != expected[name]:
-                    raise ValueError("Solution differs from the v2 fixture")
+                    raise ValueError(f"Solution differs from the {args.spec} fixture")
                 print(f"{name}  {display(record['value'])}")
                 line, roots, fmt = record["line"], record["moves"], display
             else:

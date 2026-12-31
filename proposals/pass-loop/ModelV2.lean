@@ -229,8 +229,13 @@ def prefers (t : Side) (x y : Key) : Prop :=
   | .attack => x ≤ y
   | .defense => y ≤ x
 
+-- Both editions use the same first-revisit tree. Apply the edition's
+-- ranking at every terminal, before taking any minima or maxima.
+namespace Ranked
+variable (rank : Score → Key)
+
 inductive Solves : State (Fin n) → Key → Prop
-  | finish {s v} : outcome adj region s = some v → Solves s v.key
+  | finish {s v} : outcome adj region s = some v → Solves s (rank v)
   | choose {s v} {f : Move (Fin n) → Key} : outcome adj region s = none →
       (∀ m c, advance adj region s.config m = some c → Solves (s.next m c) (f m)) →
       (∃ m c, advance adj region s.config m = some c ∧ f m = v) →
@@ -258,7 +263,7 @@ private theorem optimal (c : Config (Fin n)) (f : Move (Fin n) → Key) :
   | defense =>
     exact ⟨_, (mem _).mp (List.max_mem ne), fun m u h => List.le_max_of_mem (contains m u h)⟩
 
-theorem exists_value (s : SearchState n) : ∃ v, Solves adj region s.val v := by
+theorem exists_value (s : SearchState n) : ∃ v, Solves adj region rank s.val v := by
   classical
   induction s using (finite_play adj region).induction with
   | h s ih =>
@@ -266,7 +271,7 @@ theorem exists_value (s : SearchState n) : ∃ v, Solves adj region s.val v := b
     | some v => exact ⟨_, .finish h⟩
     | none =>
       have children : ∀ m, ∃ v, ∀ c, advance adj region s.val.config m = some c →
-          Solves adj region (s.val.next m c) v := by
+          Solves adj region rank (s.val.next m c) v := by
         intro m
         cases hm : advance adj region s.val.config m with
         | none => exact ⟨[], by simp⟩
@@ -279,11 +284,11 @@ theorem exists_value (s : SearchState n) : ∃ v, Solves adj region s.val v := b
       exact ⟨v, .choose h (fun m => Classical.choose_spec (children m)) hit bound⟩
 
 theorem unique_value {s : State (Fin n)} {v w : Key}
-    (one : Solves adj region s v) (another : Solves adj region s w) : v = w := by
+    (one : Solves adj region rank s v) (another : Solves adj region rank s w) : v = w := by
   induction one generalizing w with
   | finish h =>
     cases another with
-    | finish hh => exact congrArg Score.key (Option.some.inj (h.symm.trans hh))
+    | finish hh => exact congrArg rank (Option.some.inj (h.symm.trans hh))
     | choose hh _ _ _ => rw [h] at hh; contradiction
   | @choose s v f h _ hit bound ih =>
     cases another with
@@ -300,8 +305,14 @@ theorem unique_value {s : State (Fin n)} {v w : Key}
       · exact Std.le_antisymm b a
 
 theorem root_value (p : Problem adj) :
-    ∃ v, Solves adj p.region (root p) v ∧ ∀ w, Solves adj p.region (root p) w → w = v := by
-  obtain ⟨v, hv⟩ := exists_value adj p.region ⟨root p, root_nodup adj p⟩
-  exact ⟨v, hv, fun _ hw => unique_value adj p.region hw hv⟩
+    ∃ v, Solves adj p.region rank (root p) v ∧ ∀ w, Solves adj p.region rank (root p) w → w = v := by
+  obtain ⟨v, hv⟩ := exists_value adj p.region rank ⟨root p, root_nodup adj p⟩
+  exact ⟨v, hv, fun _ hw => unique_value adj p.region rank hw hv⟩
+
+end Ranked
+
+theorem root_value (p : Problem adj) :
+    ∃ v, Ranked.Solves adj p.region Score.key (root p) v ∧ ∀ w, Ranked.Solves adj p.region Score.key (root p) w → w = v :=
+  Ranked.root_value adj Score.key p
 
 end Golver.TsumegoSpec.V2

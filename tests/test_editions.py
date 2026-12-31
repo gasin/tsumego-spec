@@ -6,6 +6,7 @@ import unittest
 from book.scripts.build import BOOK, TRANSLATION
 
 ENGLISH = BOOK / "src"
+VOLUMES = {"SUMMARY.md": "v3/", "SUMMARY-v2.md": "v2/", "SUMMARY-v1.md": ""}
 
 
 def chapters(root, filename):
@@ -28,34 +29,37 @@ def diagrams(text):
 class EditionTests(unittest.TestCase):
     def test_chapter_order_and_files(self):
         paths = []
-        for summary in ("SUMMARY.md", "SUMMARY-v1.md"):
+        for summary, prefix in VOLUMES.items():
             volume = chapters(ENGLISH, summary)
             self.assertTrue(volume)
             self.assertEqual(volume, chapters(TRANSLATION, summary))
             for path in volume:
-                self.assertEqual(path.startswith("v2/"), summary == "SUMMARY.md", path)
+                self.assertTrue(path.startswith(prefix), path)
             paths.extend(volume)
         for root in (ENGLISH, TRANSLATION):
             files = [
                 p.relative_to(root).as_posix()
                 for p in root.rglob("*.md")
-                if p.name not in ("SUMMARY.md", "SUMMARY-v1.md")
+                if p.name not in VOLUMES
             ]
             self.assertCountEqual(paths, files)
 
     def test_formulas_and_examples(self):
-        for path in chapters(ENGLISH, "SUMMARY.md") + chapters(ENGLISH, "SUMMARY-v1.md"):
+        for path in (path for summary in VOLUMES for path in chapters(ENGLISH, summary)):
             with self.subTest(path=path):
                 en, ja = [
                     (root / path).read_text(encoding="utf-8")
                     for root in (ENGLISH, TRANSLATION)
                 ]
                 self.assertEqual(formulas(en), formulas(ja))
-                if path.startswith(("examples/", "v2/")):
+                if path.startswith(("examples/", "v2/", "v3/")):
                     self.assertEqual(diagrams(en), diagrams(ja))
                 if path.startswith("examples/"):
                     tuples = r"\([−0-9/]+(?:, [−0-9/]+){3}\)"
                     self.assertEqual(re.findall(tuples, en), re.findall(tuples, ja))
                 if path.startswith("v2/"):
                     tuples = r"\([−0-9/]+(?:, [−0-9/]+){4}\)"
+                    self.assertEqual(re.findall(tuples, en), re.findall(tuples, ja))
+                if path.startswith("v3/"):
+                    tuples = r"\([−0-9/]+, [−0-9/]+\)"
                     self.assertEqual(re.findall(tuples, en), re.findall(tuples, ja))

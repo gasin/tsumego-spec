@@ -1,0 +1,54 @@
+{
+  "value": [
+    "7/4",
+    "0"
+  ],
+  "moves": {
+    "id": [
+      "0",
+      "-3/2"
+    ],
+    "ge": [
+      "-1",
+      "-3/2"
+    ],
+    "ie": [
+      "7/4",
+      "0"
+    ],
+    "gg": "Dead",
+    "hg": "Dead",
+    "di": [
+      "-1",
+      "-3/2"
+    ],
+    "hi": [
+      "7/4",
+      "0"
+    ],
+    "ii": "Dead",
+    "pass": [
+      "1",
+      "-3/2"
+    ]
+  },
+  "line": [
+    "hi",
+    "ge",
+    "ie",
+    "di",
+    "pass",
+    "pass"
+  ],
+  "optimal_moves": [
+    "ie",
+    "hi"
+  ],
+  "first_seen_at": 4,
+  "ruling": {
+    "kind": "finite",
+    "attack": 2,
+    "defense": 3
+  },
+  "reason": "balanced_pass_loop"
+}

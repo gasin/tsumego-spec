@@ -1,4 +1,4 @@
-"""Finite Go graph and the v2 capture, delay and escape fixed points."""
+"""Finite Go graph and the shared first-revisit capture, delay and escape fixed points."""
 
 from fractions import Fraction
 from functools import lru_cache

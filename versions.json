@@ -11,7 +11,7 @@
     ],
     "fixtures": "fixtures/board"
   },
-  "current": {
+  "v2": {
     "version": "2.0.0",
     "chapter": "v2/formal-model.md",
     "ko_fields": [
@@ -22,5 +22,14 @@
       "beta_k"
     ],
     "fixtures": "fixtures/v2.json"
+  },
+  "current": {
+    "version": "3.0.0",
+    "chapter": "v3/formal-model.md",
+    "ko_fields": [
+      "effective_pass",
+      "mu_k"
+    ],
+    "fixtures": "fixtures/v3.json"
   }
 }

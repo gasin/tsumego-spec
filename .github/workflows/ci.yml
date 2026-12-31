@@ -23,9 +23,10 @@ jobs:
       - name: Test the model, fixtures and diagrams
         run: python -m unittest discover -v
 
-      - name: Recompute v2 solutions and check auxiliary games
+      - name: Recompute both first-revisit editions and check auxiliary games
         if: matrix.python == '3.14'
         run: |
+          python -u -m reference --all
           python -u proposals/pass-loop/validate.py
           python proposals/pass-loop/verify.py
 

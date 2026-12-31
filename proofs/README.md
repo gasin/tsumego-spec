@@ -1,6 +1,6 @@
 # Formal definitions and proofs
 
-The Lean modules formalize both editions using Lean 4.36.0 and its standard library.
+The Lean modules formalize all three editions using Lean 4.36.0 and its standard library.
 The Go definitions live in `Golver.TsumegoSpec`. The abstract deadline game
 lives in `Tsumego.Deadline`.
 
@@ -13,6 +13,32 @@ as errors.
 ```sh
 bash scripts/check-lean.sh
 ```
+
+## 3.0.0
+
+[ModelV3](lean/ModelV3.lean) and [AuditV3](lean/AuditV3.lean) cover
+the [two-coordinate rule](../book/src/v3/formal-model.md#7-resource-valuation).
+The first-revisit tree and auxiliary games are shared with v2. The
+`V2.Ranked` definitions in ModelV2 and Strategy take a ranking of terminal
+records. The v2 theorems use `V2.Score.key` and the v3 theorems use
+`V3.rank`. In both cases the ranking is applied at each leaf, before
+optimization. The v3 result cannot in general be obtained from a solved
+v2 value.
+
+| Theorems in V3 | Guarantee |
+| --- | --- |
+| `terminal_rank`, `pass_loop_key`, `half_rho` | The first-revisit ruling adds exactly one quarter of the delay sum at an auxiliary ko. |
+| `life_order`, `score_key_injective`, `lex_iff`, `ignores_bias` | The pair completely determines ko preference, including ties. |
+| `prefix_score`, `common_prefix_preserves_order` | Fixed terminal resources translate by the two prefix sums. |
+| `same_streams`, `rotated` | For equal pairs of event streams, ko scores agree exactly when resistance agrees. |
+| `one_pass` | One unit of mean pass deficit ties in the first coordinate at a resistance advantage of two. |
+| `ruling_bounds`, `first_quarter`, `cap_upper`, `safe_cut` | Bounds for threshold tests under the stated delay and capture hypotheses. |
+| `root_value`, `root_saddle` | Unique minimax value and attaining policies against history-dependent play. |
+
+The coefficient 1/2 is a rule of the model. The prefix theorems do not
+authorize ignoring earlier revisits. The proofs do not certify a solver's
+cache policy or arithmetic, the sample board calculations or a runtime
+bound for an implementation.
 
 ## 2.0.0
 

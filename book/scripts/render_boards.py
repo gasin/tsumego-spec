@@ -149,6 +149,13 @@ def render(*, english=False):
     sequence(board, "CARPENTER", square["solution"]["line"][:4])
     sequence(fixtures["KO-004"], "v2-KO-004", read_json("v2.json")["KO-004"]["line"])
 
+    # The third edition starts the fight in KO-005 and defends at A7 in KO-008.
+    v3 = read_json("v3.json")
+    sequence(fixtures["KO-005"], "v3-KO-005", v3["KO-005"]["line"])
+    a7 = dict(fixtures["KO-008"], title="Choosing A7" if english else "A7 が最善になる理由")
+    add(a7, "v3-KO-008")
+    sequence(a7, "v3-KO-008", v3["KO-008"]["line"][:-2])
+
     # An auxiliary line starts with empty history. Stop at the first payment
     # for the two variants, whose remaining capture is shown in KO-005.
     auxiliary = read_json("walkthroughs/v2.json")["auxiliary"]
