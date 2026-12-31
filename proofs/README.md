@@ -17,7 +17,7 @@ bash scripts/check-lean.sh
 ## 3.0.0
 
 [ModelV3](lean/ModelV3.lean) and [AuditV3](lean/AuditV3.lean) cover
-the [two-coordinate rule](../book/src/v3/formal-model.md#7-resource-valuation).
+the [two-coordinate rule](../book/src/v3/formal-model.md#10-adjudication).
 The first-revisit tree and auxiliary games are shared with v2. The
 `V2.Ranked` definitions in ModelV2 and Strategy take a ranking of terminal
 records. The v2 theorems use `V2.Score.key` and the v3 theorems use

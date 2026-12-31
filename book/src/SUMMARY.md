@@ -15,4 +15,3 @@
 - [Auxiliary ruling](v3/auxiliary.md)
 - [Resistance](v3/valuation.md)
 - [Mathematical properties](v3/properties.md)
-- [Finite evaluation](v3/calculation.md)

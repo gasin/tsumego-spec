@@ -43,7 +43,6 @@
 | Attacker-start delay | The delay δ(a) from configuration a, where the attacker moves first. |
 | Defender-start delay | The delay δ(d) from configuration d, where the defender moves first. |
 | [Guaranteed capture](auxiliary.md#kill) | The attacker can force capture of all targets for every finite period of defender-only access to threats. |
-| Escape | Reaching nonzero delay when only D may pay. Used to [test for guaranteed capture](calculation.md#escape). |
 | [Resistance ρ](valuation.md) | Mean of the two starting delays for an auxiliary ko. Zero for a ko from a lap with payments. |
 | Effective pass balance U | Mean pass balance μp plus half the resistance ρ. |
 | Game value | The outcome when both players play optimally. |
