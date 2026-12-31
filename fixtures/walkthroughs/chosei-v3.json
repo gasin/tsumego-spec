@@ -1,0 +1,82 @@
+{
+  "board": {
+    "title": "Eternal life (chosei)",
+    "size": 9,
+    "turn": "black",
+    "defender": "black",
+    "black": [
+      "da",
+      "ga",
+      "ab",
+      "eb",
+      "fb",
+      "ac",
+      "bc",
+      "cc",
+      "dc",
+      "ec"
+    ],
+    "white": [
+      "ba",
+      "fa",
+      "bb",
+      "cb",
+      "db",
+      "gb",
+      "hb",
+      "ib",
+      "fc",
+      "ad",
+      "bd",
+      "cd",
+      "dd",
+      "ed",
+      "fd"
+    ],
+    "targets": [
+      "ab"
+    ],
+    "q": [
+      "aa",
+      "ba",
+      "ca",
+      "da",
+      "ea",
+      "fa",
+      "ga",
+      "ha",
+      "ia",
+      "ab",
+      "bb",
+      "cb",
+      "db",
+      "eb",
+      "fb",
+      "ac",
+      "bc",
+      "cc",
+      "dc",
+      "ec"
+    ]
+  },
+  "solution": {
+    "value": "Alive",
+    "moves": {
+      "aa": "Dead",
+      "ca": "Alive",
+      "ea": "Dead",
+      "ha": "Dead",
+      "ia": "Dead",
+      "pass": "Dead"
+    },
+    "optimal_moves": [
+      "ca"
+    ],
+    "line": [
+      "ca",
+      "ea",
+      "da",
+      "fa"
+    ]
+  }
+}

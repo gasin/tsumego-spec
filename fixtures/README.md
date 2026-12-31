@@ -1,7 +1,7 @@
 # Test fixtures
 
 Each JSON file in [board/](board/) defines a square board and its recorded
-v1 solution. Both editions share this input. The file name without the extension identifies the case.
+v1 solution. All editions share this input. The file name without the extension identifies the case.
 
 ## Input
 
@@ -30,6 +30,45 @@ The following fields define the initial position of [CAP-001](board/CAP-001.json
 The solver input excludes the metadata fields `title`, `source`, `status`,
 `legacy_fixed` and `legacy_fixed_without_external_liberty`.
 The status `minimax-checked` refers to the original solution record.
+
+## Version 3.0.0
+
+[v3.json](v3.json) uses the same board IDs, move coordinates and record
+fields as [v2](#version-200).
+
+Store a ko score as a JSON array of two strings, with `effective_pass`
+(U = μp + ρ/2) first and `mu_k` (μk) second. Write each fraction in
+lowest terms with a positive denominator. For integers, omit the
+denominator. For example, the score for KO-008 is `["5/4", "0"]`.
+Record the auxiliary decision and any delays separately in `ruling`.
+
+The book's [Black-to-play eternal life example](walkthroughs/chosei-v3.json)
+has its own starting position and solution. Black C9 (`ca`) is the only
+winning move. The shared [CHOSEI-001 benchmark](board/CHOSEI-001.json)
+starts with White to play.
+
+```python
+from reference import load_boards, v3
+
+position = load_boards()["KO-005"]
+assert v3.solve(position)["optimal_moves"] == ["da", "db"]
+passed = v3.analyze(position, ["pass", "pass"])
+assert passed["value"] == ["1/4", "0"]
+assert passed["ruling"] == {"kind": "finite", "attack": 1, "defense": 2}
+```
+
+Run `python3 -m reference --all` to recompute all 14 solutions, 46 initial
+values and complete optimal sets. The reference implementation replays
+each witness to its terminal and checks its value. The deterministic line
+is useful for regression testing. An independent solver may select a
+different optimal line.
+
+The [complex example](walkthroughs/carpenter-v3.json) reuses the board
+from [carpenter.json](walkthroughs/carpenter.json). Its nine opening
+values were checked with two experimental Golver builds (with and
+without lazy resistance bounds). H1 and J5 both give (7/4, 0).
+This supplementary example is outside the Python regression suite of
+14 boards.
 
 ## Version 2.0.0
 

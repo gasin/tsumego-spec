@@ -8,10 +8,32 @@ options and file format versions have their own identifiers.
 | --- | --- | --- |
 | 1.0.0 | [First edition](book/src/spec/formal-model.md) | Baseline assigned to [590aa31](https://github.com/gasin/tsumego-spec/tree/590aa31ede37116a146bc103d78b4faf6a997eb3). Four Ko coordinates and resource deactivation. |
 | 2.0.0 | [Second edition](book/src/v2/formal-model.md) | First revisit, delay and escape. Resistance precedes both timing terms. |
+| 3.0.0 | [Third edition](book/src/v3/formal-model.md) | First revisit with a two-coordinate ko value. |
 
 The baseline commit predates this naming convention. The labels above
 do not imply the existence of Git tags. Until a release is tagged, cite
 both the version and the commit when sharing a result.
+
+## Changes in 3.0.0
+
+The board, resource signs, first revisit, delay games and life/death
+adjudication are unchanged. A rule change in the ordering of ko outcomes
+requires a new major version.
+
+* Compare **(U, μk)**, where **U = μp + ρ/2**. A finite auxiliary ko
+  contributes (δ(a) + δ(d))/4 to U. Balanced ko laps with payments
+  contribute zero resistance. Use exact arithmetic throughout.
+* Equal pairs tie. Neither the underlying resistance nor the former
+  timing terms can break a tie. Retain the ruling as separate evidence.
+* The [v3 solutions](fixtures/v3.json) change the optimal openings for
+  two of the 14 public positions. In KO-005 White starts a direct ko at
+  D9 or D8. In KO-008 Black defends at A7. Both replace a unique pass.
+  KO-006 and KO-007 retain their unique pass. The shared inputs for
+  [KO-005](fixtures/board/KO-005.json) and [KO-008](fixtures/board/KO-008.json)
+  also contain the original v1 answers.
+* The manifest selects v3 with `current`, v2 with `v2` and v1 with
+  `baseline`. Supply `--spec 2.0.0` or `--spec 1.0.0` to the reference
+  CLI for historical results. The two older fixture sets are frozen.
 
 ## Changes in 2.0.0
 
@@ -80,9 +102,18 @@ comparison rule independently.
 
 Record `spec_version` alongside the problem, solver revision, options and
 result in new exports. Use the exact rules version as part of a cache key.
-The v1 and v2 fixtures inherit their versions
+The fixture sets inherit their versions
 from the manifest. An unlabelled external result needs provenance before
 comparison. Reject unknown rules versions when interpreting a score.
+
+For v3, preserve the input and replay any supplied prefix. Solve again
+under the new comparison at **every** decision. A single fixed ko terminal
+can be projected from five fields to two. Applying that projection to
+a previously optimized root or child can give the wrong answer. For
+example, after `aa` in KO-006 the v2 result projects to (5/4, 0), but
+reoptimizing gives (1, 1/2). Rebuild caches, best-move sets, reply trees
+and any labels based on scores. Serialize a ko as two canonical strings,
+such as `["5/4", "0"]`, with no padding.
 
 For v2, reuse the original problem and replay its moves from the start.
 Stop at the first terminal under those rules. Recompute all
@@ -93,15 +124,14 @@ ends sooner and KO-005 changes its threat components. See the
 
 ## Release procedure
 
-Build v2 at the site root and v1 separately under `/v1/`. Each has its
-own Japanese translation under `ja/`. Old v1 chapter URLs forward to the
-archive, preserving section links. Keep the v1 evaluator and expectations
-available during migration. Shared board primitives
-need regression coverage under both sets of rules.
+Build v3 at the site root and Japanese under `/ja/`. The v2 books
+keep their chapter URLs under `/v2/` and `/ja/v2/`. The v1 books remain
+under `/v1/` and `/v1/ja/`. Each book has its own search index and
+print view. Older v1 chapter links forward to the archive.
 
-Check both editions, fixtures, reference calculations and Lean proofs
+Check all editions, fixtures, reference calculations and Lean proofs
 before promoting a draft. Document remaining proof gaps. Publish stable
-snapshots using immutable annotated Git tags such as `v2.0.0` and link
+snapshots using immutable annotated Git tags such as `v3.0.0` and link
 to those snapshots for exact citations. A maintenance branch is useful
-only if an older release needs independent fixes. Changing the default
-rules for a solver or the website is a separate release decision.
+only if an older release needs independent fixes. Solver releases and
+deployment of the public solver have separate schedules.

@@ -1,30 +1,18 @@
 # Summary
 
-# 第2版 · 2.0.0
+# 第3版 · 3.0.0
 
-- [はじめに](v2/model.md)
-- [評価値の読み方](v2/reading-results.md)
-- [サンプルソルバ](v2/sample-solver.md)
-- [用語一覧](v2/terminology.md)
-- [1. 問題の入力](v2/problem.md)
-- [2. 盤面規則と終端](v2/board.md)
-- [3. 着手と繰り返しの裁定](v2/state.md)
-  - [万年判定](v2/auxiliary.md)
-- [4. 資源評価](v2/valuation.md)
-- [5. ゲームの値と解](v2/solution.md)
-- [形式的な定義](v2/formal-model.md)
-- [例題](v2/examples.md)
-  - [セキ](v2/examples/seki.md)
-  - [本コウ](v2/examples/ko.md)
-  - [二段コウ](v2/examples/two-stage.md)
-  - [一手ヨセコウ](v2/examples/approach.md)
-  - [一手ヨセ二段コウ](v2/examples/approach-two-stage.md)
-  - [万年コウ](v2/examples/mannen.md)
-  - [万年コウ2](v2/examples/mannen-2.md)
-  - [駄目付き万年コウ](v2/examples/mannen-3.md)
-  - [隅の曲がり四目](v2/examples/bent.md)
-  - [長生](v2/examples/chosei.md)
-  - [一次補正で決まる最善手](v2/examples/mannen-beta.md)
-  - [複雑な例](v2/examples/carpenter.md)
-- [仕様が保証すること](v2/properties.md)
-- [有限回での計算](v2/calculation.md)
+- [はじめに](v3/model.md)
+- [用語一覧](v3/terminology.md)
+- [例題](v3/examples.md)
+- [形式的な定義](v3/formal-model.md)
+
+# 仕様の各論
+
+- [着手範囲](v3/problem.md)
+- [終端判定](v3/board.md)
+- [初回再訪](v3/state.md)
+- [万年判定](v3/auxiliary.md)
+- [抵抗力](v3/valuation.md)
+- [仕様が保証すること](v3/properties.md)
+- [有限回での計算](v3/calculation.md)

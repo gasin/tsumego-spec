@@ -1,30 +1,18 @@
 # Summary
 
-# Second edition · 2.0.0
+# Third edition · 3.0.0
 
-- [Introduction](v2/model.md)
-- [Guide to game values](v2/reading-results.md)
-- [Sample solver](v2/sample-solver.md)
-- [Terminology](v2/terminology.md)
-- [1. Problem input](v2/problem.md)
-- [2. Board rules and termination](v2/board.md)
-- [3. Moves and repetition](v2/state.md)
-  - [Auxiliary game and delay](v2/auxiliary.md)
-- [4. Resource valuation](v2/valuation.md)
-- [5. Game value and optimal moves](v2/solution.md)
-- [Formal definitions](v2/formal-model.md)
-- [Worked examples](v2/examples.md)
-  - [Seki](v2/examples/seki.md)
-  - [Direct ko](v2/examples/ko.md)
-  - [Two-stage ko](v2/examples/two-stage.md)
-  - [One-step approach ko](v2/examples/approach.md)
-  - [Two-stage ko with one approach move](v2/examples/approach-two-stage.md)
-  - [Ten-thousand-year ko](v2/examples/mannen.md)
-  - [Ten-thousand-year ko 2](v2/examples/mannen-2.md)
-  - [Ten-thousand-year ko with an extra liberty](v2/examples/mannen-3.md)
-  - [Bent four in the corner](v2/examples/bent.md)
-  - [Eternal life](v2/examples/chosei.md)
-  - [A decision by first-order correction](v2/examples/mannen-beta.md)
-  - [A complex example](v2/examples/carpenter.md)
-- [Mathematical properties](v2/properties.md)
-- [Finite evaluation](v2/calculation.md)
+- [Introduction](v3/model.md)
+- [Terminology](v3/terminology.md)
+- [Worked examples](v3/examples.md)
+- [Formal definitions](v3/formal-model.md)
+
+# Specification topics
+
+- [Playable region](v3/problem.md)
+- [Termination](v3/board.md)
+- [First revisit](v3/state.md)
+- [Auxiliary ruling](v3/auxiliary.md)
+- [Resistance](v3/valuation.md)
+- [Mathematical properties](v3/properties.md)
+- [Finite evaluation](v3/calculation.md)

@@ -16,3 +16,7 @@ done
 
 # Check the imported abstract results and their concrete Go specialization.
 lean -DwarningAsError=true --root=proposals/pass-loop proposals/pass-loop/DeadlineAudit.lean
+
+# Instantiate the common minimax proofs with the two-coordinate v3 key.
+lean -DwarningAsError=true --root=proofs/lean -o "$build/ModelV3.olean" proofs/lean/ModelV3.lean
+lean -DwarningAsError=true --root=proofs/lean proofs/lean/AuditV3.lean
