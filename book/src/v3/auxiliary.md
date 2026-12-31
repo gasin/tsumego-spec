@@ -61,7 +61,9 @@ The defender may spend any number of threats during the first N moves. Count bot
 
 The attacker has **guaranteed capture** if they can force eventual capture of all targets for every finite deadline.
 
-In [bent four](examples.md#bent), Black can pass as long as White keeps passing. Black can then start the fight once White’s access to threats expires.
+In [the initial bent four position](examples.md#bent), Black can wait as long as White passes. Black can then start the fight once White’s access to threats expires, so capture is guaranteed.
+
+Now consider [the position after Black A8 on move 5 of the auxiliary line](examples.md#bent/aux/5). If neither player can pay, Black can force capture, so δ = 0. With just one move of access to threats, White can recapture at A9 and reach a position with δ = 1. Even a one-move deadline defeats guaranteed capture here.
 
 ## Ruling at the defender start d
 

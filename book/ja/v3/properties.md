@@ -1,96 +1,118 @@
 # 仕様が保証すること
 
-以下の節番号は[形式的な定義](formal-model.md)を指す。
+[形式的な定義](formal-model.md)の第1節を満たす問題 <span class="math-inline">&#92;(I&#92;)</span> を固定する。以下の節番号は同章を指す。戦略は、特に断らない限り、手の履歴全体を参照できる純粋戦略とする。
 
-## 盤面終端を有限手で判定できる
+## 盤面終端と主ゲームの手数上限 {#termination}
 
-着手範囲 <span class="math-inline">&#92;(Q&#92;)</span> が制限するのは石を置ける点である。呼吸点は盤全体 <span class="math-inline">&#92;(X&#92;)</span> で数え、<span class="math-inline">&#92;(Q&#92;)</span> の外の石も取られ得る。仮想着手列では攻めだけが石を置く。着手のたびに <span class="math-inline">&#92;(Q&#92;)</span> 内の攻めの石が一つ増え、攻めの石は減らないので、列の長さは高々 <span class="math-inline">&#92;(|Q|&#92;)</span> である。
-
-## 主ゲームの停止と最善値
-
-主ゲームは高々 <span class="math-inline">&#92;(&#124;&#92;mathcal C&#124;&#92;)</span> 手で終わる。
-
-第5節より、着手直前の局面はすべて異なる。従ってゲーム木は有限で、各選択点には合法手がある。終端からの後退帰納法で評価値が一意に定まる。各選択点でその値を達成する手を選ぶと、次の保証が得られる。
-
-主ゲームの状態 <span class="math-inline">&#92;(s&#92;)</span> から純粋戦略 <span class="math-inline">&#92;(&#92;sigma&#95;A&#92;)</span> と <span class="math-inline">&#92;(&#92;sigma&#95;D&#92;)</span> に従ったときの評価を <span class="math-inline">&#92;(&#92;operatorname{Outcome}&#95;s&#92;)</span> とする。各戦略はそれまでの全着手履歴を参照できる。万年判定の結果は主ゲームの終端評価に含める。最適戦略 <span class="math-inline">&#92;(&#92;sigma&#95;A^&#42;&#92;)</span> と <span class="math-inline">&#92;(&#92;sigma&#95;D^&#42;&#92;)</span> が存在し、相手がどの合法な戦略を選んでも、攻めは評価を <span class="math-inline">&#92;(V(s)&#92;)</span> 以下に、守りは <span class="math-inline">&#92;(V(s)&#92;)</span> 以上にできる。
+石配置 <span class="math-inline">&#92;(b&#92;in B&#92;)</span> に対する第3節の仮想着手列 <span class="math-inline">&#92;(z&#92;)</span> と、第6節の規則で生成した主ゲームの履歴 <span class="math-inline">&#92;(H&#92;)</span> は、次の上限を満たす。
 
 <div class="math-display">
 \[
-\operatorname{Outcome}_s(\sigma_A^*,\sigma_D)\le \operatorname{Outcome}_s(\sigma_A^*,\sigma_D^*)=V(s)\le \operatorname{Outcome}_s(\sigma_A,\sigma_D^*).
+z\in\mathcal A_Q(b)\ \Longrightarrow\ |z|\le |Q\setminus b^{-1}(A)|,\qquad |H|\le|\mathcal C|
 \]
 </div>
 
-## 補助ゲームの証明が有限で済む理由
+Lean · [`attack_preserves_own`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proofs/lean/TsumegoSpecBoard.lean#L95) · [`attack_adds_stone`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proofs/lean/TsumegoSpecBoard.lean#L105) · [`history_bound`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proposals/pass-loop/ModelV2.lean#L196)
 
-捕獲を保証する戦略を一つ固定する。攻め番ではその戦略が選ぶ一手だけを残し、守り番では許された応手をすべて残す。各枝は捕獲で止める。どの節点でも子の数は有限なので、深さに上限がなければ、残りの深さに上限がない子を選び続けることができる。こうして捕獲を避ける無限対局ができてしまい、仮定に反する。これがケーニヒの補題による議論である。
+## 補助ゲームの捕獲手数 {#finite-tree}
 
-従って、固定した <span class="math-inline">&#92;(k&#92;)</span> や <span class="math-inline">&#92;(N&#92;)</span> に対しては、すべての応手に共通の有限な手数上限がある。逆に、有限の証明木があれば各選択点でその木に沿う手を選べる。再訪だけでは捕獲の証明にならない。
+第8節の使用条件 <span class="math-inline">&#92;(&#92;Pi&#92;)</span> と開始局面 <span class="math-inline">&#92;(x&#92;)</span> を固定する。攻めが捕獲を強制できることと、守りの全応手に共通の有限な手数上限 <span class="math-inline">&#92;(h&#92;)</span> で捕獲を強制できることは同値である。
 
-同じ局面に至る手をまとめるときは、以後の合法手に関わる情報を残す。<span class="math-inline">&#92;(L&#95;k&#92;)</span> では初回使用の有無と使用前の守りのパス数、<span class="math-inline">&#92;(W&#95;N&#92;)</span> では残り手数である。各段の選択肢が保たれるので、証明木の高さについての帰納法で勝敗も保たれる。
+<div class="math-display">
+\[
+x\in\operatorname{Win}(\Pi)\iff
+\exists\sigma_A\ \exists h\in\mathbb N_0\ \forall\sigma_D\
+\exists i\le h:\ T(c^{(i)})=\mathrm{Dead}
+\]
+</div>
 
-## 守りのコウ材の期限と定常戦略 {#expiry}
+Lean · [`uniform`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proposals/pass-loop/Forcing.lean#L79) · [`forced_iff`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proposals/pass-loop/Forcing.lean#L179)
 
-<span class="math-inline">&#92;(&#92;operatorname{Win}(x,N,&#92;sigma)&#92;)</span> は、守りだけが最初の N 手の間コウ材を使えるとき、攻めの戦略 σ が局面 x から捕獲を保証することを表す。守りは残り手数を知り、双方とも履歴を参照できる。
+## 遅延の順序と裁定の整合性 {#delay-order}
+
+第8節の開始局面の組 <span class="math-inline">&#92;((a,d)&#92;)</span> と任意の <span class="math-inline">&#92;(k&#92;in&#92;mathbb N&#95;0&#92;)</span> について、次が成り立つ。
 
 <div class="math-display">
 \[
 \begin{aligned}
-\operatorname{Kill}(x)
-&amp;\iff \forall N\ \exists\sigma:\ \operatorname{Win}(x,N,\sigma)\\
-&amp;\iff \exists\sigma\ \forall N:\ \operatorname{Win}(x,N,\sigma)
+d\in L_k&amp;\Longrightarrow a\in L_k,\qquad \delta(a)\le\delta(d)\\
+\operatorname{Kill}(d)&amp;\Longrightarrow \delta(d)=\delta(a)=0
 \end{aligned}
 \]
 </div>
 
-上段では攻めが N を聞いてから戦略を選ぶ。下段では期限が切れたかどうかだけが分かる。さらに、全勝ち局面と全有限期限に共通する**一つの定常戦略**がある。
+第10節の万年判定でコウになる場合、両遅延は有限であり、補正後のパス収支は次の範囲にある。
 
 <div class="math-display">
 \[
-\exists\pi\ \forall x\ \forall N:\quad
-\operatorname{Kill}(x)\Rightarrow\operatorname{Win}(x,N,\pi)
+\mu_{\mathrm p}+\frac{\delta(d)}4\ \le\ U=\mu_{\mathrm p}+\frac{\delta(a)+\delta(d)}4\ \le\ \mu_{\mathrm p}+\frac{\delta(d)}2
 \]
 </div>
 
-戦略 π が使うのは現在の局面と期限切れの有無だけである。[不動点の性質](calculation.md#expiry-test)から、次のように手を選べる。
+Lean · [`ordered`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proposals/pass-loop/Delta.lean#L377) · [`kill_zero`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proposals/pass-loop/Ruling.lean#L85) · [`ruling_bounds`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proofs/lean/ModelV3.lean#L143)
 
-| 時点 | 攻めの選び方 |
-| --- | --- |
-| 期限前 | Kill が成り立つ局面にとどまる |
-| 期限後 | コウ材なしで捕獲を保証できる最短手数を減らす |
+## 資源列と比較順 {#prefix}
 
-守りのどの応手でも期限前は Kill が保たれる。それまでに捕獲が済んでいなければ、期限が切れた時点で <span class="math-inline">&#92;(W&#95;0=L&#95;0&#92;)</span> にいる。捕獲までの手数は N によって変わり得る。
-
-[隅の曲がり四目](examples.md#bent)では、白がパスを続ける間、黒も待てる。期限が切れたら黒から仕掛ければよい。白がいつまでもコウ材を使える場合には、この保証はない。
-
-## 攻め番δと守り番δの大小関係 {#delay-order}
-
-<span class="math-inline">&#92;(c=a&#92;)</span> なら攻めは守りのパス数を増やさずに <span class="math-inline">&#92;(d&#92;)</span> へ移れる。<span class="math-inline">&#92;(c=d&#92;)</span> なら守りのパスで <span class="math-inline">&#92;(a&#92;)</span> に移る変化にも攻めは対応する必要がある。従って、
+コウ終端の裁定と抵抗力を固定する。パス列とコウ材列のそれぞれに、収支が <span class="math-inline">&#92;(b&#95;{&#92;mathrm p},b&#95;{&#92;mathrm k}&#92;)</span> の有限列を前置すると、評価は次のように変わる。
 
 <div class="math-display">
 \[
-d\in L_k\implies a\in L_k,\qquad
-\delta(a)\le\delta(d)
+(U,\mu_{\mathrm k})\longmapsto (U+b_{\mathrm p},\mu_{\mathrm k}+b_{\mathrm k})
 \]
 </div>
 
-特に <span class="math-inline">&#92;(&#92;delta(d)=0&#92;)</span> なら <span class="math-inline">&#92;(&#92;delta(a)=0&#92;)</span> なので、<span class="math-inline">&#92;(a&#92;)</span> からの計算を省ける。
+共通の接頭部を付けても大小と同値は変わらない。また、二つの資源列がそれぞれ一致するコウ終端では、抵抗力が等しいときに限り評価が一致する。
 
-## 接頭部と比較順
+Lean · [`prefix_score`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proofs/lean/ModelV3.lean#L42) · [`common_prefix_preserves_order`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proofs/lean/ModelV3.lean#L50) · [`same_streams`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proofs/lean/ModelV3.lean#L117)
 
-各候補の初回再訪と裁定を固定する。両候補の前に同じ有限の資源列を付けると、パス収支 a とコウ材収支 b の分だけ評価が平行移動する。
+二つのコウの値について、第1候補から第2候補を引いた差を <span class="math-inline">&#92;(&#92;Delta U,&#92;Delta&#92;mu&#95;{&#92;mathrm p},&#92;Delta&#92;rho&#92;)</span> と書く。第1候補のパスの長期平均が 1 小さいとき、次が成り立つ。
 
 <div class="math-display">
 \[
-(U,\mu_k)\longmapsto(U+a,\mu_k+b)
+\Delta\mu_{\mathrm p}=-1\quad\Longrightarrow\quad \Delta U=\frac{\Delta\rho-2}{2}
 \]
 </div>
 
-したがって優劣と同率は変わらない。実際の手順を変更して別の初回再訪が生じる場合は、裁定からやり直す。同じ無限列を異なる接頭部と周期で表しても、ρ が同じなら同じ評価になる。たとえば +(-+) と (+-) は同じパス列である。
+<span class="math-inline">&#92;(&#92;Delta&#92;rho=2&#92;)</span> では第1成分が同じになり、コウ材の長期平均で比較する。
 
-守りにとって μp が 1 小さい候補が U で逆転する条件は、抵抗力が相手候補より 2 を超えて大きいこと。差がちょうど 2 のときは μk で決まる。δ(d) が既知の有限のコウでは、遅延の大小関係から次の範囲が得られる。
+Lean · [`one_pass`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proofs/lean/ModelV3.lean#L161)
+
+## 期限を知らずに使える定常戦略 {#expiry}
+
+局面 <span class="math-inline">&#92;(x&#92;)</span> から条件 <span class="math-inline">&#92;(&#92;Pi^D&#95;N&#92;)</span> のもとで攻めの戦略 <span class="math-inline">&#92;(&#92;sigma&#92;)</span> が守りの全応手に対して捕獲を強制することを <span class="math-inline">&#92;(F(x,N,&#92;sigma)&#92;)</span> と書く。<span class="math-inline">&#92;(N&#92;)</span> は非負整数とする。守りは期限を知り、履歴全体を参照できる。
+
+定義では <span class="math-inline">&#92;(&#92;operatorname{Kill}(x)&#92;iff&#92;forall N&#92;,&#92;exists&#92;sigma:&#92; F(x,N,&#92;sigma)&#92;)</span> であり、攻めは期限ごとに戦略を選べる。
+
+攻めには、現在局面と「期限が切れたか」の真偽だけで手を選ぶ一つの定常戦略 <span class="math-inline">&#92;(&#92;pi&#92;)</span> が存在し、すべての開始局面に対して次が成り立つ。
 
 <div class="math-display">
 \[
-\mu_p+\frac{\delta(d)}4\le U\le\mu_p+\frac{\delta(d)}2
+\exists\pi\ \forall x\in\mathcal C:\quad
+\bigl(\operatorname{Kill}(x)\iff \forall N:\ F(x,N,\pi)\bigr)
 \]
 </div>
+
+Lean · [`A_iff_stationary`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proposals/pass-loop/Deadline.lean#L321) · [`uniform`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proposals/pass-loop/DeadlineV2.lean#L181)
+
+## 主ゲームの最善値と正解手 {#solution}
+
+合法な主ゲームの状態 <span class="math-inline">&#92;(s&#92;)</span> から戦略対 <span class="math-inline">&#92;((&#92;sigma&#95;A,&#92;sigma&#95;D)&#92;)</span> が定める終端値を <span class="math-inline">&#92;(O&#95;s(&#92;sigma&#95;A,&#92;sigma&#95;D)&#92;)</span> とする。値の順序 <span class="math-inline">&#92;(&#92;preceq&#92;)</span> は第10節に従う。
+
+各状態の値 <span class="math-inline">&#92;(V(s)&#92;)</span> は一意に定まる。全状態に共通の戦略対 <span class="math-inline">&#92;((&#92;sigma&#95;A^&#42;,&#92;sigma&#95;D^&#42;)&#92;)</span> が存在し、すべての合法な <span class="math-inline">&#92;(s,&#92;sigma&#95;A,&#92;sigma&#95;D&#92;)</span> に対して次が成り立つ。
+
+<div class="math-display">
+\[
+O_s(\sigma_A^*,\sigma_D)\preceq
+O_s(\sigma_A^*,\sigma_D^*)=V(s)\preceq O_s(\sigma_A,\sigma_D^*)
+\]
+</div>
+
+正解手集合が空になるのは、主ゲームが終了した状態に限る。
+
+Lean · [`root_value`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proofs/lean/ModelV3.lean#L93) · [`saddle`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proposals/pass-loop/Strategy.lean#L116) · [`root_saddle`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proofs/lean/ModelV3.lean#L97)
+
+## 解の計算可能性 {#finite-evaluation}
+
+第1節の条件を満たす任意の問題について、第11節の最善値と正解手集合を有限回の計算で厳密に求められる。
+
+Lean · [`coeffs_one_period`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proofs/lean/TsumegoSpecCesaro.lean#L369) · [`gap_bound`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proposals/pass-loop/Delta.lean#L230) · [`bounded`](https://github.com/gasin/tsumego-spec/blob/v3.0.0/proposals/pass-loop/DeadlineV2.lean#L190)

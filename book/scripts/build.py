@@ -123,20 +123,20 @@ def main():
         if summary == "SUMMARY.md":
             embed(root, "en")
             embed(japanese, "ja")
-            # The solver introduction now lives next to the board examples.
+            # Keep old chapter URLs pointing to their current sections.
+            redirects = (
+                ("solution", "formal-model.html#11-solution", "Solution", "ゲームの値と解"),
+                ("sample-solver", "model.html#golver", "Golver", "Golver"),
+                ("calculation", "properties.html#finite-evaluation", "Computability of the solution", "解の計算可能性"),
+            )
             for volume in (root, japanese):
-                # Preserve bookmarks to the retired chapter on optimal moves.
-                label = "ゲームの値と解" if volume == japanese else "Solution"
-                (volume / "v3/solution.html").write_text(
-                    f'<!doctype html><meta charset="utf-8"><title>{label}</title>'
-                    '<meta http-equiv="refresh" content="0;url=formal-model.html#11-solution">'
-                    f'<a href="formal-model.html#11-solution">{label}</a>', encoding="utf-8",
-                )
-                (volume / "v3/sample-solver.html").write_text(
-                    '<!doctype html><meta charset="utf-8"><title>Golver</title>'
-                    '<meta http-equiv="refresh" content="0;url=model.html#golver">'
-                    '<a href="model.html#golver">Golver</a>', encoding="utf-8",
-                )
+                for name, target, en_label, ja_label in redirects:
+                    label = ja_label if volume == japanese else en_label
+                    (volume / f"v3/{name}.html").write_text(
+                        f'<!doctype html><meta charset="utf-8"><title>{label}</title>'
+                        f'<meta http-equiv="refresh" content="0;url={target}">'
+                        f'<main><a href="{target}">{label}</a></main>', encoding="utf-8",
+                    )
         if summary == "SUMMARY-v1.md":
             for path in pages:
                 redirect_legacy_page(SITE / path, root / path)

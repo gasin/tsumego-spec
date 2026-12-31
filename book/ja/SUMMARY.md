@@ -15,4 +15,3 @@
 - [万年判定](v3/auxiliary.md)
 - [抵抗力](v3/valuation.md)
 - [仕様が保証すること](v3/properties.md)
-- [有限回での計算](v3/calculation.md)
